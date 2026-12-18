@@ -177,19 +177,19 @@ class BaseWorker(QObject):
 
     def _build_artifact[T](
         self,
-        create: Callable[[str], T | None],
+        stage: Callable[[str], T | None],
         user_content: str,
         *,
         should_generate: bool,
     ) -> T | None:
         if should_generate:
-            return create(user_content)
+            return stage(user_content)
 
         return None
 
     def create_quest_id(self, title: str) -> str:
         try:
-            return self.id_stage.create(title)
+            return self.id_stage(title)
         except Exception as e:
             self.handle_exception(e, err("quest_id_generation_failed"))
             quest_id = self.id_stage.create_fallback(title)

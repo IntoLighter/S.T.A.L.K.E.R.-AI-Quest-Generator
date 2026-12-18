@@ -45,8 +45,8 @@ class MetadataTextStage(TextStreamingStage):
         )
         self.emit_metadata_ready = emit_metadata_ready
 
-    def _create(self, concept: str, /) -> str:
-        metadata = super()._create(concept)
+    def _generate(self, concept: str, /) -> str:
+        metadata = super()._generate(concept)
 
         formatted = self._format(metadata)
 
@@ -72,8 +72,8 @@ def parse_metadata(metadata_text: str) -> Metadata:
 
 
 class IdStage(TextGenerationStage):
-    def _create(self, title: str, /) -> str:
-        quest_id = super()._create(title).strip()
+    def _generate(self, title: str, /) -> str:
+        quest_id = super()._generate(title).strip()
 
         if not self._is_valid(quest_id):
             msg = f"Invalid quest ID: {quest_id!r}"

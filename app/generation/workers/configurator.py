@@ -50,7 +50,7 @@ class ConfiguratorWorker(BaseWorker):
 
     def build_icon_records(self, icon_prompt: str) -> IconRecords | None:
         return self._build_artifact(
-            self.icon_records_stage.create,
+            self.icon_records_stage,
             icon_prompt,
             should_generate=self.parameters.should_generate_icon,
         )
@@ -68,5 +68,5 @@ class ConfiguratorWorker(BaseWorker):
             return value
 
         return self._build_artifact(
-            stage.create, user_content, should_generate=should_generate
+            stage, user_content, should_generate=should_generate
         )

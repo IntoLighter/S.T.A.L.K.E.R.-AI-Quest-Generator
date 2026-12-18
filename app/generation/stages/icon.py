@@ -27,7 +27,7 @@ class IconRecordsStage:
         self.status_message = status_message
 
     @log_execution
-    def create(self, icon_prompt: str) -> IconRecords | None:
+    def __call__(self, icon_prompt: str) -> IconRecords | None:
         self.emit_status(self.status_message)
         icon = self.image_engine.generate(icon_prompt)
         icon_game = ImageOps.fit(
