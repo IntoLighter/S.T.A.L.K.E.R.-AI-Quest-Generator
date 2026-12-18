@@ -3,6 +3,7 @@ from pathlib import Path
 from typing import Self
 
 from config.constants.main import constants_config
+from loguru import logger
 from utils.path import (
     get_unique_counter_name_path,
     get_unique_name_path,
@@ -56,6 +57,9 @@ class QuestSaver:
             paths = QuestPaths.create(self.create_quest_path(result))
             paths.create_dirs()
         except Exception as e:
+            logger.opt(exception=e).error(
+                "Failed to create quest directories under {}", self.save_path
+            )
             self.errors.append(e)
             return self.errors
 
@@ -118,6 +122,7 @@ class QuestSaver:
         try:
             file.path.write_text(file.content, encoding=file.encoding)
         except Exception as e:
+            logger.opt(exception=e).error("Failed to write quest file {}", file.path)
             self.errors.append(e)
 
     def save_icon_records(self, result: GenerationResult, paths: QuestPaths) -> None:
@@ -131,4 +136,5 @@ class QuestSaver:
             try:
                 icon.save(path)
             except Exception as e:
+                logger.opt(exception=e).error("Failed to write quest icon {}", path)
                 self.errors.append(e)

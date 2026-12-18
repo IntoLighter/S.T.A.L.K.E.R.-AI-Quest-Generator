@@ -39,4 +39,4 @@ def set_language(language: str) -> None:
             app.installTranslator(translator)
             _translators.append(translator)
         else:
-            logger.debug(f"Translation not found: {directory}/{filename}")
+            logger.debug("Translation not found: {}/{}", directory, filename)

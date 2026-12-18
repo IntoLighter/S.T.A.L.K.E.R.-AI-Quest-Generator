@@ -8,7 +8,6 @@ from generation.entity import ConfiguratorParameters
 from generation.workers.base import BaseWorker
 from generation.workers.configurator import ConfiguratorWorker
 from generation.workers.normal import NormalWorker
-from loguru import logger
 from PySide6.QtCore import QThread, Signal, Slot
 from PySide6.QtWidgets import (
     QMessageBox,
@@ -98,8 +97,6 @@ class MainWidget(RetranslateMixin, QWidget):
             )
             return
 
-        logger.info("Normal generation started")
-
         worker = NormalWorker(
             preferences_config=self.preferences_config,
             text_engine=self.text_engine,
@@ -109,8 +106,6 @@ class MainWidget(RetranslateMixin, QWidget):
         self.generate_quest(worker)
 
     def generate_quest_configurator(self, parameters: ConfiguratorParameters) -> None:
-        logger.info("Configurator generation started")
-
         worker = ConfiguratorWorker(
             preferences_config=self.preferences_config,
             text_engine=self.text_engine,
@@ -184,7 +179,6 @@ class MainWidget(RetranslateMixin, QWidget):
 
     @Slot()
     def thread_complete(self) -> None:
-        logger.info("Generation completed")
         self.worker = None
         self.generate_button.setEnabled(True)
         self.update_generate_button_text()

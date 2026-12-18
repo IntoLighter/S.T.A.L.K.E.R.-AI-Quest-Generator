@@ -76,5 +76,9 @@ class TextEngine:
                 .data
             ]
         except Exception as e:
-            logger.exception(e)
+            # Expected while the server is down or the URL is being typed,
+            # so no traceback
+            logger.warning(
+                "Failed to fetch text models from {}: {!r}", self.client.base_url, e
+            )
             return []

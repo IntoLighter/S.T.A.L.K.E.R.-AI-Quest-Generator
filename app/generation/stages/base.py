@@ -1,3 +1,4 @@
+from abc import ABC, abstractmethod
 from collections.abc import Callable
 
 from openai.types.chat import ChatCompletionMessageParam
@@ -7,7 +8,7 @@ from utils.logging import log_execution
 from generation.engines.text.main import TextEngine
 
 
-class TextStage:
+class TextStage(ABC):
     schema: type[BaseModel] | None = None
 
     def __init__(
@@ -21,6 +22,14 @@ class TextStage:
         self.system_prompt = system_prompt
         self.emit_status = emit_status
         self.status_message = status_message
+
+    @log_execution
+    def create(self, user_content: str, /) -> str:
+        return self._create(user_content)
+
+    @abstractmethod
+    def _create(self, user_content: str, /) -> str:
+        raise NotImplementedError
 
     def _build_messages(self, user_content: str) -> list[ChatCompletionMessageParam]:
         return [
@@ -41,8 +50,7 @@ class TextStreamingStage(TextStage):
         super().__init__(text_engine, system_prompt, emit_status, status_message)
         self.emit_chunk = emit_chunk
 
-    @log_execution
-    def create(self, user_content: str, /) -> str:
+    def _create(self, user_content: str, /) -> str:
         self.emit_status(self.status_message)
 
         text = ""
@@ -57,8 +65,7 @@ class TextStreamingStage(TextStage):
 
 
 class TextGenerationStage(TextStage):
-    @log_execution
-    def create(self, user_content: str, /) -> str:
+    def _create(self, user_content: str, /) -> str:
         self.emit_status(self.status_message)
 
         return self.text_engine.generate(

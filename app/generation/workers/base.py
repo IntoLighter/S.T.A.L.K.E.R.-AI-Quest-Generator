@@ -7,7 +7,6 @@ from config.preferences.main import PreferencesConfig
 from loguru import logger
 from PySide6.QtCore import QObject, Signal, Slot
 from utils.error import ErrorInfo
-from utils.logging import log_execution
 from utils.translation import err, ui
 
 from generation.engines.image.main import ImageEngine
@@ -97,7 +96,7 @@ class BaseWorker(QObject):
         )
 
     def request_interruption(self) -> None:
-        logger.info("Generation canceled")
+        logger.info("Generation cancellation requested")
         self._is_interruption_requested = True
 
     def _is_interrupted(self) -> bool:
@@ -105,12 +104,20 @@ class BaseWorker(QObject):
 
     @Slot()
     def run(self) -> None:
+        worker_name = type(self).__name__
+        logger.info(
+            "{} started with text model {}", worker_name, self.text_engine.model
+        )
         try:
             result = self.perform_work()
             self.save_on_disk(result)
         except Exception as e:
             self.handle_unknown_exception(e)
         finally:
+            if self._is_interrupted():
+                logger.info("{} finished after a cancellation request", worker_name)
+            else:
+                logger.info("{} finished", worker_name)
             self.status_update.emit("")
             self.finished.emit()
 
@@ -185,7 +192,9 @@ class BaseWorker(QObject):
             return self.id_stage.create(title)
         except Exception as e:
             self.handle_exception(e, err("quest_id_generation_failed"))
-            return self.id_stage.create_fallback(title)
+            quest_id = self.id_stage.create_fallback(title)
+            logger.info("Using fallback quest ID")
+            return quest_id
 
     def handle_stage_exception(self, e: Exception) -> None:
         match e:
@@ -213,24 +222,24 @@ class BaseWorker(QObject):
         self, e: Exception, msg: str, details: str | None = None
     ) -> None:
         if not details:
-            details = traceback.format_exc()
-        logger.exception(e)
+            details = "".join(traceback.format_exception(e))
+        logger.opt(exception=e).error("Generation step failed: {}", msg)
         self.error_occurred.emit(ErrorInfo(msg=msg, details=details))
 
     def handle_unknown_exception(self, e: Exception) -> None:
-        logger.exception(e)
-        self.unknown_error_occurred.emit(traceback.format_exc())
+        logger.opt(exception=e).error("Unexpected generation error")
+        self.unknown_error_occurred.emit("".join(traceback.format_exception(e)))
 
     def handle_save_errors(self, errors: list[Exception]) -> None:
         msg = err("files_saving_failed")
         details = "\n\n".join(f"{e.__class__.__name__}\n{e}" for e in errors)
         self.error_occurred.emit(ErrorInfo(msg=msg, details=details))
 
-    @log_execution
     def save_on_disk(self, result: GenerationResult) -> None:
         save_path = self.preferences_config.general.save_path
 
         if not save_path:
+            logger.debug("Skipping quest save because no save directory is configured")
             return
 
         self.status_update.emit(ui("Saving data"))
@@ -242,6 +251,14 @@ class BaseWorker(QObject):
         errors = saver.save(result)
 
         if saver.quest_path is not None:
+            if errors:
+                logger.warning(
+                    "Quest save incomplete in {} ({} file errors)",
+                    saver.quest_path,
+                    len(errors),
+                )
+            else:
+                logger.info("Quest saved to {}", saver.quest_path)
             self.quest_saved.emit(saver.quest_path)
 
         if errors:

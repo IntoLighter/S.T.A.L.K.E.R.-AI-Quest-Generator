@@ -16,6 +16,7 @@ from config.preferences.main import PreferencesConfig
 from config.preferences.repository import PreferencesRepository
 from ui.windows.exception.main import ExceptionDialog
 from ui.windows.main.window import MainWindow
+from utils.logging import log_environment, log_unhandled_exception, setup_logging
 from utils.translation import set_language, ui
 
 
@@ -24,8 +25,8 @@ def exception_hook(
     exc_value: BaseException,
     exc_traceback: types.TracebackType | None,
 ) -> None:
+    log_unhandled_exception(exc_type, exc_value, exc_traceback)
     stacktrace = "".join(traceback.format_exception(exc_type, exc_value, exc_traceback))
-    logger.exception(stacktrace)
     dialog = ExceptionDialog(stacktrace=stacktrace, parent=QApplication.activeWindow())
     dialog.exec()
 
@@ -34,21 +35,11 @@ def on_app_stopped() -> None:
     logger.info("Application closed")
 
 
-def setup_logging() -> None:
-    logger.add(
-        constants_config.paths.log_path,
-        rotation="5 MB",
-        retention=2,
-        level="INFO",
-        encoding="utf-8",
-    )
-
-
 def create_preferences_config(repository: PreferencesRepository) -> PreferencesConfig:
     try:
         preferences_config = repository.load()
     except Exception as e:
-        logger.exception(e)
+        logger.exception("Failed to load preferences, falling back to defaults")
         QMessageBox.warning(None, ui("Preferences file error"), str(e))
         preferences_config = PreferencesConfig()
     return preferences_config
@@ -60,10 +51,11 @@ if __name__ == "__main__":
 
     app = QApplication(sys.argv)
     app.setApplicationName(constants_config.app.name)
+    setup_logging()
+    log_environment()
+
     app.setWindowIcon(QIcon(constants_config.resources.icon_path))
     app.aboutToQuit.connect(on_app_stopped)
-
-    setup_logging()
 
     preferences_repository = PreferencesRepository(
         constants_config.paths.preferences_path
@@ -71,9 +63,9 @@ if __name__ == "__main__":
     preferences_config = create_preferences_config(preferences_repository)
     set_language(preferences_config.general.interface_language)
 
-    logger.debug(f"preferences path: {constants_config.paths.preferences_path}")
-    logger.debug(f"log path: {constants_config.paths.log_path}")
-    logger.debug(f"save path: {preferences_config.general.save_path}")
+    logger.debug("Preferences path: {}", constants_config.paths.preferences_path)
+    logger.debug("Log path: {}", constants_config.paths.log_path)
+    logger.debug("Save path: {}", preferences_config.general.save_path)
 
     window = MainWindow(
         preferences_config=preferences_config,
