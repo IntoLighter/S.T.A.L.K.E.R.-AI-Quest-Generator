@@ -36,6 +36,8 @@ class GeneralTab(PreferencesTab):
         self.add_notifications_editor()
         self.add_save_path_editor()
 
+        self.main_layout.addStretch()
+
     def add_language_editor(self) -> None:
         group = QGroupBox(ui("Language"))
         group_layout = QVBoxLayout(group)
