@@ -13,6 +13,7 @@ from ui.utils.tabs import get_tabs
 from ui.windows.preferences.tab.base import PreferencesTab
 from ui.windows.preferences.tab.configurator import ConfiguratorTab
 from ui.windows.preferences.tab.general import GeneralTab
+from ui.windows.preferences.tab.generation import GenerationTab
 from ui.windows.preferences.tab.model import ModelTab
 from ui.windows.preferences.tab.prompt.main import PromptTab
 
@@ -36,6 +37,9 @@ class PreferencesDialog(BaseDialog):
 
         self.general_tab = GeneralTab(self.preferences_config)
         self.tab_widget.addTab(self.general_tab, ui("General"))
+
+        self.generation_tab = GenerationTab(self.preferences_config)
+        self.tab_widget.addTab(self.generation_tab, ui("Generation"))
 
         self.model_tab = ModelTab(self.preferences_config)
         self.tab_widget.addTab(self.model_tab, ui("Models"))

@@ -90,7 +90,7 @@ class MainWidget(RetranslateMixin, QWidget):
             )
             return
 
-        if not self.preferences_config.general.should_generate_concept:
+        if not self.preferences_config.generation.should_generate_concept:
             show_generation_start_error(
                 self,
                 err("generation_concept_disabled"),

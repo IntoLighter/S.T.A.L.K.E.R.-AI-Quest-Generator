@@ -11,7 +11,7 @@
     <message>
         <location filename="../../ui/windows/configurator/main.py" line="20"/>
         <location filename="../../ui/windows/main/window.py" line="57"/>
-        <location filename="../../ui/windows/preferences/main.py" line="47"/>
+        <location filename="../../ui/windows/preferences/main.py" line="51"/>
         <source>Configurator</source>
         <translation>Конфигуратор</translation>
     </message>
@@ -27,7 +27,7 @@
     </message>
     <message>
         <location filename="../../ui/windows/configurator/main.py" line="35"/>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="89"/>
+        <location filename="../../ui/windows/preferences/tab/generation.py" line="18"/>
         <source>Generate concept</source>
         <translation>Генерировать концепт</translation>
     </message>
@@ -43,7 +43,7 @@
     </message>
     <message>
         <location filename="../../ui/windows/configurator/main.py" line="47"/>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="94"/>
+        <location filename="../../ui/windows/preferences/tab/generation.py" line="23"/>
         <source>Generate metadata</source>
         <translation>Генерировать метаданные</translation>
     </message>
@@ -55,7 +55,7 @@
     </message>
     <message>
         <location filename="../../ui/windows/configurator/main.py" line="59"/>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="99"/>
+        <location filename="../../ui/windows/preferences/tab/generation.py" line="28"/>
         <source>Generate icon</source>
         <translation>Генерировать иконку</translation>
     </message>
@@ -71,7 +71,7 @@
     </message>
     <message>
         <location filename="../../ui/windows/main/window.py" line="58"/>
-        <location filename="../../ui/windows/preferences/main.py" line="28"/>
+        <location filename="../../ui/windows/preferences/main.py" line="29"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
@@ -246,67 +246,68 @@
         <translation>Иконка</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/main.py" line="38"/>
+        <location filename="../../ui/windows/preferences/main.py" line="39"/>
         <source>General</source>
         <translation>Основные</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/main.py" line="41"/>
+        <location filename="../../ui/windows/preferences/main.py" line="45"/>
         <source>Models</source>
         <translation>Модели</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/main.py" line="44"/>
+        <location filename="../../ui/windows/preferences/main.py" line="48"/>
         <source>Prompts</source>
         <translation>Промпты</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/main.py" line="49"/>
+        <location filename="../../ui/windows/preferences/main.py" line="53"/>
         <source>OK</source>
         <translation>ОК</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="41"/>
+        <location filename="../../ui/windows/preferences/tab/general.py" line="40"/>
         <source>Language</source>
         <translation>Язык</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="46"/>
+        <location filename="../../ui/windows/preferences/tab/general.py" line="45"/>
         <source>Interface</source>
         <translation>Интерфейс</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="51"/>
+        <location filename="../../ui/windows/preferences/main.py" line="42"/>
+        <location filename="../../ui/windows/preferences/tab/general.py" line="50"/>
         <source>Generation</source>
         <translation>Генерация</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="73"/>
+        <location filename="../../ui/windows/preferences/tab/general.py" line="72"/>
         <source>Notifications</source>
         <translation>Уведомления</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="78"/>
+        <location filename="../../ui/windows/preferences/tab/general.py" line="77"/>
         <source>Show notifications</source>
         <translation>Показывать уведомления</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="124"/>
+        <location filename="../../ui/windows/preferences/tab/general.py" line="104"/>
         <source>Reset</source>
         <translation>Сбросить</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="107"/>
+        <location filename="../../ui/windows/preferences/tab/general.py" line="87"/>
         <source>Save path</source>
         <translation>Путь сохранения</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="120"/>
+        <location filename="../../ui/windows/preferences/tab/general.py" line="100"/>
         <source>Browse...</source>
         <translation>Выбрать...</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="136"/>
+        <location filename="../../ui/windows/preferences/tab/general.py" line="116"/>
         <source>Select folder</source>
         <translation>Выберите папку</translation>
     </message>

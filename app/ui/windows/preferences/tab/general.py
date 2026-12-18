@@ -34,7 +34,6 @@ class GeneralTab(PreferencesTab):
 
         self.add_language_editor()
         self.add_notifications_editor()
-        self.add_should_generate_editors()
         self.add_save_path_editor()
 
     def add_language_editor(self) -> None:
@@ -80,25 +79,6 @@ class GeneralTab(PreferencesTab):
         )
 
         self.main_layout.addWidget(group)
-
-    def add_should_generate_editors(self) -> None:
-        general = self.preferences_config.general
-
-        self.should_generate_concept_editor = add_checkbox_row(
-            self.main_layout,
-            ui("Generate concept"),
-            checked=general.should_generate_concept,
-        )
-        self.should_generate_metadata_editor = add_checkbox_row(
-            self.main_layout,
-            ui("Generate metadata"),
-            checked=general.should_generate_metadata,
-        )
-        self.should_generate_icon_editor = add_checkbox_row(
-            self.main_layout,
-            ui("Generate icon"),
-            checked=general.should_generate_icon,
-        )
 
     def add_save_path_editor(self) -> None:
         row = QHBoxLayout()
@@ -150,16 +130,6 @@ class GeneralTab(PreferencesTab):
 
         self.preferences_config.general.show_notifications = (
             self.show_notifications_editor.isChecked()
-        )
-
-        self.preferences_config.general.should_generate_concept = (
-            self.should_generate_concept_editor.isChecked()
-        )
-        self.preferences_config.general.should_generate_metadata = (
-            self.should_generate_metadata_editor.isChecked()
-        )
-        self.preferences_config.general.should_generate_icon = (
-            self.should_generate_icon_editor.isChecked()
         )
 
         save_path_str = self.save_path_editor.text()

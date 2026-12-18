@@ -26,14 +26,14 @@ class ConfiguratorDialog(BaseDialog):
         self.prompt_editor = PromptEditor()
         self.main_layout.addWidget(self.prompt_editor)
 
-        general = self.preferences_config.general
+        generation = self.preferences_config.generation
         configurator = self.preferences_config.configurator
 
         self.main_layout.addWidget(QLabel(ui("Concept")))
         self.should_generate_concept_editor = add_checkbox_row(
             self.main_layout,
             ui("Generate concept"),
-            checked=general.should_generate_concept,
+            checked=generation.should_generate_concept,
         )
         self.concept_editor = add_text_editor(
             self.main_layout,
@@ -45,7 +45,7 @@ class ConfiguratorDialog(BaseDialog):
         self.should_generate_metadata_editor = add_checkbox_row(
             self.main_layout,
             ui("Generate metadata"),
-            checked=general.should_generate_metadata,
+            checked=generation.should_generate_metadata,
         )
         self.metadata_editor = add_text_editor(
             self.main_layout,
@@ -57,7 +57,7 @@ class ConfiguratorDialog(BaseDialog):
         self.should_generate_icon_editor = add_checkbox_row(
             self.main_layout,
             ui("Generate icon"),
-            checked=general.should_generate_icon,
+            checked=generation.should_generate_icon,
         )
         self.icon_prompt_editor = add_text_editor(
             self.main_layout,
