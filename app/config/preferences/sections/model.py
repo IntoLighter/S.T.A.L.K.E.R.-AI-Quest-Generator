@@ -1,23 +1,22 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from config.constants.main import constants_config
-from config.preferences.sections.types import ModelType, TextOption
+from config.preferences.sections.types import TextOption, TextProvider
 from config.utils.mixins import CodeDefaultSectionMixin
 
 
 class ModelConfig(CodeDefaultSectionMixin, BaseModel):
-    text_model_type: ModelType = ModelType.Local
-    text_model_local: str = ""
-    text_model_remote: str = ""
-
-    @property
-    def current_text_model(self) -> str:
-        type_to_value = {
-            ModelType.Local: self.text_model_local,
-            ModelType.Remote: self.text_model_remote,
-        }
-        return type_to_value[self.text_model_type]
-
+    selected_text_provider_name: str = ""
+    text_providers: dict[str, TextProvider] = Field(default_factory=dict)
     icon_workflow: TextOption = TextOption(
         system=constants_config.resources.default_icon_workflow
     )
+
+    @property
+    def selected_text_provider(self) -> TextProvider | None:
+        return self.text_providers.get(self.selected_text_provider_name)
+
+    @property
+    def selected_text_model(self) -> str:
+        provider = self.selected_text_provider
+        return provider.model if provider is not None else ""

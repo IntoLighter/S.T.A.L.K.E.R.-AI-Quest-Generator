@@ -1,13 +1,8 @@
 import enum
 
-from pydantic import BaseModel, Field
+from pydantic import AnyHttpUrl, BaseModel, Field
 
 from config.utils.mixins import CodeDefaultOptionMixin
-
-
-class ModelType(enum.StrEnum):
-    Local = "local"
-    Remote = "remote"
 
 
 class Language(enum.StrEnum):
@@ -28,3 +23,9 @@ class TextOption(CodeDefaultOptionMixin, BaseModel):
     @property
     def value(self) -> str:
         return self.system if self.source is ValueSource.SYSTEM else self.custom
+
+
+class TextProvider(BaseModel):
+    base_url: AnyHttpUrl
+    api_key: str = ""
+    model: str = ""

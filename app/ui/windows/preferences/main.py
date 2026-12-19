@@ -14,7 +14,7 @@ from ui.windows.preferences.tab.base import PreferencesTab
 from ui.windows.preferences.tab.configurator import ConfiguratorTab
 from ui.windows.preferences.tab.general import GeneralTab
 from ui.windows.preferences.tab.generation import GenerationTab
-from ui.windows.preferences.tab.model import ModelTab
+from ui.windows.preferences.tab.model.main import ModelTab
 from ui.windows.preferences.tab.prompt.main import PromptTab
 
 

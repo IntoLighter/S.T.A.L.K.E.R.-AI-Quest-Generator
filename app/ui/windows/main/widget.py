@@ -83,7 +83,7 @@ class MainWidget(RetranslateMixin, QWidget):
             self.generate_quest_normal()
 
     def generate_quest_normal(self) -> None:
-        if not self.preferences_config.model.current_text_model:
+        if not self.preferences_config.model.selected_text_model:
             show_generation_start_error(
                 self,
                 err("generation_text_model_not_set"),
@@ -117,9 +117,11 @@ class MainWidget(RetranslateMixin, QWidget):
 
     @property
     def text_engine(self) -> TextEngine:
-        return create_text_engine(
-            self.preferences_config.model.text_model_type, self.preferences_config
-        )
+        provider = self.preferences_config.model.selected_text_provider
+        if provider is None:
+            msg = "Text provider is not selected"
+            raise RuntimeError(msg)
+        return create_text_engine(provider)
 
     def generate_quest(self, worker: BaseWorker) -> None:
         if self.is_generating:

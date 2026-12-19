@@ -18,7 +18,7 @@
     <message>
         <location filename="../../ui/windows/configurator/main.py" line="32"/>
         <location filename="../../ui/windows/main/tab/concept.py" line="18"/>
-        <location filename="../../ui/windows/main/widget.py" line="62"/>
+        <location filename="../../ui/windows/main/widget.py" line="61"/>
         <location filename="../../ui/windows/preferences/tab/configurator.py" line="18"/>
         <location filename="../../ui/windows/preferences/tab/prompt/main.py" line="22"/>
         <location filename="../../ui/windows/preferences/tab/prompt/tabs/concept.py" line="17"/>
@@ -34,7 +34,7 @@
     <message>
         <location filename="../../ui/windows/configurator/main.py" line="44"/>
         <location filename="../../ui/windows/main/tab/metadata.py" line="30"/>
-        <location filename="../../ui/windows/main/widget.py" line="65"/>
+        <location filename="../../ui/windows/main/widget.py" line="64"/>
         <location filename="../../ui/windows/preferences/tab/configurator.py" line="25"/>
         <location filename="../../ui/windows/preferences/tab/prompt/main.py" line="25"/>
         <location filename="../../ui/windows/preferences/tab/prompt/tabs/metadata.py" line="17"/>
@@ -66,6 +66,7 @@
     </message>
     <message>
         <location filename="../../ui/dialog.py" line="21"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="76"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
@@ -122,37 +123,37 @@
         <translation>Репозиторий</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="65"/>
+        <location filename="../../generation/workers/base.py" line="64"/>
         <source>Generating concept</source>
         <translation>Генерация концепта</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="75"/>
+        <location filename="../../generation/workers/base.py" line="74"/>
         <source>Generating metadata</source>
         <translation>Генерация метаданных</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="81"/>
+        <location filename="../../generation/workers/base.py" line="80"/>
         <source>Generating quest ID</source>
         <translation>Генерация ID квеста</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="90"/>
+        <location filename="../../generation/workers/base.py" line="89"/>
         <source>Generating icon prompt</source>
         <translation>Генерация промпта иконки</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="96"/>
+        <location filename="../../generation/workers/base.py" line="95"/>
         <source>Generating icon</source>
         <translation>Генерация иконки</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="236"/>
+        <location filename="../../generation/workers/base.py" line="245"/>
         <source>Saving data</source>
         <translation>Сохранение данных</translation>
     </message>
     <message>
-        <location filename="../../main.py" line="52"/>
+        <location filename="../../main.py" line="43"/>
         <source>Preferences file error</source>
         <translation>Ошибка файла настроек</translation>
     </message>
@@ -189,7 +190,7 @@
     </message>
     <message>
         <location filename="../../ui/windows/exception/main.py" line="15"/>
-        <location filename="../../ui/windows/main/widget.py" line="169"/>
+        <location filename="../../ui/windows/main/widget.py" line="166"/>
         <source>Error</source>
         <translation>Ошибка</translation>
     </message>
@@ -229,17 +230,17 @@
         <translation>Инфопоршни</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/widget.py" line="77"/>
+        <location filename="../../ui/windows/main/widget.py" line="76"/>
         <source>Generate quest</source>
         <translation>Сгенерировать квест</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/widget.py" line="75"/>
+        <location filename="../../ui/windows/main/widget.py" line="74"/>
         <source>Stop quest generation</source>
         <translation>Остановить генерацию квеста</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/widget.py" line="67"/>
+        <location filename="../../ui/windows/main/widget.py" line="66"/>
         <location filename="../../ui/windows/preferences/tab/prompt/main.py" line="28"/>
         <location filename="../../ui/windows/preferences/tab/prompt/tabs/icon.py" line="17"/>
         <source>Icon</source>
@@ -262,79 +263,185 @@
     </message>
     <message>
         <location filename="../../ui/windows/preferences/main.py" line="53"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="75"/>
         <source>OK</source>
         <translation>ОК</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="40"/>
+        <location filename="../../ui/windows/preferences/tab/general.py" line="42"/>
         <source>Language</source>
         <translation>Язык</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="45"/>
+        <location filename="../../ui/windows/preferences/tab/general.py" line="47"/>
         <source>Interface</source>
         <translation>Интерфейс</translation>
     </message>
     <message>
         <location filename="../../ui/windows/preferences/main.py" line="42"/>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="50"/>
+        <location filename="../../ui/windows/preferences/tab/general.py" line="52"/>
         <source>Generation</source>
         <translation>Генерация</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="72"/>
+        <location filename="../../ui/windows/preferences/tab/general.py" line="74"/>
         <source>Notifications</source>
         <translation>Уведомления</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="77"/>
+        <location filename="../../ui/windows/preferences/tab/general.py" line="79"/>
         <source>Show notifications</source>
         <translation>Показывать уведомления</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="104"/>
+        <location filename="../../ui/windows/preferences/tab/general.py" line="106"/>
         <source>Reset</source>
         <translation>Сбросить</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="87"/>
+        <location filename="../../ui/windows/preferences/tab/general.py" line="89"/>
         <source>Save path</source>
         <translation>Путь сохранения</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="100"/>
+        <location filename="../../ui/windows/preferences/tab/general.py" line="102"/>
         <source>Browse...</source>
         <translation>Выбрать...</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/general.py" line="116"/>
+        <location filename="../../ui/windows/preferences/tab/general.py" line="118"/>
         <source>Select folder</source>
         <translation>Выберите папку</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model.py" line="56"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="33"/>
         <source>Text</source>
         <translation>Текст</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model.py" line="62"/>
         <source>Local</source>
-        <translation>Локальная</translation>
+        <translation type="vanished">Локальная</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model.py" line="63"/>
         <source>Remote</source>
-        <translation>Удаленная</translation>
+        <translation type="vanished">Удаленная</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model.py" line="84"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="41"/>
+        <source>No provider selected</source>
+        <translation>Провайдер не выбран</translation>
+    </message>
+    <message>
+        <source>Remove provider</source>
+        <translation type="vanished">Удалить провайдера</translation>
+    </message>
+    <message>
+        <source>Text provider</source>
+        <translation type="vanished">Провайдер текстовых моделей</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="61"/>
+        <source>Select a model</source>
+        <translation>Выберите модель</translation>
+    </message>
+    <message>
+        <source>Refresh models</source>
+        <translation type="vanished">Обновить список моделей</translation>
+    </message>
+    <message>
+        <source>Text model</source>
+        <translation type="vanished">Текстовая модель</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="49"/>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="53"/>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="38"/>
+        <source>Provider</source>
+        <translation>Провайдер</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="65"/>
+        <source>Refresh</source>
+        <translation>Обновить</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="58"/>
+        <source>Model</source>
+        <translation>Модель</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="74"/>
         <source>Icon workflow</source>
         <translation>Workflow иконки</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model.py" line="101"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="122"/>
         <source>Loading models...</source>
         <translation>Загрузка моделей...</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="135"/>
+        <source>No models</source>
+        <translation>Нет моделей</translation>
+    </message>
+    <message>
+        <source>The provider returned no models.</source>
+        <translation type="vanished">Провайдер вернул пустой список моделей.</translation>
+    </message>
+    <message>
+        <source>Add provider</source>
+        <translation type="vanished">Добавить провайдера</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="36"/>
+        <source>Provider name</source>
+        <translation>Имя провайдера</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="44"/>
+        <source>OpenAI-compatible API URL</source>
+        <translation>Адрес OpenAI-совместимого API</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="52"/>
+        <source>Test connection</source>
+        <translation>Проверить соединение</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="122"/>
+        <source>Checking connection...</source>
+        <translation>Проверка соединения…</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="136"/>
+        <source>Connection successful</source>
+        <translation>Соединение установлено</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="32"/>
+        <source>New provider</source>
+        <translation>Новый провайдер</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation type="vanished">Название</translation>
+    </message>
+    <message>
+        <source>API URL</source>
+        <translation type="vanished">Адрес API</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="47"/>
+        <source>API key (optional)</source>
+        <translation>Ключ API (необязательно)</translation>
     </message>
 </context>
 </TS>

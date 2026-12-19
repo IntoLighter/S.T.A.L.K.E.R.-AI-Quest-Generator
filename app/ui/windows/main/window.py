@@ -83,7 +83,7 @@ class MainWindow(RetranslateMixin, QMainWindow):
 
     @Slot()
     def show_configurator(self) -> None:
-        if not self.preferences_config.model.current_text_model:
+        if not self.preferences_config.model.selected_text_model:
             QMessageBox.warning(
                 self,
                 ui("Settings error"),
@@ -150,7 +150,7 @@ class MainWindow(RetranslateMixin, QMainWindow):
         )
 
     def set_parameters_unspecified_restrictions(self) -> None:
-        if not self.preferences_config.model.current_text_model:
+        if not self.preferences_config.model.selected_text_model:
             self.show_status(ui("Text model is not set"))
         elif not self.preferences_config.general.save_path:
             self.show_status(ui("Save path is not set"))

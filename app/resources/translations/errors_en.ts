@@ -9,32 +9,32 @@
         <translation>Cannot start the configurator. Text model is not set.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="187"/>
+        <location filename="../../generation/workers/base.py" line="194"/>
         <source>quest_id_generation_failed</source>
         <translation>Failed to generate quest ID. Using fallback.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="195"/>
+        <location filename="../../generation/workers/base.py" line="204"/>
         <source>text_server_connection_failed</source>
         <translation>Connection error. Check that the text generation program is running.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="200"/>
+        <location filename="../../generation/workers/base.py" line="209"/>
         <source>text_generation_failed</source>
         <translation>Text generation error. Check the generation program output.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="205"/>
+        <location filename="../../generation/workers/base.py" line="214"/>
         <source>metadata_json_invalid</source>
         <translation>Invalid metadata JSON. Try to fix the JSON with an online tool and run it through the configurator.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="208"/>
+        <location filename="../../generation/workers/base.py" line="217"/>
         <source>image_generation_failed</source>
         <translation>Image generation error.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="225"/>
+        <location filename="../../generation/workers/base.py" line="234"/>
         <source>files_saving_failed</source>
         <translation>Errors while saving files</translation>
     </message>
@@ -59,14 +59,42 @@
         <translation>An unexpected error occurred</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/widget.py" line="90"/>
+        <location filename="../../ui/windows/main/widget.py" line="89"/>
         <source>generation_text_model_not_set</source>
         <translation>Cannot start generation. Text model is not set.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/widget.py" line="97"/>
+        <location filename="../../ui/windows/main/widget.py" line="96"/>
         <source>generation_concept_disabled</source>
         <translation>Cannot start generation. Concept generation is disabled.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="86"/>
+        <source>text_provider_name_required</source>
+        <translation>Enter a provider name.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="89"/>
+        <source>text_provider_name_duplicate</source>
+        <translation>A provider with this name already exists.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="69"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="94"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="117"/>
+        <source>text_provider_url_invalid</source>
+        <translation>Enter a valid HTTP or HTTPS API URL.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="68"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="133"/>
+        <source>text_provider_connection_failed</source>
+        <translation>Could not connect. Check the API URL and key.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="133"/>
+        <source>text_provider_models_unavailable</source>
+        <translation>Could not load models.</translation>
     </message>
 </context>
 </TS>

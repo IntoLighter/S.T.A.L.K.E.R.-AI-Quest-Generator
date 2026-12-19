@@ -64,7 +64,7 @@ class TextEngine:
             },
         }
 
-    def get_models(self, retries: int = 0) -> list[str]:
+    def get_models(self, retries: int = 0) -> list[str] | None:
         try:
             return [
                 model.id
@@ -76,9 +76,7 @@ class TextEngine:
                 .data
             ]
         except Exception as e:
-            # Expected while the server is down or the URL is being typed,
-            # so no traceback
             logger.warning(
                 "Failed to fetch text models from {}: {!r}", self.client.base_url, e
             )
-            return []
+            return None
