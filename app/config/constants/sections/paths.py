@@ -21,6 +21,10 @@ class PathsConfig(BaseModel):
         return self.config_path / "preferences.json"
 
     @cached_property
+    def prompt_templates_path(self) -> Path:
+        return self.config_path / "prompt_templates.json"
+
+    @cached_property
     def local_data_path(self) -> Path:
         path = Path(
             QStandardPaths.writableLocation(

@@ -4,7 +4,7 @@
 <context>
     <name></name>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="90"/>
+        <location filename="../../ui/windows/main/window.py" line="95"/>
         <source>configurator_text_model_not_set</source>
         <translation>Невозможно запустить конфигуратор. Текстовая модель не задана.</translation>
     </message>
@@ -39,17 +39,17 @@
         <translation>Ошибки при сохранении файлов</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="78"/>
+        <location filename="../../ui/windows/configurator/main.py" line="84"/>
         <source>generation_empty</source>
         <translation>Невозможно запустить пустую генерацию.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="86"/>
+        <location filename="../../ui/windows/configurator/main.py" line="92"/>
         <source>metadata_without_concept</source>
         <translation>Невозможно сгенерировать метаданные без концепта.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="94"/>
+        <location filename="../../ui/windows/configurator/main.py" line="100"/>
         <source>icon_prompt_without_concept</source>
         <translation>Невозможно сгенерировать промпт иконки без концепта.</translation>
     </message>
@@ -59,35 +59,35 @@
         <translation>Произошла непредвиденная ошибка</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/widget.py" line="89"/>
+        <location filename="../../ui/windows/main/widget.py" line="94"/>
         <source>generation_text_model_not_set</source>
         <translation>Невозможно запустить генерацию. Текстовая модель не задана.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/widget.py" line="96"/>
+        <location filename="../../ui/windows/main/widget.py" line="101"/>
         <source>generation_concept_disabled</source>
         <translation>Невозможно запустить генерацию. Отключена генерация концепта.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="86"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="83"/>
         <source>text_provider_name_required</source>
         <translation>Введите имя провайдера.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="89"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="86"/>
         <source>text_provider_name_duplicate</source>
         <translation>Провайдер с таким именем уже существует.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="69"/>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="94"/>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="117"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="66"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="91"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="114"/>
         <source>text_provider_url_invalid</source>
         <translation>Введите корректный адрес API с протоколом HTTP или HTTPS.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="68"/>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="133"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="65"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="130"/>
         <source>text_provider_connection_failed</source>
         <translation>Не удалось подключиться. Проверьте адрес API и ключ.</translation>
     </message>
@@ -95,6 +95,41 @@
         <location filename="../../ui/windows/preferences/tab/model/main.py" line="133"/>
         <source>text_provider_models_unavailable</source>
         <translation>Не удалось загрузить модели.</translation>
+    </message>
+    <message>
+        <location filename="../../config/prompt_templates/repository.py" line="25"/>
+        <source>prompt_templates_read_failed</source>
+        <translation>Не удалось прочитать файл шаблонов промптов.</translation>
+    </message>
+    <message>
+        <location filename="../../config/prompt_templates/repository.py" line="31"/>
+        <location filename="../../config/prompt_templates/repository.py" line="40"/>
+        <location filename="../../config/prompt_templates/repository.py" line="71"/>
+        <source>prompt_template_missing</source>
+        <translation>Шаблон больше не существует.</translation>
+    </message>
+    <message>
+        <location filename="../../config/prompt_templates/repository.py" line="56"/>
+        <source>prompt_template_name_required</source>
+        <translation>Введите название шаблона.</translation>
+    </message>
+    <message>
+        <location filename="../../config/prompt_templates/repository.py" line="58"/>
+        <source>prompt_template_name_duplicate</source>
+        <translation>Шаблон с таким названием уже существует.</translation>
+    </message>
+    <message>
+        <location filename="../../config/prompt_templates/repository.py" line="65"/>
+        <location filename="../../config/prompt_templates/repository.py" line="79"/>
+        <location filename="../../config/prompt_templates/repository.py" line="82"/>
+        <location filename="../../config/prompt_templates/repository.py" line="84"/>
+        <source>prompt_templates_write_failed</source>
+        <translation>Не удалось сохранить файл шаблонов промптов.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/widgets/prompt/edit.py" line="33"/>
+        <source>prompt_template_text_required</source>
+        <translation>Введите текст промпта.</translation>
     </message>
 </context>
 </TS>

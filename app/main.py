@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 from config.constants.main import constants_config
 from config.preferences.main import PreferencesConfig
 from config.preferences.repository import PreferencesRepository
+from config.prompt_templates.repository import PromptTemplateRepository
 from ui.windows.exception.main import ExceptionDialog
 from ui.windows.main.window import MainWindow
 from utils.logging import log_environment, log_unhandled_exception, setup_logging
@@ -70,6 +71,9 @@ if __name__ == "__main__":
     window = MainWindow(
         preferences_config=preferences_config,
         preferences_repository=preferences_repository,
+        prompt_template_repository=PromptTemplateRepository(
+            constants_config.paths.prompt_templates_path
+        ),
     )
     window.show()
 

@@ -4,7 +4,7 @@
 <context>
     <name></name>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="90"/>
+        <location filename="../../ui/windows/main/window.py" line="95"/>
         <source>configurator_text_model_not_set</source>
         <translation>Cannot start the configurator. Text model is not set.</translation>
     </message>
@@ -39,17 +39,17 @@
         <translation>Errors while saving files</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="78"/>
+        <location filename="../../ui/windows/configurator/main.py" line="84"/>
         <source>generation_empty</source>
         <translation>Cannot start an empty generation.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="86"/>
+        <location filename="../../ui/windows/configurator/main.py" line="92"/>
         <source>metadata_without_concept</source>
         <translation>Cannot generate metadata without a concept.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="94"/>
+        <location filename="../../ui/windows/configurator/main.py" line="100"/>
         <source>icon_prompt_without_concept</source>
         <translation>Cannot generate an icon prompt without a concept.</translation>
     </message>
@@ -59,35 +59,35 @@
         <translation>An unexpected error occurred</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/widget.py" line="89"/>
+        <location filename="../../ui/windows/main/widget.py" line="94"/>
         <source>generation_text_model_not_set</source>
         <translation>Cannot start generation. Text model is not set.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/widget.py" line="96"/>
+        <location filename="../../ui/windows/main/widget.py" line="101"/>
         <source>generation_concept_disabled</source>
         <translation>Cannot start generation. Concept generation is disabled.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="86"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="83"/>
         <source>text_provider_name_required</source>
         <translation>Enter a provider name.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="89"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="86"/>
         <source>text_provider_name_duplicate</source>
         <translation>A provider with this name already exists.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="69"/>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="94"/>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="117"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="66"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="91"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="114"/>
         <source>text_provider_url_invalid</source>
         <translation>Enter a valid HTTP or HTTPS API URL.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="68"/>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="133"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="65"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="130"/>
         <source>text_provider_connection_failed</source>
         <translation>Could not connect. Check the API URL and key.</translation>
     </message>
@@ -95,6 +95,41 @@
         <location filename="../../ui/windows/preferences/tab/model/main.py" line="133"/>
         <source>text_provider_models_unavailable</source>
         <translation>Could not load models.</translation>
+    </message>
+    <message>
+        <location filename="../../config/prompt_templates/repository.py" line="25"/>
+        <source>prompt_templates_read_failed</source>
+        <translation>Could not read the prompt templates file.</translation>
+    </message>
+    <message>
+        <location filename="../../config/prompt_templates/repository.py" line="31"/>
+        <location filename="../../config/prompt_templates/repository.py" line="40"/>
+        <location filename="../../config/prompt_templates/repository.py" line="71"/>
+        <source>prompt_template_missing</source>
+        <translation>This template no longer exists.</translation>
+    </message>
+    <message>
+        <location filename="../../config/prompt_templates/repository.py" line="56"/>
+        <source>prompt_template_name_required</source>
+        <translation>Enter a template name.</translation>
+    </message>
+    <message>
+        <location filename="../../config/prompt_templates/repository.py" line="58"/>
+        <source>prompt_template_name_duplicate</source>
+        <translation>A template with this name already exists.</translation>
+    </message>
+    <message>
+        <location filename="../../config/prompt_templates/repository.py" line="65"/>
+        <location filename="../../config/prompt_templates/repository.py" line="79"/>
+        <location filename="../../config/prompt_templates/repository.py" line="82"/>
+        <location filename="../../config/prompt_templates/repository.py" line="84"/>
+        <source>prompt_templates_write_failed</source>
+        <translation>Could not save the prompt templates file.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/widgets/prompt/edit.py" line="33"/>
+        <source>prompt_template_text_required</source>
+        <translation>Enter the prompt text.</translation>
     </message>
 </context>
 </TS>

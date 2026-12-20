@@ -3,6 +3,7 @@ from pathlib import Path
 from config.constants.main import constants_config
 from config.preferences.main import PreferencesConfig
 from config.preferences.repository import PreferencesRepository
+from config.prompt_templates.repository import PromptTemplateRepository
 from PySide6.QtCore import Qt, QUrl, Slot
 from PySide6.QtGui import QAction, QCloseEvent, QDesktopServices, QKeySequence
 from PySide6.QtWidgets import (
@@ -26,12 +27,14 @@ class MainWindow(RetranslateMixin, QMainWindow):
         self,
         preferences_config: PreferencesConfig,
         preferences_repository: PreferencesRepository,
+        prompt_template_repository: PromptTemplateRepository,
     ) -> None:
         super().__init__()
         self.resize(*constants_config.ui.window_size)
         self.setWindowTitle(constants_config.app.name)
         self.preferences_config = preferences_config
         self.preferences_repository = preferences_repository
+        self.prompt_template_repository = prompt_template_repository
         self.close_requested = False
 
         self.tray = Tray()
@@ -40,7 +43,9 @@ class MainWindow(RetranslateMixin, QMainWindow):
         self.tray.messageClicked.connect(self.on_tray_message_clicked)
         self.tray_message_quest_path: Path | None = None
 
-        self.main_widget = MainWidget(preferences_config=self.preferences_config)
+        self.main_widget = MainWidget(
+            self.preferences_config, self.prompt_template_repository
+        )
         self.main_widget.status_update_signal.connect(self.show_status)
         self.main_widget.generation_started.connect(self.on_generation_started)
         self.main_widget.generation_completed.connect(self.on_generation_completed)
@@ -92,7 +97,9 @@ class MainWindow(RetranslateMixin, QMainWindow):
             return
 
         dialog = ConfiguratorDialog(
-            parent=self, preferences_config=self.preferences_config
+            parent=self,
+            preferences_config=self.preferences_config,
+            prompt_template_repository=self.prompt_template_repository,
         )
         result = dialog.exec()
         if result == QDialog.DialogCode.Accepted:

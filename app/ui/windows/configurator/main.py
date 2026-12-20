@@ -1,5 +1,6 @@
 from config.constants.main import constants_config
 from config.preferences.main import PreferencesConfig
+from config.prompt_templates.repository import PromptTemplateRepository
 from generation.entity import ConfiguratorParameters
 from loguru import logger
 from PySide6.QtWidgets import (
@@ -11,11 +12,16 @@ from utils.translation import err, ui
 from ui.dialog import BaseDialog
 from ui.utils.layout import add_checkbox_row, add_text_editor, get_layout_with_scroll
 from ui.utils.message import show_generation_start_error
-from ui.widgets.prompt import PromptEditor
+from ui.widgets.prompt.main import PromptEditor
 
 
 class ConfiguratorDialog(BaseDialog):
-    def __init__(self, parent: QWidget, preferences_config: PreferencesConfig) -> None:
+    def __init__(
+        self,
+        parent: QWidget,
+        preferences_config: PreferencesConfig,
+        prompt_template_repository: PromptTemplateRepository,
+    ) -> None:
         super().__init__(parent)
         self.setWindowTitle(ui("Configurator"))
         self.preferences_config = preferences_config
@@ -23,7 +29,7 @@ class ConfiguratorDialog(BaseDialog):
 
         self.main_layout = get_layout_with_scroll(self)
 
-        self.prompt_editor = PromptEditor()
+        self.prompt_editor = PromptEditor(prompt_template_repository)
         self.main_layout.addWidget(self.prompt_editor)
 
         generation = self.preferences_config.generation

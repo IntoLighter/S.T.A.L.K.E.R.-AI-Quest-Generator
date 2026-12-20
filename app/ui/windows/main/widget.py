@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from config.preferences.main import PreferencesConfig
+from config.prompt_templates.repository import PromptTemplateRepository
 from generation.engines.image.factory import create_image_engine
 from generation.engines.text.factory import create_text_engine
 from generation.engines.text.main import TextEngine
@@ -24,7 +25,7 @@ from ui.utils.layout import get_layout_with_scroll
 from ui.utils.message import show_generation_start_error
 from ui.utils.retranslate import RetranslateMixin
 from ui.utils.tabs import get_tabs
-from ui.widgets.prompt import PromptEditor
+from ui.widgets.prompt.main import PromptEditor
 from ui.windows.exception.main import ExceptionDialog
 from ui.windows.main.tab.base import GenerationTab
 from ui.windows.main.tab.concept import ConceptTab
@@ -37,7 +38,11 @@ class MainWidget(RetranslateMixin, QWidget):
     generation_started = Signal()
     generation_completed = Signal(object)  # Path | None
 
-    def __init__(self, preferences_config: PreferencesConfig) -> None:
+    def __init__(
+        self,
+        preferences_config: PreferencesConfig,
+        prompt_template_repository: PromptTemplateRepository,
+    ) -> None:
         super().__init__()
         self.preferences_config = preferences_config
         self.worker: BaseWorker | None = None
@@ -45,7 +50,7 @@ class MainWidget(RetranslateMixin, QWidget):
 
         self.main_layout = get_layout_with_scroll(self)
 
-        self.prompt_editor = PromptEditor()
+        self.prompt_editor = PromptEditor(prompt_template_repository)
         self.main_layout.addWidget(self.prompt_editor)
 
         self.generate_button = QPushButton()
