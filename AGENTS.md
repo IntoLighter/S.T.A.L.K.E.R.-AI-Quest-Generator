@@ -21,6 +21,12 @@
 - For headless Qt checks, set `QT_QPA_PLATFORM=offscreen`. Use temporary
   application data for checks that write files.
 
+## Python formatting
+
+- Use one blank line between distinct logical steps within a function or
+  method. Separate setup from the checks that follow and consecutive guard
+  clauses from each other. Keep statements that implement the same step together.
+
 ## Configuration
 
 - When changing the application configuration format, do not add migration code
