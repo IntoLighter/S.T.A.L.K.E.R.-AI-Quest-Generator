@@ -9,32 +9,32 @@
         <translation>Невозможно запустить конфигуратор. Текстовая модель не задана.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="194"/>
+        <location filename="../../generation/workers/base.py" line="195"/>
         <source>quest_id_generation_failed</source>
         <translation>Ошибка генерации ID квеста. Используется fallback.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="204"/>
+        <location filename="../../generation/workers/base.py" line="205"/>
         <source>text_server_connection_failed</source>
         <translation>Ошибка подключения. Проверьте, запущена ли программа генерации текста.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="209"/>
+        <location filename="../../generation/workers/base.py" line="210"/>
         <source>text_generation_failed</source>
         <translation>Ошибка генерации текста. Проверьте вывод программы генерации.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="214"/>
+        <location filename="../../generation/workers/base.py" line="215"/>
         <source>metadata_json_invalid</source>
         <translation>Невалидный json метаданных. Попробуйте исправить json через соответствующие сайты и прогоните его через конфигуратор.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="217"/>
+        <location filename="../../generation/workers/base.py" line="218"/>
         <source>image_generation_failed</source>
         <translation>Возникла ошибка генерации изображения.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="234"/>
+        <location filename="../../generation/workers/base.py" line="235"/>
         <source>files_saving_failed</source>
         <translation>Ошибки при сохранении файлов</translation>
     </message>
@@ -132,9 +132,14 @@
         <translation>Введите текст промпта.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/main.py" line="69"/>
+        <location filename="../../ui/windows/preferences/main.py" line="70"/>
         <source>preferences_write_failed</source>
         <translation>Не удалось сохранить настройки. Изменения остались в этом окне.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/image/main.py" line="39"/>
+        <source>icon_workflow_timed_out</source>
+        <translation>ComfyUI не завершил генерацию иконки за {seconds:g} сек.</translation>
     </message>
 </context>
 </TS>

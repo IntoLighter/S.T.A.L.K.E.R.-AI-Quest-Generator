@@ -9,6 +9,7 @@ class GenerationConfig(BaseModel):
     text_reasoning_effort: ReasoningEffort = "none"
     text_models_list_timeout: float = 5
 
+    icon_workflow_timeout: float = 5 * 60
     icon_download_timeout: float = 60
     icon_seed_limit: int = 2**63
 

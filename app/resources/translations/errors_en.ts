@@ -9,32 +9,32 @@
         <translation>Cannot start the configurator. Text model is not set.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="194"/>
+        <location filename="../../generation/workers/base.py" line="195"/>
         <source>quest_id_generation_failed</source>
         <translation>Failed to generate quest ID. Using fallback.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="204"/>
+        <location filename="../../generation/workers/base.py" line="205"/>
         <source>text_server_connection_failed</source>
         <translation>Connection error. Check that the text generation program is running.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="209"/>
+        <location filename="../../generation/workers/base.py" line="210"/>
         <source>text_generation_failed</source>
         <translation>Text generation error. Check the generation program output.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="214"/>
+        <location filename="../../generation/workers/base.py" line="215"/>
         <source>metadata_json_invalid</source>
         <translation>Invalid metadata JSON. Try to fix the JSON with an online tool and run it through the configurator.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="217"/>
+        <location filename="../../generation/workers/base.py" line="218"/>
         <source>image_generation_failed</source>
         <translation>Image generation error.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="234"/>
+        <location filename="../../generation/workers/base.py" line="235"/>
         <source>files_saving_failed</source>
         <translation>Errors while saving files</translation>
     </message>
@@ -132,9 +132,14 @@
         <translation>Enter the prompt text.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/main.py" line="69"/>
+        <location filename="../../ui/windows/preferences/main.py" line="70"/>
         <source>preferences_write_failed</source>
         <translation>Could not save settings. Your changes are still in this window.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/image/main.py" line="39"/>
+        <source>icon_workflow_timed_out</source>
+        <translation>ComfyUI did not finish generating the icon within {seconds:g} seconds.</translation>
     </message>
 </context>
 </TS>
