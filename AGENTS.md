@@ -40,6 +40,8 @@
 
 ## Commit title
 
+- Write commit titles as entries for `CHANGELOG.md`.
+- In `fix` commit titles, state the bug or incorrect behavior that was fixed.
 - At the end of each session that changes code, include one suggested commit
   title in the final response that summarizes all changes made across the
   current thread. Review the repository's recent commits and match the style
