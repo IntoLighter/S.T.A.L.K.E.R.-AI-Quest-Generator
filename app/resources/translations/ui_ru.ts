@@ -94,13 +94,13 @@
     </message>
     <message>
         <location filename="../../ui/windows/main/window.py" line="153"/>
-        <source>Quest generated</source>
-        <translation>Квест сгенерирован</translation>
+        <source>Quest generation finished</source>
+        <translation>Генерация квеста завершена</translation>
     </message>
     <message>
         <location filename="../../ui/windows/main/window.py" line="155"/>
-        <source>Quest generated. Click to open the folder</source>
-        <translation>Квест сгенерирован. Нажмите, чтобы открыть папку</translation>
+        <source>Quest generation finished. Click to open the folder</source>
+        <translation>Генерация квеста завершена. Нажмите, чтобы открыть папку</translation>
     </message>
     <message>
         <location filename="../../ui/windows/main/window.py" line="166"/>

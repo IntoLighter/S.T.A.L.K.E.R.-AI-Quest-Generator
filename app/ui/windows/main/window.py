@@ -150,9 +150,9 @@ class MainWindow(RetranslateMixin, QMainWindow):
 
     def show_generation_complete_tray_message(self) -> None:
         if self.tray_message_quest_path is None:
-            message = ui("Quest generated")
+            message = ui("Quest generation finished")
         else:
-            message = ui("Quest generated. Click to open the folder")
+            message = ui("Quest generation finished. Click to open the folder")
 
         self.tray.showMessage(
             constants_config.app.name,
