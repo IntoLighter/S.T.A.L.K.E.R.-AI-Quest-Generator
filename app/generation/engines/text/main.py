@@ -6,6 +6,9 @@ from openai import Omit, OpenAI, omit
 from openai.types.chat import ChatCompletionMessageParam
 from openai.types.shared_params import ResponseFormatJSONSchema
 from pydantic import BaseModel
+from utils.translation import err
+
+from generation.errors import TextGenerationError
 
 
 class TextEngine:
@@ -28,7 +31,16 @@ class TextEngine:
             response_format=self._response_format(schema),
         )
 
-        return response.choices[0].message.content or ""
+        if not response.choices:
+            raise TextGenerationError(err("text_response_empty"))
+
+        choice = response.choices[0]
+        if choice.message.refusal:
+            raise TextGenerationError(err("text_response_refused"))
+
+        text = choice.message.content or ""
+        self._validate_response(choice.finish_reason, has_text=bool(text.strip()))
+        return text
 
     def stream(
         self,
@@ -44,9 +56,46 @@ class TextEngine:
             response_format=self._response_format(schema),
         )
 
-        for response in stream:
-            if response.choices:
-                yield response.choices[0].delta.content or ""
+        finish_reason = None
+        has_text = False
+
+        with stream:
+            for response in stream:
+                if not response.choices:
+                    continue
+
+                choice = response.choices[0]
+                if choice.delta.refusal:
+                    raise TextGenerationError(err("text_response_refused"))
+
+                token = choice.delta.content
+                if token:
+                    has_text = has_text or bool(token.strip())
+                    yield token
+
+                if choice.finish_reason is not None:
+                    finish_reason = choice.finish_reason
+                    break
+
+        self._validate_response(finish_reason, has_text=has_text)
+
+    @staticmethod
+    def _validate_response(finish_reason: str | None, *, has_text: bool) -> None:
+        match finish_reason:
+            case "stop" if has_text:
+                return
+            case "stop" | None if not has_text:
+                message = err("text_response_empty")
+            case "length":
+                message = err("text_response_truncated")
+            case None:
+                message = err("text_response_incomplete")
+            case _:
+                message = err("text_response_unexpected_finish").format(
+                    reason=finish_reason
+                )
+
+        raise TextGenerationError(message)
 
     @staticmethod
     def _response_format(

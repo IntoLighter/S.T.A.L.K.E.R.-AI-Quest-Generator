@@ -1,3 +1,7 @@
+class TextGenerationError(Exception):
+    pass
+
+
 class ImageGenerationError(Exception):
     pass
 

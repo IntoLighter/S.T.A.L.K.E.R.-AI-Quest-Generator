@@ -9,32 +9,32 @@
         <translation>Невозможно запустить конфигуратор. Текстовая модель не задана.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="195"/>
+        <location filename="../../generation/workers/base.py" line="199"/>
         <source>quest_id_generation_failed</source>
         <translation>Ошибка генерации ID квеста. Используется fallback.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="205"/>
+        <location filename="../../generation/workers/base.py" line="209"/>
         <source>text_server_connection_failed</source>
         <translation>Ошибка подключения. Проверьте, запущена ли программа генерации текста.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="210"/>
+        <location filename="../../generation/workers/base.py" line="214"/>
         <source>text_generation_failed</source>
         <translation>Ошибка генерации текста. Проверьте вывод программы генерации.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="215"/>
+        <location filename="../../generation/workers/base.py" line="221"/>
         <source>metadata_json_invalid</source>
         <translation>Невалидный json метаданных. Попробуйте исправить json через соответствующие сайты и прогоните его через конфигуратор.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="218"/>
+        <location filename="../../generation/workers/base.py" line="224"/>
         <source>image_generation_failed</source>
         <translation>Возникла ошибка генерации изображения.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="235"/>
+        <location filename="../../generation/workers/base.py" line="241"/>
         <source>files_saving_failed</source>
         <translation>Ошибки при сохранении файлов</translation>
     </message>
@@ -140,6 +140,33 @@
         <location filename="../../generation/engines/image/main.py" line="39"/>
         <source>icon_workflow_timed_out</source>
         <translation>ComfyUI не завершил генерацию иконки за {seconds:g} сек.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/text/main.py" line="35"/>
+        <location filename="../../generation/engines/text/main.py" line="88"/>
+        <source>text_response_empty</source>
+        <translation>Модель не вернула текст.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/text/main.py" line="39"/>
+        <location filename="../../generation/engines/text/main.py" line="69"/>
+        <source>text_response_refused</source>
+        <translation>Модель отказалась отвечать.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/text/main.py" line="90"/>
+        <source>text_response_truncated</source>
+        <translation>Достигнут лимит токенов. Ответ модели обрезан.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/text/main.py" line="92"/>
+        <source>text_response_incomplete</source>
+        <translation>Ответ завершился без статуса окончания генерации.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/text/main.py" line="94"/>
+        <source>text_response_unexpected_finish</source>
+        <translation>Модель завершила генерацию со статусом {reason}.</translation>
     </message>
 </context>
 </TS>

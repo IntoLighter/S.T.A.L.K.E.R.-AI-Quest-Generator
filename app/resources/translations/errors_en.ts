@@ -9,32 +9,32 @@
         <translation>Cannot start the configurator. Text model is not set.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="195"/>
+        <location filename="../../generation/workers/base.py" line="199"/>
         <source>quest_id_generation_failed</source>
         <translation>Failed to generate quest ID. Using fallback.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="205"/>
+        <location filename="../../generation/workers/base.py" line="209"/>
         <source>text_server_connection_failed</source>
         <translation>Connection error. Check that the text generation program is running.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="210"/>
+        <location filename="../../generation/workers/base.py" line="214"/>
         <source>text_generation_failed</source>
         <translation>Text generation error. Check the generation program output.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="215"/>
+        <location filename="../../generation/workers/base.py" line="221"/>
         <source>metadata_json_invalid</source>
         <translation>Invalid metadata JSON. Try to fix the JSON with an online tool and run it through the configurator.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="218"/>
+        <location filename="../../generation/workers/base.py" line="224"/>
         <source>image_generation_failed</source>
         <translation>Image generation error.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="235"/>
+        <location filename="../../generation/workers/base.py" line="241"/>
         <source>files_saving_failed</source>
         <translation>Errors while saving files</translation>
     </message>
@@ -140,6 +140,33 @@
         <location filename="../../generation/engines/image/main.py" line="39"/>
         <source>icon_workflow_timed_out</source>
         <translation>ComfyUI did not finish generating the icon within {seconds:g} seconds.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/text/main.py" line="35"/>
+        <location filename="../../generation/engines/text/main.py" line="88"/>
+        <source>text_response_empty</source>
+        <translation>The model returned no text.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/text/main.py" line="39"/>
+        <location filename="../../generation/engines/text/main.py" line="69"/>
+        <source>text_response_refused</source>
+        <translation>The model refused to respond.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/text/main.py" line="90"/>
+        <source>text_response_truncated</source>
+        <translation>Generation reached the token limit. The response is incomplete.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/text/main.py" line="92"/>
+        <source>text_response_incomplete</source>
+        <translation>The response ended without a completion status.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/text/main.py" line="94"/>
+        <source>text_response_unexpected_finish</source>
+        <translation>The model ended generation with status {reason}.</translation>
     </message>
 </context>
 </TS>

@@ -12,7 +12,11 @@ from utils.translation import err, ui
 from generation.engines.image.main import ImageEngine
 from generation.engines.text.main import TextEngine
 from generation.entity import GenerationResult, IconRecords, QuestData
-from generation.errors import ImageGenerationError, MetadataParseError
+from generation.errors import (
+    ImageGenerationError,
+    MetadataParseError,
+    TextGenerationError,
+)
 from generation.services.building import create_quest_data
 from generation.services.language import add_generation_language
 from generation.services.saving import QuestSaver
@@ -209,6 +213,8 @@ class BaseWorker(QObject):
                     e,
                     err("text_generation_failed"),
                 )
+            case TextGenerationError():
+                self.handle_exception(e, str(e))
             case MetadataParseError():
                 self.handle_exception(
                     e,
