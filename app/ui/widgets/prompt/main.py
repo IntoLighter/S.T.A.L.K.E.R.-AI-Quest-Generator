@@ -13,13 +13,13 @@ from PySide6.QtWidgets import (
     QLabel,
     QMenu,
     QMessageBox,
-    QPlainTextEdit,
     QToolButton,
     QVBoxLayout,
     QWidget,
 )
 from utils.translation import ui
 
+from ui.utils.layout import add_text_editor
 from ui.utils.retranslate import RetranslateMixin
 from ui.widgets.prompt.manage import PromptTemplatesManageDialog
 
@@ -34,10 +34,36 @@ class PromptEditor(RetranslateMixin, QWidget):
     def __init__(self, repository: PromptTemplateRepository) -> None:
         super().__init__()
         self.repository = repository
-        self.main_layout = QVBoxLayout(self)
-        self.main_layout.setContentsMargins(0, 0, 0, 0)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
 
-        self.add_prompt_editor()
+        header = QHBoxLayout()
+        layout.addLayout(header)
+
+        self.prompt_label = QLabel()
+        header.addWidget(self.prompt_label, stretch=1)
+
+        self.templates_button = QToolButton()
+        self.templates_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        self.templates_button.setStyleSheet(
+            "QToolButton::menu-indicator { width: 0px; image: none; }"
+        )
+        header.addWidget(self.templates_button)
+
+        menu = QMenu(self.templates_button)
+        self.load_template_action = menu.addAction("", self.load_template)
+        self.save_template_action = menu.addAction("", self.save_template)
+        self.update_template_action = menu.addAction("", self.update_template)
+        menu.addSeparator()
+        self.manage_templates_action = menu.addAction("", self.manage_templates)
+        self.templates_button.setMenu(menu)
+
+        self.prompt_editor = add_text_editor(
+            layout, "", constants_config.ui.editor_size
+        )
+        self.prompt_editor.textChanged.connect(self.update_template_actions)
+        self.update_template_actions()
+
         self.retranslate_ui()
 
     def retranslate_ui(self) -> None:
@@ -49,46 +75,9 @@ class PromptEditor(RetranslateMixin, QWidget):
         self.update_template_action.setText(ui("Update template"))
         self.manage_templates_action.setText(ui("Manage templates"))
 
-    def add_prompt_editor(self) -> None:
-        header = QHBoxLayout()
-        self.main_layout.addLayout(header)
-
-        self.prompt_label = QLabel()
-        header.addWidget(self.prompt_label, stretch=1)
-
-        self.add_templates_menu(header)
-
-        self.prompt_editor = QPlainTextEdit()
-        self.prompt_editor.setMinimumHeight(constants_config.ui.editor_size.height)
-        self.main_layout.addWidget(
-            self.prompt_editor, constants_config.ui.editor_size.stretch
-        )
-        self.prompt_editor.textChanged.connect(self.update_template_actions)
-        self.update_template_actions()
-
-    def add_templates_menu(self, header: QHBoxLayout) -> None:
-        self.templates_button = QToolButton()
-        self.templates_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
-        self.templates_button.setStyleSheet(
-            "QToolButton::menu-indicator { width: 0px; image: none; }"
-        )
-        menu = QMenu(self.templates_button)
-        self.load_template_action = menu.addAction("")
-        self.load_template_action.triggered.connect(self.load_template)
-        self.save_template_action = menu.addAction("")
-        self.save_template_action.triggered.connect(self.save_template)
-        self.update_template_action = menu.addAction("")
-        self.update_template_action.triggered.connect(self.update_template)
-        menu.addSeparator()
-        self.manage_templates_action = menu.addAction("")
-        self.manage_templates_action.triggered.connect(self.manage_templates)
-
-        self.templates_button.setMenu(menu)
-        header.addWidget(self.templates_button)
-
     @Slot()
     def update_template_actions(self) -> None:
-        has_prompt = bool(self.prompt.strip())
+        has_prompt = bool(self.prompt)
         self.save_template_action.setEnabled(has_prompt)
         self.update_template_action.setEnabled(has_prompt)
 
@@ -120,7 +109,7 @@ class PromptEditor(RetranslateMixin, QWidget):
         if template is None:
             return
 
-        if template.prompt != self.prompt:
+        if template.prompt != self.prompt_editor.toPlainText():
             cursor = self.prompt_editor.textCursor()
             cursor.select(QTextCursor.SelectionType.Document)
             cursor.beginEditBlock()
@@ -160,7 +149,7 @@ class PromptEditor(RetranslateMixin, QWidget):
 
     @property
     def prompt(self) -> str:
-        return self.prompt_editor.toPlainText()
+        return self.prompt_editor.toPlainText().strip()
 
     @prompt.setter
     def prompt(self, value: str) -> None:
