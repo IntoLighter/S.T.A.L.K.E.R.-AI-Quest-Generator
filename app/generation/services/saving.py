@@ -1,9 +1,11 @@
 from dataclasses import dataclass
+from os import linesep
 from pathlib import Path
 from typing import Self
 
 from config.constants.main import constants_config
 from loguru import logger
+from PySide6.QtCore import QIODevice, QSaveFile
 from utils.path import (
     get_unique_counter_name_path,
     get_unique_name_path,
@@ -18,6 +20,23 @@ class TextFile:
     path: Path
     content: str
     encoding: str
+
+    def write(self) -> None:
+        data = self.content.replace("\n", linesep).encode(self.encoding)
+        output = QSaveFile(str(self.path))
+
+        if not output.open(QIODevice.OpenModeFlag.WriteOnly):
+            raise OSError(output.errorString())
+
+        if output.write(data) != len(data):
+            message = output.errorString()
+            output.cancelWriting()
+            # Committing a cancelled write discards the temporary file.
+            output.commit()
+            raise OSError(message)
+
+        if not output.commit():
+            raise OSError(output.errorString())
 
 
 @dataclass
@@ -120,7 +139,7 @@ class QuestSaver:
 
     def save_text_file(self, file: TextFile) -> None:
         try:
-            file.path.write_text(file.content, encoding=file.encoding)
+            file.write()
         except Exception as e:
             logger.opt(exception=e).error("Failed to write quest file {}", file.path)
             self.errors.append(e)
