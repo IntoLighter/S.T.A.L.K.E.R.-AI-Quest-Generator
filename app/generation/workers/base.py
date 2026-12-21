@@ -46,18 +46,19 @@ class BaseWorker(QObject):
         prompt: str,
     ) -> None:
         super().__init__()
-        self.preferences_config = preferences_config
+        self.preferences_config = preferences_config.model_copy(deep=True)
         self.text_engine = text_engine
         self.image_engine = image_engine
         self.quest_prompt = prompt
         self._is_interruption_requested = False
 
-        generation_language = preferences_config.general.generation_language
+        generation_language = self.preferences_config.general.generation_language
+        prompt_config = self.preferences_config.prompt
 
         self.concept_stage = ConceptStage(
             text_engine=text_engine,
             system_prompt=add_generation_language(
-                preferences_config.prompt.concept.value, generation_language
+                prompt_config.concept.value, generation_language
             ),
             emit_chunk=self.concept_chunk_ready.emit,
             emit_status=self.status_update.emit,
@@ -66,7 +67,7 @@ class BaseWorker(QObject):
         self.metadata_text_stage = MetadataTextStage(
             text_engine=text_engine,
             system_prompt=add_generation_language(
-                preferences_config.prompt.metadata.value, generation_language
+                prompt_config.metadata.value, generation_language
             ),
             emit_chunk=self.metadata_chunk_ready.emit,
             emit_metadata_ready=self.metadata_ready.emit,
@@ -75,14 +76,14 @@ class BaseWorker(QObject):
         )
         self.id_stage = IdStage(
             text_engine=text_engine,
-            system_prompt=preferences_config.prompt.id.value,
+            system_prompt=prompt_config.id.value,
             emit_status=self.status_update.emit,
             status_message=ui("Generating quest ID"),
         )
         self.icon_prompt_stage = IconPromptStage(
             text_engine=text_engine,
             system_prompt=add_generation_language(
-                preferences_config.prompt.icon.value, generation_language
+                prompt_config.icon.value, generation_language
             ),
             emit_chunk=self.icon_prompt_chunk_ready.emit,
             emit_status=self.status_update.emit,
