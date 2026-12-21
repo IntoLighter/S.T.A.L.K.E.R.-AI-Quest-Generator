@@ -1,15 +1,19 @@
 from dataclasses import dataclass
 
 from PIL import Image
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class Objective(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"additionalProperties": False})
+
     title: str
     description: str
 
 
 class Metadata(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"additionalProperties": False})
+
     title: str
     description: str
     objectives: list[Objective]
