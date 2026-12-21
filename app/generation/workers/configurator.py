@@ -11,7 +11,7 @@ class ConfiguratorWorker(BaseWorker):
     def __init__(
         self,
         preferences_config: PreferencesConfig,
-        text_engine: TextEngine,
+        text_engine: TextEngine | None,
         image_engine: ImageEngine,
         prompt: str,
         parameters: ConfiguratorParameters,

@@ -4,37 +4,36 @@
 <context>
     <name></name>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="96"/>
         <source>configurator_text_model_not_set</source>
-        <translation>Невозможно запустить конфигуратор. Текстовая модель не задана.</translation>
+        <translation type="vanished">Невозможно запустить конфигуратор. Текстовая модель не задана.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="199"/>
+        <location filename="../../generation/workers/base.py" line="207"/>
         <source>quest_id_generation_failed</source>
         <translation>Ошибка генерации ID квеста. Используется fallback.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="209"/>
+        <location filename="../../generation/workers/base.py" line="218"/>
         <source>text_server_connection_failed</source>
         <translation>Ошибка подключения. Проверьте, запущена ли программа генерации текста.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="214"/>
+        <location filename="../../generation/workers/base.py" line="223"/>
         <source>text_generation_failed</source>
         <translation>Ошибка генерации текста. Проверьте вывод программы генерации.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="221"/>
+        <location filename="../../generation/workers/base.py" line="230"/>
         <source>metadata_json_invalid</source>
         <translation>Невалидный json метаданных. Попробуйте исправить json через соответствующие сайты и прогоните его через конфигуратор.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="224"/>
+        <location filename="../../generation/workers/base.py" line="233"/>
         <source>image_generation_failed</source>
         <translation>Возникла ошибка генерации изображения.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="241"/>
+        <location filename="../../generation/workers/base.py" line="250"/>
         <source>files_saving_failed</source>
         <translation>Ошибки при сохранении файлов</translation>
     </message>
@@ -59,6 +58,9 @@
         <translation>Произошла непредвиденная ошибка</translation>
     </message>
     <message>
+        <location filename="../../generation/stages/base.py" line="31"/>
+        <location filename="../../generation/workers/base.py" line="202"/>
+        <location filename="../../ui/windows/configurator/main.py" line="107"/>
         <location filename="../../ui/windows/main/widget.py" line="94"/>
         <source>generation_text_model_not_set</source>
         <translation>Невозможно запустить генерацию. Текстовая модель не задана.</translation>

@@ -29,7 +29,7 @@ class MetadataTextStage(TextStreamingStage):
 
     def __init__(
         self,
-        text_engine: TextEngine,
+        text_engine: TextEngine | None,
         system_prompt: str,
         emit_chunk: Callable[[str], None],
         emit_metadata_ready: Callable[[str], None],

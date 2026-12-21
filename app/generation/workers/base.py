@@ -45,7 +45,7 @@ class BaseWorker(QObject):
     def __init__(
         self,
         preferences_config: PreferencesConfig,
-        text_engine: TextEngine,
+        text_engine: TextEngine | None,
         image_engine: ImageEngine,
         prompt: str,
     ) -> None:
@@ -110,9 +110,14 @@ class BaseWorker(QObject):
     @Slot()
     def run(self) -> None:
         worker_name = type(self).__name__
-        logger.info(
-            "{} started with text model {}", worker_name, self.text_engine.model
-        )
+
+        if self.text_engine is None:
+            logger.info("{} started", worker_name)
+        else:
+            logger.info(
+                "{} started with text model {}", worker_name, self.text_engine.model
+            )
+
         try:
             result = self.perform_work()
             self.save_on_disk(result)
@@ -193,13 +198,17 @@ class BaseWorker(QObject):
         return None
 
     def create_quest_id(self, title: str) -> str:
+        if self.text_engine is None:
+            raise TextGenerationError(err("generation_text_model_not_set"))
+
         try:
             return self.id_stage(title)
         except Exception as e:
             self.handle_exception(e, err("quest_id_generation_failed"))
-            quest_id = self.id_stage.create_fallback(title)
-            logger.info("Using fallback quest ID")
-            return quest_id
+
+        quest_id = self.id_stage.create_fallback(title)
+        logger.info("Using fallback quest ID")
+        return quest_id
 
     def handle_stage_exception(self, e: Exception) -> None:
         match e:

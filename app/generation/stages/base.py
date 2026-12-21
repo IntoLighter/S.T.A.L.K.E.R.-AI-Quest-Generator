@@ -4,8 +4,10 @@ from collections.abc import Callable
 from openai.types.chat import ChatCompletionMessageParam
 from pydantic import BaseModel
 from utils.logging import log_execution
+from utils.translation import err
 
 from generation.engines.text.main import TextEngine
+from generation.errors import TextGenerationError
 
 
 class TextStage(ABC):
@@ -13,15 +15,22 @@ class TextStage(ABC):
 
     def __init__(
         self,
-        text_engine: TextEngine,
+        text_engine: TextEngine | None,
         system_prompt: str,
         emit_status: Callable[[str], None],
         status_message: str,
     ) -> None:
-        self.text_engine = text_engine
+        self._text_engine = text_engine
         self.system_prompt = system_prompt
         self.emit_status = emit_status
         self.status_message = status_message
+
+    @property
+    def text_engine(self) -> TextEngine:
+        if self._text_engine is None:
+            raise TextGenerationError(err("generation_text_model_not_set"))
+
+        return self._text_engine
 
     @log_execution
     def __call__(self, user_content: str, /) -> str:
@@ -41,7 +50,7 @@ class TextStage(ABC):
 class TextStreamingStage(TextStage):
     def __init__(
         self,
-        text_engine: TextEngine,
+        text_engine: TextEngine | None,
         system_prompt: str,
         emit_chunk: Callable[[str], None],
         emit_status: Callable[[str], None],

@@ -4,37 +4,36 @@
 <context>
     <name></name>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="96"/>
         <source>configurator_text_model_not_set</source>
-        <translation>Cannot start the configurator. Text model is not set.</translation>
+        <translation type="vanished">Cannot start the configurator. Text model is not set.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="199"/>
+        <location filename="../../generation/workers/base.py" line="207"/>
         <source>quest_id_generation_failed</source>
         <translation>Failed to generate quest ID. Using fallback.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="209"/>
+        <location filename="../../generation/workers/base.py" line="218"/>
         <source>text_server_connection_failed</source>
         <translation>Connection error. Check that the text generation program is running.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="214"/>
+        <location filename="../../generation/workers/base.py" line="223"/>
         <source>text_generation_failed</source>
         <translation>Text generation error. Check the generation program output.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="221"/>
+        <location filename="../../generation/workers/base.py" line="230"/>
         <source>metadata_json_invalid</source>
         <translation>Invalid metadata JSON. Try to fix the JSON with an online tool and run it through the configurator.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="224"/>
+        <location filename="../../generation/workers/base.py" line="233"/>
         <source>image_generation_failed</source>
         <translation>Image generation error.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="241"/>
+        <location filename="../../generation/workers/base.py" line="250"/>
         <source>files_saving_failed</source>
         <translation>Errors while saving files</translation>
     </message>
@@ -59,6 +58,9 @@
         <translation>An unexpected error occurred</translation>
     </message>
     <message>
+        <location filename="../../generation/stages/base.py" line="31"/>
+        <location filename="../../generation/workers/base.py" line="202"/>
+        <location filename="../../ui/windows/configurator/main.py" line="107"/>
         <location filename="../../ui/windows/main/widget.py" line="94"/>
         <source>generation_text_model_not_set</source>
         <translation>Cannot start generation. Text model is not set.</translation>

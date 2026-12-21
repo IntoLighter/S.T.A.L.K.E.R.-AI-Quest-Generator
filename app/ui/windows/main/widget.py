@@ -113,7 +113,7 @@ class MainWidget(RetranslateMixin, QWidget):
     def generate_quest_configurator(self, parameters: ConfiguratorParameters) -> None:
         worker = ConfiguratorWorker(
             preferences_config=self.preferences_config,
-            text_engine=self.text_engine,
+            text_engine=(self.text_engine if parameters.requires_text_model else None),
             image_engine=create_image_engine(self.preferences_config),
             prompt=parameters.prompt,
             parameters=parameters,
@@ -121,11 +121,12 @@ class MainWidget(RetranslateMixin, QWidget):
         self.generate_quest(worker)
 
     @property
-    def text_engine(self) -> TextEngine:
+    def text_engine(self) -> TextEngine | None:
         provider = self.preferences_config.model.selected_text_provider
-        if provider is None:
-            msg = "Text provider is not selected"
-            raise RuntimeError(msg)
+
+        if provider is None or not provider.model:
+            return None
+
         return create_text_engine(provider)
 
     def generate_quest(self, worker: BaseWorker) -> None:

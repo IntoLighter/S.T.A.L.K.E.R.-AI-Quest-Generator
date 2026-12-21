@@ -14,7 +14,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QSystemTrayIcon,
 )
-from utils.translation import err, ui
+from utils.translation import ui
 
 from ui.tray import Tray
 from ui.utils.retranslate import RetranslateMixin
@@ -89,14 +89,6 @@ class MainWindow(RetranslateMixin, QMainWindow):
 
     @Slot()
     def show_configurator(self) -> None:
-        if not self.preferences_config.model.selected_text_model:
-            QMessageBox.warning(
-                self,
-                ui("Settings error"),
-                err("configurator_text_model_not_set"),
-            )
-            return
-
         dialog = ConfiguratorDialog(
             parent=self,
             preferences_config=self.preferences_config,

@@ -100,6 +100,13 @@ class ConfiguratorDialog(BaseDialog):
             show_generation_start_error(self, err("icon_prompt_without_concept"))
             return
 
+        if (
+            parameters.requires_text_model
+            and not self.preferences_config.model.selected_text_model
+        ):
+            show_generation_start_error(self, err("generation_text_model_not_set"))
+            return
+
         logger.info("Window 'Configurator' accepted")
         super().accept()
 
@@ -110,9 +117,9 @@ class ConfiguratorDialog(BaseDialog):
             should_generate_metadata=self.should_generate_metadata_editor.isChecked(),
             should_generate_icon=self.should_generate_icon_editor.isChecked(),
             prompt=self.prompt_editor.prompt,
-            concept=self.concept_editor.toPlainText(),
-            metadata=self.metadata_editor.toPlainText(),
-            icon_prompt=self.icon_prompt_editor.toPlainText(),
+            concept=self.concept_editor.toPlainText().strip(),
+            metadata=self.metadata_editor.toPlainText().strip(),
+            icon_prompt=self.icon_prompt_editor.toPlainText().strip(),
         )
 
     def reject(self) -> None:
