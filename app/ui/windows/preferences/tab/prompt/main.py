@@ -1,4 +1,4 @@
-from config.preferences.main import PreferencesConfig
+from config.preferences.sections.prompt import PromptConfig
 from PySide6.QtWidgets import QTabWidget
 from utils.translation import ui
 
@@ -10,19 +10,18 @@ from ui.windows.preferences.tab.prompt.tabs.metadata import MetadataTab
 
 
 class PromptTab(PreferencesTab):
-    def __init__(self, preferences_config: PreferencesConfig) -> None:
+    def __init__(self, prompt_config: PromptConfig) -> None:
         super().__init__()
-        self.preferences_config = preferences_config
         self.main_layout = get_layout_with_scroll(self)
 
         self.tab_widget = QTabWidget()
         self.main_layout.addWidget(self.tab_widget)
 
-        self.concept_tab = ConceptTab(preferences_config)
+        self.concept_tab = ConceptTab(prompt_config.concept)
         self.tab_widget.addTab(self.concept_tab, ui("Concept"))
 
-        self.metadata_tab = MetadataTab(preferences_config)
+        self.metadata_tab = MetadataTab(prompt_config.metadata, prompt_config.id)
         self.tab_widget.addTab(self.metadata_tab, ui("Metadata"))
 
-        self.icon_tab = IconTab(preferences_config)
+        self.icon_tab = IconTab(prompt_config.icon)
         self.tab_widget.addTab(self.icon_tab, ui("Icon"))

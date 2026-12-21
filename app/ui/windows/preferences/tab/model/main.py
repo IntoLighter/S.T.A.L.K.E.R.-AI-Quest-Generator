@@ -1,5 +1,5 @@
 from config.constants.main import constants_config
-from config.preferences.main import PreferencesConfig
+from config.preferences.sections.model import ModelConfig
 from PySide6.QtCore import QSignalBlocker, Slot
 from PySide6.QtWidgets import (
     QComboBox,
@@ -20,9 +20,9 @@ from ui.windows.preferences.tab.model.provider import ProviderDialog
 
 
 class ModelTab(PreferencesTab):
-    def __init__(self, preferences_config: PreferencesConfig) -> None:
+    def __init__(self, model_config: ModelConfig) -> None:
         super().__init__()
-        self.model_config = preferences_config.model
+        self.model_config = model_config
         layout = get_layout_with_scroll(self)
 
         self.request_id = 0

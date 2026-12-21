@@ -37,19 +37,19 @@ class PreferencesDialog(BaseDialog):
         self.tab_widget = QTabWidget()
         self.main_layout.addWidget(self.tab_widget)
 
-        self.general_tab = GeneralTab(self.draft)
+        self.general_tab = GeneralTab(self.draft.general)
         self.tab_widget.addTab(self.general_tab, ui("General"))
 
-        self.generation_tab = GenerationTab(self.draft)
+        self.generation_tab = GenerationTab(self.draft.generation)
         self.tab_widget.addTab(self.generation_tab, ui("Generation"))
 
-        self.model_tab = ModelTab(self.draft)
+        self.model_tab = ModelTab(self.draft.model)
         self.tab_widget.addTab(self.model_tab, ui("Models"))
 
-        self.prompt_tab = PromptTab(self.draft)
+        self.prompt_tab = PromptTab(self.draft.prompt)
         self.tab_widget.addTab(self.prompt_tab, ui("Prompts"))
 
-        self.configurator_tab = ConfiguratorTab(self.draft)
+        self.configurator_tab = ConfiguratorTab(self.draft.configurator)
         self.tab_widget.addTab(self.configurator_tab, ui("Configurator"))
 
         self.add_close_buttons(self.main_layout, ui("OK"))

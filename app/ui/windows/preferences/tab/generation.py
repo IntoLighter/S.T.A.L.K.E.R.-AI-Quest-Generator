@@ -1,4 +1,4 @@
-from config.preferences.main import PreferencesConfig
+from config.preferences.sections.generation import GenerationConfig
 from PySide6.QtWidgets import QVBoxLayout
 from utils.translation import ui
 
@@ -7,31 +7,30 @@ from ui.windows.preferences.tab.base import PreferencesTab
 
 
 class GenerationTab(PreferencesTab):
-    def __init__(self, preferences_config: PreferencesConfig) -> None:
+    def __init__(self, generation_config: GenerationConfig) -> None:
         super().__init__()
-        self.preferences_config = preferences_config
+        self.generation_config = generation_config
         layout = QVBoxLayout(self)
-        generation = self.preferences_config.generation
 
         self.should_generate_concept_editor = add_checkbox_row(
             layout,
             ui("Generate concept"),
-            checked=generation.should_generate_concept,
+            checked=generation_config.should_generate_concept,
         )
         self.should_generate_metadata_editor = add_checkbox_row(
             layout,
             ui("Generate metadata"),
-            checked=generation.should_generate_metadata,
+            checked=generation_config.should_generate_metadata,
         )
         self.should_generate_icon_editor = add_checkbox_row(
             layout,
             ui("Generate icon"),
-            checked=generation.should_generate_icon,
+            checked=generation_config.should_generate_icon,
         )
         layout.addStretch()
 
     def save(self) -> None:
-        generation = self.preferences_config.generation
+        generation = self.generation_config
         generation.should_generate_concept = (
             self.should_generate_concept_editor.isChecked()
         )

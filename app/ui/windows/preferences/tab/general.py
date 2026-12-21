@@ -1,6 +1,6 @@
 import pathlib
 
-from config.preferences.main import PreferencesConfig
+from config.preferences.sections.general import GeneralConfig
 from config.preferences.sections.types import Language
 from PySide6.QtCore import Slot
 from PySide6.QtWidgets import (
@@ -26,9 +26,9 @@ LANGUAGE_NAMES = {
 
 
 class GeneralTab(PreferencesTab):
-    def __init__(self, preferences_config: PreferencesConfig) -> None:
+    def __init__(self, general_config: GeneralConfig) -> None:
         super().__init__()
-        self.preferences_config = preferences_config
+        self.general_config = general_config
 
         self.main_layout = QVBoxLayout(self)
 
@@ -45,12 +45,12 @@ class GeneralTab(PreferencesTab):
         self.interface_language_editor = self.add_language_row(
             group_layout,
             ui("Interface"),
-            self.preferences_config.general.interface_language,
+            self.general_config.interface_language,
         )
         self.generation_language_editor = self.add_language_row(
             group_layout,
             ui("Generation"),
-            self.preferences_config.general.generation_language,
+            self.general_config.generation_language,
         )
 
         self.main_layout.addWidget(group)
@@ -77,7 +77,7 @@ class GeneralTab(PreferencesTab):
         self.show_notifications_editor = add_checkbox_row(
             group_layout,
             ui("Show notifications"),
-            checked=self.preferences_config.general.show_notifications,
+            checked=self.general_config.show_notifications,
         )
 
         self.main_layout.addWidget(group)
@@ -92,10 +92,8 @@ class GeneralTab(PreferencesTab):
         self.save_path_editor = QLineEdit()
         self.save_path_editor.setReadOnly(True)
 
-        if self.preferences_config.general.save_path:
-            self.save_path_editor.setText(
-                str(self.preferences_config.general.save_path)
-            )
+        if self.general_config.save_path:
+            self.save_path_editor.setText(str(self.general_config.save_path))
 
         row.addWidget(self.save_path_editor, stretch=1)
 
@@ -123,17 +121,17 @@ class GeneralTab(PreferencesTab):
             self.save_path_editor.setText(folder)
 
     def save(self) -> None:
-        self.preferences_config.general.interface_language = Language(
+        self.general_config.interface_language = Language(
             self.interface_language_editor.currentData()
         )
-        self.preferences_config.general.generation_language = Language(
+        self.general_config.generation_language = Language(
             self.generation_language_editor.currentData()
         )
 
-        self.preferences_config.general.show_notifications = (
+        self.general_config.show_notifications = (
             self.show_notifications_editor.isChecked()
         )
 
         save_path_str = self.save_path_editor.text()
         save_path = pathlib.Path(save_path_str) if save_path_str else None
-        self.preferences_config.general.save_path = save_path
+        self.general_config.save_path = save_path

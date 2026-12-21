@@ -1,5 +1,5 @@
 from config.constants.main import constants_config
-from config.preferences.main import PreferencesConfig
+from config.preferences.sections.configurator import ConfiguratorConfig
 from PySide6.QtWidgets import QLabel
 from utils.translation import ui
 
@@ -8,39 +8,33 @@ from ui.windows.preferences.tab.base import PreferencesTab
 
 
 class ConfiguratorTab(PreferencesTab):
-    def __init__(self, preferences_config: PreferencesConfig) -> None:
+    def __init__(self, configurator_config: ConfiguratorConfig) -> None:
         super().__init__()
-        self.preferences_config = preferences_config
+        self.configurator_config = configurator_config
         self.main_layout = get_layout_with_scroll(self)
-
-        configurator = self.preferences_config.configurator
 
         self.main_layout.addWidget(QLabel(ui("Concept")))
         self.concept_editor = add_text_editor(
             self.main_layout,
-            configurator.concept,
+            configurator_config.concept,
             constants_config.ui.concept_editor_size,
         )
 
         self.main_layout.addWidget(QLabel(ui("Metadata")))
         self.metadata_editor = add_text_editor(
             self.main_layout,
-            configurator.metadata,
+            configurator_config.metadata,
             constants_config.ui.metadata_editor_size,
         )
 
         self.main_layout.addWidget(QLabel(ui("Icon prompt")))
         self.icon_prompt_editor = add_text_editor(
             self.main_layout,
-            configurator.icon_prompt,
+            configurator_config.icon_prompt,
             constants_config.ui.icon_prompt_editor_size,
         )
 
     def save(self) -> None:
-        self.preferences_config.configurator.concept = self.concept_editor.toPlainText()
-        self.preferences_config.configurator.metadata = (
-            self.metadata_editor.toPlainText()
-        )
-        self.preferences_config.configurator.icon_prompt = (
-            self.icon_prompt_editor.toPlainText()
-        )
+        self.configurator_config.concept = self.concept_editor.toPlainText()
+        self.configurator_config.metadata = self.metadata_editor.toPlainText()
+        self.configurator_config.icon_prompt = self.icon_prompt_editor.toPlainText()
