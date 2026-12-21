@@ -4,13 +4,13 @@
 <context>
     <name></name>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="61"/>
+        <location filename="../../ui/windows/main/window.py" line="62"/>
         <source>File</source>
         <translation>Файл</translation>
     </message>
     <message>
         <location filename="../../ui/windows/configurator/main.py" line="26"/>
-        <location filename="../../ui/windows/main/window.py" line="62"/>
+        <location filename="../../ui/windows/main/window.py" line="63"/>
         <location filename="../../ui/windows/preferences/main.py" line="51"/>
         <source>Configurator</source>
         <translation>Конфигуратор</translation>
@@ -71,56 +71,61 @@
         <translation>Отмена</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="63"/>
+        <location filename="../../ui/windows/main/window.py" line="64"/>
         <location filename="../../ui/windows/preferences/main.py" line="29"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="64"/>
+        <location filename="../../ui/windows/main/window.py" line="65"/>
         <source>Help</source>
         <translation>Помощь</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="65"/>
-        <location filename="../../ui/windows/main/window.py" line="184"/>
+        <location filename="../../ui/windows/main/window.py" line="66"/>
+        <location filename="../../ui/windows/main/window.py" line="189"/>
         <source>About</source>
         <translation>О программе</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="94"/>
+        <location filename="../../ui/windows/main/window.py" line="95"/>
         <source>Settings error</source>
         <translation>Ошибка настроек</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="148"/>
+        <location filename="../../ui/windows/main/window.py" line="153"/>
         <source>Quest generated</source>
         <translation>Квест сгенерирован</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="150"/>
+        <location filename="../../ui/windows/main/window.py" line="155"/>
         <source>Quest generated. Click to open the folder</source>
         <translation>Квест сгенерирован. Нажмите, чтобы открыть папку</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="161"/>
+        <location filename="../../ui/windows/main/window.py" line="166"/>
         <source>Text model is not set</source>
         <translation>Текстовая модель не задана</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="163"/>
+        <location filename="../../ui/windows/main/window.py" line="168"/>
         <source>Save path is not set</source>
         <translation>Путь сохранения не задан</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="179"/>
+        <location filename="../../ui/windows/main/window.py" line="184"/>
         <source>Version</source>
         <translation>Версия</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="180"/>
+        <location filename="../../ui/windows/main/window.py" line="185"/>
         <source>Repository</source>
         <translation>Репозиторий</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/main/window.py" line="212"/>
+        <source>Waiting for generation to stop before quitting…</source>
+        <translation>Ожидание остановки генерации перед выходом…</translation>
     </message>
     <message>
         <location filename="../../generation/workers/base.py" line="64"/>

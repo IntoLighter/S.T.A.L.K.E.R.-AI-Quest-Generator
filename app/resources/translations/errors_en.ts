@@ -4,7 +4,7 @@
 <context>
     <name></name>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="95"/>
+        <location filename="../../ui/windows/main/window.py" line="96"/>
         <source>configurator_text_model_not_set</source>
         <translation>Cannot start the configurator. Text model is not set.</translation>
     </message>

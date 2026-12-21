@@ -7,6 +7,7 @@ from config.prompt_templates.repository import PromptTemplateRepository
 from PySide6.QtCore import Qt, QUrl, Slot
 from PySide6.QtGui import QAction, QCloseEvent, QDesktopServices, QKeySequence
 from PySide6.QtWidgets import (
+    QApplication,
     QDialog,
     QLabel,
     QMainWindow,
@@ -130,6 +131,10 @@ class MainWindow(RetranslateMixin, QMainWindow):
 
     @Slot(object)
     def on_generation_completed(self, quest_path: Path | None) -> None:
+        if self.close_requested:
+            QApplication.quit()
+            return
+
         self.configurator_action.setEnabled(True)
         self.tray_message_quest_path = quest_path
         if self.preferences_config.general.show_notifications:
@@ -198,13 +203,24 @@ class MainWindow(RetranslateMixin, QMainWindow):
 
     @Slot()
     def quit(self) -> None:
-        self.close_requested = True
-        self.close()
-
-    def closeEvent(self, event: QCloseEvent) -> None:
-        if self.close_requested or __debug__:
-            event.accept()
+        if self.close_requested:
             return
 
-        self.hide()
-        event.ignore()
+        self.close_requested = True
+        if self.main_widget.is_generating:
+            self.statusBar().showMessage(
+                ui("Waiting for generation to stop before quitting…")
+            )
+            self.main_widget.stop_generate()
+        else:
+            QApplication.quit()
+
+    def closeEvent(self, event: QCloseEvent) -> None:
+        if not (self.close_requested or __debug__):
+            self.hide()
+            event.ignore()
+        elif self.main_widget.is_generating:
+            event.ignore()
+            self.quit()
+        else:
+            event.accept()
