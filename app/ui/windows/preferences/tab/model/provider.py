@@ -26,7 +26,7 @@ class ProviderDialog(QDialog):
         self.request_id = 0
         self.models_loader = ModelsLoader()
         self.models_loader.loaded.connect(self.on_connection_checked)
-        self.setWindowTitle(ui("New provider"))
+        self.setWindowTitle(ui("Add provider"))
         form = QFormLayout(self)
 
         self.name_edit = QLineEdit()

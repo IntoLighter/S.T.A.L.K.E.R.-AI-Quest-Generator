@@ -174,19 +174,19 @@
     </message>
     <message>
         <location filename="../../ui/widgets/prompt/edit.py" line="23"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="44"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="70"/>
         <location filename="../../ui/windows/main/tab/icon.py" line="22"/>
         <source>Prompt</source>
         <translation>Промпт</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/main.py" line="45"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="71"/>
         <source>Templates</source>
         <translation>Шаблоны</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/main.py" line="47"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="115"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="73"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="104"/>
         <source>Load template</source>
         <translation>Загрузить шаблон</translation>
     </message>
@@ -195,19 +195,19 @@
         <translation type="vanished">Сохранить как шаблон</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/main.py" line="48"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="135"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="74"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="124"/>
         <source>Save template</source>
         <translation>Сохранить шаблон</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/main.py" line="49"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="145"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="75"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="134"/>
         <source>Update template</source>
         <translation>Обновить шаблон</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/main.py" line="50"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="76"/>
         <location filename="../../ui/widgets/prompt/manage.py" line="30"/>
         <source>Manage templates</source>
         <translation>Управление шаблонами</translation>
@@ -215,11 +215,11 @@
     <message>
         <location filename="../../ui/widgets/prompt/edit.py" line="33"/>
         <location filename="../../ui/widgets/prompt/edit.py" line="40"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="99"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="117"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="140"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="149"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="156"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="88"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="106"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="129"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="138"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="145"/>
         <location filename="../../ui/widgets/prompt/manage.py" line="75"/>
         <location filename="../../ui/widgets/prompt/manage.py" line="95"/>
         <location filename="../../ui/widgets/prompt/manage.py" line="118"/>
@@ -227,7 +227,7 @@
         <translation>Шаблоны промптов</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/main.py" line="99"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="88"/>
         <source>No saved templates.</source>
         <translation>Сохранённых шаблонов пока нет.</translation>
     </message>
@@ -458,8 +458,9 @@
         <translation type="vanished">Провайдер вернул пустой список моделей.</translation>
     </message>
     <message>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="29"/>
         <source>Add provider</source>
-        <translation type="vanished">Добавить провайдера</translation>
+        <translation>Добавить провайдера</translation>
     </message>
     <message>
         <location filename="../../ui/windows/preferences/tab/model/provider.py" line="33"/>
@@ -487,13 +488,12 @@
         <translation>Соединение установлено</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="29"/>
         <source>New provider</source>
-        <translation>Новый провайдер</translation>
+        <translation type="vanished">Новый провайдер</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/main.py" line="106"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="135"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="95"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="124"/>
         <location filename="../../ui/widgets/prompt/manage.py" line="87"/>
         <source>Name</source>
         <translation>Название</translation>
