@@ -92,7 +92,7 @@
         <translation>Не удалось подключиться. Проверьте адрес API и ключ.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="133"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="137"/>
         <source>text_provider_models_unavailable</source>
         <translation>Не удалось загрузить модели.</translation>
     </message>
@@ -130,6 +130,11 @@
         <location filename="../../ui/widgets/prompt/edit.py" line="33"/>
         <source>prompt_template_text_required</source>
         <translation>Введите текст промпта.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/main.py" line="69"/>
+        <source>preferences_write_failed</source>
+        <translation>Не удалось сохранить настройки. Изменения остались в этом окне.</translation>
     </message>
 </context>
 </TS>

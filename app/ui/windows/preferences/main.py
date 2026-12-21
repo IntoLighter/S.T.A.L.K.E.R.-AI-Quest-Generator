@@ -2,11 +2,12 @@ from config.preferences.main import PreferencesConfig
 from config.preferences.repository import PreferencesRepository
 from loguru import logger
 from PySide6.QtWidgets import (
+    QMessageBox,
     QTabWidget,
     QVBoxLayout,
     QWidget,
 )
-from utils.translation import set_language, ui
+from utils.translation import err, set_language, ui
 
 from ui.dialog import BaseDialog
 from ui.utils.tabs import get_tabs
@@ -28,6 +29,7 @@ class PreferencesDialog(BaseDialog):
         super().__init__(parent)
         self.setWindowTitle(ui("Settings"))
         self.preferences_config = preferences_config
+        self.draft = preferences_config.model_copy(deep=True)
         self.preferences_repository = preferences_repository
         logger.info("Window 'Settings' opened")
 
@@ -35,37 +37,53 @@ class PreferencesDialog(BaseDialog):
         self.tab_widget = QTabWidget()
         self.main_layout.addWidget(self.tab_widget)
 
-        self.general_tab = GeneralTab(self.preferences_config)
+        self.general_tab = GeneralTab(self.draft)
         self.tab_widget.addTab(self.general_tab, ui("General"))
 
-        self.generation_tab = GenerationTab(self.preferences_config)
+        self.generation_tab = GenerationTab(self.draft)
         self.tab_widget.addTab(self.generation_tab, ui("Generation"))
 
-        self.model_tab = ModelTab(self.preferences_config)
+        self.model_tab = ModelTab(self.draft)
         self.tab_widget.addTab(self.model_tab, ui("Models"))
 
-        self.prompt_tab = PromptTab(self.preferences_config)
+        self.prompt_tab = PromptTab(self.draft)
         self.tab_widget.addTab(self.prompt_tab, ui("Prompts"))
 
-        self.configurator_tab = ConfiguratorTab(self.preferences_config)
+        self.configurator_tab = ConfiguratorTab(self.draft)
         self.tab_widget.addTab(self.configurator_tab, ui("Configurator"))
 
         self.add_close_buttons(self.main_layout, ui("OK"))
 
     def accept(self) -> None:
         previous_interface_language = self.preferences_config.general.interface_language
+
         for tab in get_tabs(self.tab_widget, PreferencesTab):
             tab.save()
 
-        self.preferences_repository.save(self.preferences_config)
+        try:
+            self.preferences_repository.save(self.draft)
+        except OSError as error:
+            logger.exception("Failed to save preferences")
+            dialog = QMessageBox(
+                QMessageBox.Icon.Warning,
+                ui("Preferences file error"),
+                err("preferences_write_failed"),
+                parent=self,
+                detailedText=str(error),
+            )
+            dialog.exec()
+            return
+
+        self.preferences_config.general = self.draft.general
+        self.preferences_config.generation = self.draft.generation
+        self.preferences_config.model = self.draft.model
+        self.preferences_config.prompt = self.draft.prompt
+        self.preferences_config.configurator = self.draft.configurator
         logger.info("Window 'Settings' accepted")
         super().accept()
 
-        if (
-            self.preferences_config.general.interface_language
-            != previous_interface_language
-        ):
-            set_language(self.preferences_config.general.interface_language)
+        if self.draft.general.interface_language != previous_interface_language:
+            set_language(self.draft.general.interface_language)
 
     def reject(self) -> None:
         logger.info("Window 'Settings' rejected")

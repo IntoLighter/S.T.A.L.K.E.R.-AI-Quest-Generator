@@ -1,5 +1,7 @@
 from pathlib import Path
 
+from PySide6.QtCore import QIODevice, QSaveFile
+
 from config.preferences.main import PreferencesConfig
 
 
@@ -16,4 +18,16 @@ class PreferencesRepository:
         )
 
     def save(self, preferences: PreferencesConfig) -> None:
-        self._path.write_text(preferences.model_dump_json(indent=2), encoding="utf-8")
+        data = preferences.model_dump_json(indent=2).encode("utf-8")
+        file = QSaveFile(str(self._path))
+
+        if not file.open(QIODevice.OpenModeFlag.WriteOnly):
+            raise OSError(file.errorString())
+
+        if file.write(data) != len(data):
+            message = file.errorString()
+            file.cancelWriting()
+            raise OSError(message)
+
+        if not file.commit():
+            raise OSError(file.errorString())

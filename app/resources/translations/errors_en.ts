@@ -92,7 +92,7 @@
         <translation>Could not connect. Check the API URL and key.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="133"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="137"/>
         <source>text_provider_models_unavailable</source>
         <translation>Could not load models.</translation>
     </message>
@@ -130,6 +130,11 @@
         <location filename="../../ui/widgets/prompt/edit.py" line="33"/>
         <source>prompt_template_text_required</source>
         <translation>Enter the prompt text.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/main.py" line="69"/>
+        <source>preferences_write_failed</source>
+        <translation>Could not save settings. Your changes are still in this window.</translation>
     </message>
 </context>
 </TS>

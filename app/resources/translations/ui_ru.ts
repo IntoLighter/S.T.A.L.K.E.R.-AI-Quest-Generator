@@ -11,7 +11,7 @@
     <message>
         <location filename="../../ui/windows/configurator/main.py" line="26"/>
         <location filename="../../ui/windows/main/window.py" line="63"/>
-        <location filename="../../ui/windows/preferences/main.py" line="51"/>
+        <location filename="../../ui/windows/preferences/main.py" line="53"/>
         <source>Configurator</source>
         <translation>Конфигуратор</translation>
     </message>
@@ -72,7 +72,7 @@
     </message>
     <message>
         <location filename="../../ui/windows/main/window.py" line="64"/>
-        <location filename="../../ui/windows/preferences/main.py" line="29"/>
+        <location filename="../../ui/windows/preferences/main.py" line="30"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
@@ -159,6 +159,7 @@
     </message>
     <message>
         <location filename="../../main.py" line="44"/>
+        <location filename="../../ui/windows/preferences/main.py" line="68"/>
         <source>Preferences file error</source>
         <translation>Ошибка файла настроек</translation>
     </message>
@@ -313,22 +314,22 @@
         <translation>Иконка</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/main.py" line="39"/>
+        <location filename="../../ui/windows/preferences/main.py" line="41"/>
         <source>General</source>
         <translation>Основные</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/main.py" line="45"/>
+        <location filename="../../ui/windows/preferences/main.py" line="47"/>
         <source>Models</source>
         <translation>Модели</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/main.py" line="48"/>
+        <location filename="../../ui/windows/preferences/main.py" line="50"/>
         <source>Prompts</source>
         <translation>Промпты</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/main.py" line="53"/>
+        <location filename="../../ui/windows/preferences/main.py" line="55"/>
         <location filename="../../ui/windows/preferences/tab/model/provider.py" line="72"/>
         <source>OK</source>
         <translation>ОК</translation>
@@ -344,7 +345,7 @@
         <translation>Интерфейс</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/main.py" line="42"/>
+        <location filename="../../ui/windows/preferences/main.py" line="44"/>
         <location filename="../../ui/windows/preferences/tab/general.py" line="52"/>
         <source>Generation</source>
         <translation>Генерация</translation>
@@ -380,7 +381,7 @@
         <translation>Выберите папку</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="33"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="32"/>
         <source>Text</source>
         <translation>Текст</translation>
     </message>
@@ -393,7 +394,7 @@
         <translation type="vanished">Удаленная</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="41"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="40"/>
         <source>No provider selected</source>
         <translation>Провайдер не выбран</translation>
     </message>
@@ -406,7 +407,7 @@
         <translation type="vanished">Провайдер текстовых моделей</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="61"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="62"/>
         <source>Select a model</source>
         <translation>Выберите модель</translation>
     </message>
@@ -419,42 +420,42 @@
         <translation type="vanished">Текстовая модель</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="49"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="50"/>
         <source>Add</source>
         <translation>Добавить</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="53"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="54"/>
         <source>Remove</source>
         <translation>Удалить</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="38"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="37"/>
         <source>Provider</source>
         <translation>Провайдер</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="65"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="66"/>
         <source>Refresh</source>
         <translation>Обновить</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="58"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="59"/>
         <source>Model</source>
         <translation>Модель</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="74"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="75"/>
         <source>Icon workflow</source>
         <translation>Workflow иконки</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="122"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="126"/>
         <source>Loading models...</source>
         <translation>Загрузка моделей...</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="135"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="139"/>
         <source>No models</source>
         <translation>Нет моделей</translation>
     </message>

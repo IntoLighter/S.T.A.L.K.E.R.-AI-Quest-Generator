@@ -22,10 +22,9 @@ from ui.windows.preferences.tab.model.provider import ProviderDialog
 class ModelTab(PreferencesTab):
     def __init__(self, preferences_config: PreferencesConfig) -> None:
         super().__init__()
-        self.preferences_config = preferences_config
+        self.model_config = preferences_config.model
         layout = get_layout_with_scroll(self)
 
-        self.draft = preferences_config.model.model_copy(deep=True)
         self.request_id = 0
         self.models_loader = ModelsLoader()
         self.models_loader.loaded.connect(self.on_models_loaded)
@@ -39,9 +38,11 @@ class ModelTab(PreferencesTab):
 
         self.provider_dropdown = QComboBox()
         self.provider_dropdown.setPlaceholderText(ui("No provider selected"))
-        self.provider_dropdown.addItems(list(self.draft.text_providers))
+        self.provider_dropdown.addItems(list(self.model_config.text_providers))
         self.provider_dropdown.setCurrentIndex(
-            self.provider_dropdown.findText(self.draft.selected_text_provider_name)
+            self.provider_dropdown.findText(
+                self.model_config.selected_text_provider_name
+            )
         )
         self.provider_dropdown.currentIndexChanged.connect(self.load_models)
         provider_row.addWidget(self.provider_dropdown, stretch=1)
@@ -72,7 +73,7 @@ class ModelTab(PreferencesTab):
 
         self.icon_workflow_editor = TextOptionEditor(
             label=ui("Icon workflow"),
-            option=self.draft.icon_workflow,
+            option=self.model_config.icon_workflow,
             size=constants_config.ui.icon_workflow_editor_size,
         )
         layout.addWidget(self.icon_workflow_editor)
@@ -81,11 +82,11 @@ class ModelTab(PreferencesTab):
 
     @Slot()
     def add_provider(self) -> None:
-        dialog = ProviderDialog(self, self.draft.text_providers.keys())
+        dialog = ProviderDialog(self, self.model_config.text_providers.keys())
         if dialog.exec() != QDialog.DialogCode.Accepted:
             return
 
-        self.draft.text_providers[dialog.name] = dialog.provider
+        self.model_config.text_providers[dialog.name] = dialog.provider
 
         with QSignalBlocker(self.provider_dropdown):
             self.provider_dropdown.addItem(dialog.name)
@@ -95,10 +96,11 @@ class ModelTab(PreferencesTab):
 
     @Slot()
     def remove_provider(self) -> None:
-        if self.draft.selected_text_provider is None:
+        provider_name = self.model_config.selected_text_provider_name
+        if provider_name not in self.model_config.text_providers:
             return
 
-        del self.draft.text_providers[self.draft.selected_text_provider_name]
+        del self.model_config.text_providers[provider_name]
 
         with QSignalBlocker(self.provider_dropdown):
             self.provider_dropdown.removeItem(self.provider_dropdown.currentIndex())
@@ -108,9 +110,11 @@ class ModelTab(PreferencesTab):
     @Slot()
     def load_models(self) -> None:
         self.request_id += 1
-        self.draft.selected_text_provider_name = self.provider_dropdown.currentText()
+        self.model_config.selected_text_provider_name = (
+            self.provider_dropdown.currentText()
+        )
 
-        provider = self.draft.selected_text_provider
+        provider = self.model_config.selected_text_provider
         with QSignalBlocker(self.model_dropdown):
             self.model_dropdown.clear()
         self.model_dropdown.setEnabled(False)
@@ -124,7 +128,7 @@ class ModelTab(PreferencesTab):
 
     @Slot(int, object)
     def on_models_loaded(self, request_id: int, models: list[str] | None) -> None:
-        provider = self.draft.selected_text_provider
+        provider = self.model_config.selected_text_provider
         if request_id != self.request_id or provider is None:
             return
 
@@ -151,9 +155,6 @@ class ModelTab(PreferencesTab):
 
     @Slot(str)
     def select_model(self, model: str) -> None:
-        provider = self.draft.selected_text_provider
+        provider = self.model_config.selected_text_provider
         if provider is not None:
             provider.model = model
-
-    def save(self) -> None:
-        self.preferences_config.model = self.draft
