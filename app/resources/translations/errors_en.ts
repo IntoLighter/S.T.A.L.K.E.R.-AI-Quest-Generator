@@ -25,7 +25,7 @@
     <message>
         <location filename="../../generation/workers/base.py" line="230"/>
         <source>metadata_json_invalid</source>
-        <translation>Invalid metadata JSON. Try to fix the JSON with an online tool and run it through the configurator.</translation>
+        <translation>Invalid quest metadata. Check the JSON, add at least one objective, and fill in the title and description for the quest and every objective.</translation>
     </message>
     <message>
         <location filename="../../generation/workers/base.py" line="233"/>

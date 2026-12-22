@@ -25,7 +25,7 @@
     <message>
         <location filename="../../generation/workers/base.py" line="230"/>
         <source>metadata_json_invalid</source>
-        <translation>Невалидный json метаданных. Попробуйте исправить json через соответствующие сайты и прогоните его через конфигуратор.</translation>
+        <translation>Некорректные метаданные квеста. Проверьте JSON, добавьте хотя бы одну цель и заполните название и описание квеста и каждой цели.</translation>
     </message>
     <message>
         <location filename="../../generation/workers/base.py" line="233"/>

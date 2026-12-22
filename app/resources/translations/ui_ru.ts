@@ -152,7 +152,7 @@
         <translation>Генерация иконки</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="261"/>
+        <location filename="../../generation/workers/base.py" line="263"/>
         <source>Saving data</source>
         <translation>Сохранение данных</translation>
     </message>

@@ -1,22 +1,43 @@
 from dataclasses import dataclass
+from typing import Annotated
 
 from PIL import Image
-from pydantic import BaseModel, ConfigDict
+from pydantic import AfterValidator, BaseModel, ConfigDict, field_validator
+
+
+def _validate_non_blank_text(value: str) -> str:
+    if not value.strip():
+        message = "Text must contain a non-whitespace character"
+        raise ValueError(message)
+
+    return value
+
+
+NonBlankText = Annotated[str, AfterValidator(_validate_non_blank_text)]
 
 
 class Objective(BaseModel):
     model_config = ConfigDict(json_schema_extra={"additionalProperties": False})
 
-    title: str
-    description: str
+    title: NonBlankText
+    description: NonBlankText
 
 
 class Metadata(BaseModel):
     model_config = ConfigDict(json_schema_extra={"additionalProperties": False})
 
-    title: str
-    description: str
+    title: NonBlankText
+    description: NonBlankText
     objectives: list[Objective]
+
+    @field_validator("objectives")
+    @classmethod
+    def validate_objectives(cls, objectives: list[Objective]) -> list[Objective]:
+        if not objectives:
+            message = "At least one objective is required"
+            raise ValueError(message)
+
+        return objectives
 
 
 @dataclass
