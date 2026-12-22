@@ -143,6 +143,7 @@ class QuestSaver:
             file.write()
         except Exception as e:
             logger.opt(exception=e).error("Failed to write quest file {}", file.path)
+            e.add_note(str(file.path))
             self.errors.append(e)
 
     def save_icon_records(self, result: GenerationResult, paths: QuestPaths) -> None:
@@ -157,4 +158,5 @@ class QuestSaver:
                 icon.save(path)
             except Exception as e:
                 logger.opt(exception=e).error("Failed to write quest icon {}", path)
+                e.add_note(str(path))
                 self.errors.append(e)

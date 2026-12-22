@@ -248,7 +248,9 @@ class BaseWorker(QObject):
 
     def handle_save_errors(self, errors: list[Exception]) -> None:
         msg = err("files_saving_failed")
-        details = "\n\n".join(f"{e.__class__.__name__}\n{e}" for e in errors)
+        details = "\n\n".join(
+            "".join(traceback.format_exception_only(error)).rstrip() for error in errors
+        )
         self.error_occurred.emit(ErrorInfo(msg=msg, details=details))
 
     def save_on_disk(self, result: GenerationResult) -> None:
