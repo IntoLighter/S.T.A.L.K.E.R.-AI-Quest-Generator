@@ -24,6 +24,7 @@ class QuestData:
     task: str
     article: str
     infoportions: str
+    has_encoding_replacements: bool = False
 
 
 @dataclass

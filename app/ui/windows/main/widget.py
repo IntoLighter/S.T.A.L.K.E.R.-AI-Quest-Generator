@@ -5,11 +5,11 @@ from config.prompt_templates.repository import PromptTemplateRepository
 from generation.engines.image.factory import create_image_engine
 from generation.engines.text.factory import create_text_engine
 from generation.engines.text.main import TextEngine
-from generation.entity import ConfiguratorParameters
+from generation.entity import ConfiguratorParameters, QuestData
 from generation.workers.base import BaseWorker
 from generation.workers.configurator import ConfiguratorWorker
 from generation.workers.normal import NormalWorker
-from PySide6.QtCore import QThread, Signal, Slot
+from PySide6.QtCore import Qt, QThread, Signal, Slot
 from PySide6.QtWidgets import (
     QMessageBox,
     QPushButton,
@@ -145,6 +145,8 @@ class MainWidget(RetranslateMixin, QWidget):
 
         for tab in get_tabs(self.tab_widget, GenerationTab):
             tab.bind_worker(worker)
+
+        worker.quest_data_ready.connect(self.show_xml_encoding_notice)
         worker.status_update.connect(self.status_update_signal)
         worker.error_occurred.connect(self.show_generation_error)
         worker.unknown_error_occurred.connect(self.show_generation_unknown_error)
@@ -164,6 +166,25 @@ class MainWidget(RetranslateMixin, QWidget):
 
         self.worker.request_interruption()
         self.generate_button.setEnabled(False)
+
+    @Slot(QuestData)
+    def show_xml_encoding_notice(self, quest_data: QuestData) -> None:
+        if not quest_data.has_encoding_replacements:
+            return
+
+        dialog = QMessageBox(
+            QMessageBox.Icon.Information,
+            ui("Information"),
+            ui(
+                "Characters outside Windows-1251 were replaced with '?' in "
+                "the game XML. The original text is available in the Metadata tab."
+            ),
+            buttons=QMessageBox.StandardButton.Ok,
+            parent=self,
+        )
+        dialog.setModal(False)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        dialog.show()
 
     @Slot(ErrorInfo)
     def show_generation_error(self, error_result: ErrorInfo) -> None:

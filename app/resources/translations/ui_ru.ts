@@ -256,7 +256,7 @@
     </message>
     <message>
         <location filename="../../ui/windows/exception/main.py" line="15"/>
-        <location filename="../../ui/windows/main/widget.py" line="172"/>
+        <location filename="../../ui/windows/main/widget.py" line="193"/>
         <source>Error</source>
         <translation>Ошибка</translation>
     </message>
@@ -311,6 +311,16 @@
         <location filename="../../ui/windows/preferences/tab/prompt/tabs/icon.py" line="16"/>
         <source>Icon</source>
         <translation>Иконка</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/main/widget.py" line="177"/>
+        <source>Information</source>
+        <translation>Информация</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/main/widget.py" line="179"/>
+        <source>Characters outside Windows-1251 were replaced with &apos;?&apos; in the game XML. The original text is available in the Metadata tab.</source>
+        <translation>В игровом XML символы вне Windows-1251 заменены на «?». Исходный текст доступен на вкладке «Метаданные».</translation>
     </message>
     <message>
         <location filename="../../ui/windows/preferences/main.py" line="41"/>
@@ -483,12 +493,12 @@
         <translation>Проверить соединение</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="119"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="117"/>
         <source>Checking connection...</source>
         <translation>Проверка соединения…</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="133"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="131"/>
         <source>Connection successful</source>
         <translation>Соединение установлено</translation>
     </message>

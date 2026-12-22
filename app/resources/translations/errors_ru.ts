@@ -83,13 +83,13 @@
     <message>
         <location filename="../../ui/windows/preferences/tab/model/provider.py" line="66"/>
         <location filename="../../ui/windows/preferences/tab/model/provider.py" line="91"/>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="114"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="112"/>
         <source>text_provider_url_invalid</source>
         <translation>Введите корректный адрес API с протоколом HTTP или HTTPS.</translation>
     </message>
     <message>
         <location filename="../../ui/windows/preferences/tab/model/provider.py" line="65"/>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="130"/>
+        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="128"/>
         <source>text_provider_connection_failed</source>
         <translation>Не удалось подключиться. Проверьте адрес API и ключ.</translation>
     </message>

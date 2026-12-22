@@ -15,39 +15,40 @@ INVALID_XML_CHARACTERS = re.compile(
 
 
 def create_quest_data(metadata: Metadata, quest_id: str) -> QuestData:
-    return QuestData(
-        task=create_task(metadata, quest_id),
-        article=create_article(metadata, quest_id),
-        infoportions=create_infoportions(quest_id),
-    )
-
-
-def create_task(metadata: Metadata, quest_id: str) -> str:
-    return _render(
+    task, task_replaced = _render(
         TASK_TEMPLATE,
         title_id=quest_id,
         title=metadata.title,
         objectives=[objective.title for objective in metadata.objectives],
     )
 
-
-def create_article(metadata: Metadata, quest_id: str) -> str:
-    return _render(
+    article, article_replaced = _render(
         ARTICLE_TEMPLATE,
         title_id=quest_id,
         description=metadata.description,
     )
 
+    infoportions, infoportions_replaced = _render(
+        INFOPORTIONS_TEMPLATE, title_id=quest_id
+    )
 
-def create_infoportions(quest_id: str) -> str:
-    return _render(INFOPORTIONS_TEMPLATE, title_id=quest_id)
+    return QuestData(
+        task=task,
+        article=article,
+        infoportions=infoportions,
+        has_encoding_replacements=(
+            task_replaced or article_replaced or infoportions_replaced
+        ),
+    )
 
 
-def _render(template_name: str, **context: str | list[str]) -> str:
+def _render(template_name: str, **context: str | list[str]) -> tuple[str, bool]:
     xml = _get_environment().get_template(template_name).render(**context)
     xml = INVALID_XML_CHARACTERS.sub("", xml)
     encoding = constants_config.generation.game_encoding
-    return xml.encode(encoding, errors="replace").decode(encoding)
+
+    game_xml = xml.encode(encoding, errors="replace").decode(encoding)
+    return game_xml, game_xml != xml
 
 
 @lru_cache
