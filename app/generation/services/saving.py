@@ -22,7 +22,8 @@ class TextFile:
     encoding: str
 
     def write(self) -> None:
-        data = self.content.replace("\n", linesep).encode(self.encoding)
+        content = self.content.replace("\r\n", "\n")
+        data = content.replace("\n", linesep).encode(self.encoding)
         output = QSaveFile(str(self.path))
 
         if not output.open(QIODevice.OpenModeFlag.WriteOnly):
