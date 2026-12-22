@@ -98,14 +98,12 @@ class ProviderDialog(QDialog):
     @property
     def entered_provider(self) -> TextProvider | None:
         try:
-            return TextProvider.model_validate(
-                {
-                    "base_url": self.url_edit.text().strip(),
-                    "api_key": self.key_edit.text().strip(),
-                }
-            )
+            provider = TextProvider(base_url=self.url_edit.text().strip())
         except ValidationError:
             return None
+
+        provider.stage_api_key(self.key_edit.text().strip())
+        return provider
 
     @Slot()
     def check_connection(self) -> None:
