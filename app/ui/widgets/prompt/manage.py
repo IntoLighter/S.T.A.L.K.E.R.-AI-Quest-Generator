@@ -25,6 +25,7 @@ class PromptTemplatesManageDialog(QDialog):
         parent: QWidget,
         repository: PromptTemplateRepository,
     ) -> None:
+        templates = repository.load()
         super().__init__(parent)
         self.repository = repository
         self.setWindowTitle(ui("Manage templates"))
@@ -32,7 +33,7 @@ class PromptTemplatesManageDialog(QDialog):
         layout = QVBoxLayout(self)
         self.templates = QListWidget()
         self.templates.setSortingEnabled(True)
-        self.templates.addItems(list(repository.load()))
+        self.templates.addItems(list(templates))
         layout.addWidget(self.templates)
 
         actions = QHBoxLayout()
@@ -76,6 +77,7 @@ class PromptTemplatesManageDialog(QDialog):
             return
 
         dialog.exec()
+        dialog.deleteLater()
 
     @Slot()
     def rename_template(self) -> None:

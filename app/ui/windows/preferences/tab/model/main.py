@@ -83,13 +83,18 @@ class ModelTab(PreferencesTab):
     @Slot()
     def add_provider(self) -> None:
         dialog = ProviderDialog(self, self.model_config.text_providers.keys())
-        if dialog.exec() != QDialog.DialogCode.Accepted:
-            return
+        try:
+            if dialog.exec() != QDialog.DialogCode.Accepted:
+                return
 
-        self.model_config.text_providers[dialog.name] = dialog.provider
+            name, provider = dialog.name, dialog.provider
+        finally:
+            dialog.deleteLater()
+
+        self.model_config.text_providers[name] = provider
 
         with QSignalBlocker(self.provider_dropdown):
-            self.provider_dropdown.addItem(dialog.name)
+            self.provider_dropdown.addItem(name)
             self.provider_dropdown.setCurrentIndex(self.provider_dropdown.count() - 1)
 
         self.load_models()

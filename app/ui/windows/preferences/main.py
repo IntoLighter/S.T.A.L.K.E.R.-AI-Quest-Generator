@@ -72,6 +72,7 @@ class PreferencesDialog(BaseDialog):
                 detailedText=str(error),
             )
             dialog.exec()
+            dialog.deleteLater()
             return
 
         self.preferences_config.general = self.draft.general

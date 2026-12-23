@@ -94,10 +94,16 @@ class MainWindow(RetranslateMixin, QMainWindow):
             preferences_config=self.preferences_config,
             prompt_template_repository=self.prompt_template_repository,
         )
-        result = dialog.exec()
-        if result == QDialog.DialogCode.Accepted:
-            self.main_widget.prompt_editor.prompt = dialog.parameters.prompt
-            self.main_widget.generate_quest_configurator(dialog.parameters)
+        try:
+            if dialog.exec() != QDialog.DialogCode.Accepted:
+                return
+
+            parameters = dialog.parameters
+        finally:
+            dialog.deleteLater()
+
+        self.main_widget.prompt_editor.prompt = parameters.prompt
+        self.main_widget.generate_quest_configurator(parameters)
 
     def get_settings(self) -> QAction:
         action = QAction(self)
@@ -114,6 +120,8 @@ class MainWindow(RetranslateMixin, QMainWindow):
             preferences_repository=self.preferences_repository,
         )
         result = dialog.exec()
+        dialog.deleteLater()
+
         if result == QDialog.DialogCode.Accepted:
             self.set_parameters_unspecified_restrictions()
 

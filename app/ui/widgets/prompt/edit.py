@@ -14,6 +14,7 @@ class PromptTemplateEditDialog(BaseDialog):
     def __init__(
         self, parent: QWidget, repository: PromptTemplateRepository, name: str
     ) -> None:
+        prompt = repository.get(name)
         super().__init__(parent)
         self.repository = repository
         self.name = name
@@ -21,9 +22,7 @@ class PromptTemplateEditDialog(BaseDialog):
 
         layout = QVBoxLayout(self)
         layout.addWidget(QLabel(ui("Prompt")))
-        self.editor = add_text_editor(
-            layout, repository.get(name), constants_config.ui.editor_size
-        )
+        self.editor = add_text_editor(layout, prompt, constants_config.ui.editor_size)
         self.add_close_buttons(layout, ui("Save"))
 
     def accept(self) -> None:

@@ -195,6 +195,8 @@ class MainWidget(RetranslateMixin, QWidget):
             parent=self,
             detailedText=error_result.details,
         )
+        dialog.setModal(False)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         dialog.show()
 
     @Slot(str)

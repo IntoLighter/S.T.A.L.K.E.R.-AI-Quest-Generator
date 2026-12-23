@@ -146,6 +146,7 @@ class PromptEditor(RetranslateMixin, QWidget):
             return
 
         dialog.exec()
+        dialog.deleteLater()
 
     @property
     def prompt(self) -> str:
