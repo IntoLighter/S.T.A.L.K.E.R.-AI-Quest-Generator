@@ -51,6 +51,7 @@ class PromptEditor(RetranslateMixin, QWidget):
         header.addWidget(self.templates_button)
 
         menu = QMenu(self.templates_button)
+        menu.aboutToShow.connect(self.update_template_actions)
         self.load_template_action = menu.addAction("", self.load_template)
         self.save_template_action = menu.addAction("", self.save_template)
         self.update_template_action = menu.addAction("", self.update_template)
@@ -61,8 +62,6 @@ class PromptEditor(RetranslateMixin, QWidget):
         self.prompt_editor = add_text_editor(
             layout, "", constants_config.ui.editor_size
         )
-        self.prompt_editor.textChanged.connect(self.update_template_actions)
-        self.update_template_actions()
 
         self.retranslate_ui()
 
@@ -78,8 +77,16 @@ class PromptEditor(RetranslateMixin, QWidget):
     @Slot()
     def update_template_actions(self) -> None:
         has_prompt = bool(self.prompt)
+
+        try:
+            has_templates = bool(self.repository.load())
+        except PromptTemplateError:
+            has_templates = False
+
+        self.load_template_action.setEnabled(has_templates)
         self.save_template_action.setEnabled(has_prompt)
-        self.update_template_action.setEnabled(has_prompt)
+        self.update_template_action.setEnabled(has_prompt and has_templates)
+        self.manage_templates_action.setEnabled(has_templates)
 
     def choose_template(self, title: str) -> PromptTemplate | None:
         templates = self.repository.load()
