@@ -39,14 +39,16 @@ class GenerationTab(RetranslateMixin, QWidget):
     @staticmethod
     def append_chunk(editor: QPlainTextEdit, chunk: str) -> None:
         user_cursor = editor.textCursor()
-        vertical_scroll_pos = editor.verticalScrollBar().value()
+        scrollbar = editor.verticalScrollBar()
+        scroll_position = scrollbar.value()
+        at_bottom = scroll_position == scrollbar.maximum()
 
         end_cursor = QTextCursor(editor.document())
         end_cursor.movePosition(QTextCursor.MoveOperation.End)
         end_cursor.insertText(chunk)
 
         editor.setTextCursor(user_cursor)
-        editor.verticalScrollBar().setValue(vertical_scroll_pos)
+        scrollbar.setValue(scrollbar.maximum() if at_bottom else scroll_position)
 
     def clear(self) -> None:
         pass
