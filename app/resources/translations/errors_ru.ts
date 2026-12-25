@@ -94,7 +94,7 @@
         <translation>Не удалось подключиться. Проверьте адрес API и ключ.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="137"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="142"/>
         <source>text_provider_models_unavailable</source>
         <translation>Не удалось загрузить модели.</translation>
     </message>
@@ -129,7 +129,7 @@
         <translation>Не удалось сохранить файл шаблонов промптов.</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/edit.py" line="33"/>
+        <location filename="../../ui/widgets/prompt/edit.py" line="32"/>
         <source>prompt_template_text_required</source>
         <translation>Введите текст промпта.</translation>
     </message>
@@ -169,6 +169,18 @@
         <location filename="../../generation/engines/text/main.py" line="94"/>
         <source>text_response_unexpected_finish</source>
         <translation>Модель завершила генерацию со статусом {reason}.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/recovery.py" line="13"/>
+        <source>preferences_recovered</source>
+        <translation>Не удалось загрузить файл настроек. Такое может случиться после обновления приложения.
+
+Создан новый файл preferences.json с настройками по умолчанию. Копия прежнего файла сохранена как «{backup}».</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/recovery.py" line="15"/>
+        <source>preferences_recovery_failed</source>
+        <translation>Не удалось прочитать или восстановить файл настроек. Приложение запустится с настройками по умолчанию. Проверьте доступ к папке с настройками.</translation>
     </message>
 </context>
 </TS>

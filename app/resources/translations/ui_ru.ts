@@ -83,7 +83,7 @@
     </message>
     <message>
         <location filename="../../ui/windows/main/window.py" line="66"/>
-        <location filename="../../ui/windows/main/window.py" line="181"/>
+        <location filename="../../ui/windows/main/window.py" line="189"/>
         <source>About</source>
         <translation>О программе</translation>
     </message>
@@ -92,37 +92,37 @@
         <translation type="vanished">Ошибка настроек</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="145"/>
+        <location filename="../../ui/windows/main/window.py" line="153"/>
         <source>Quest generation finished</source>
         <translation>Генерация квеста завершена</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="147"/>
+        <location filename="../../ui/windows/main/window.py" line="155"/>
         <source>Quest generation finished. Click to open the folder</source>
         <translation>Генерация квеста завершена. Нажмите, чтобы открыть папку</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="158"/>
+        <location filename="../../ui/windows/main/window.py" line="166"/>
         <source>Text model is not set</source>
         <translation>Текстовая модель не задана</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="160"/>
+        <location filename="../../ui/windows/main/window.py" line="168"/>
         <source>Save path is not set</source>
         <translation>Путь сохранения не задан</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="176"/>
+        <location filename="../../ui/windows/main/window.py" line="184"/>
         <source>Version</source>
         <translation>Версия</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="177"/>
+        <location filename="../../ui/windows/main/window.py" line="185"/>
         <source>Repository</source>
         <translation>Репозиторий</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="204"/>
+        <location filename="../../ui/windows/main/window.py" line="212"/>
         <source>Waiting for generation to stop before quitting…</source>
         <translation>Ожидание остановки генерации перед выходом…</translation>
     </message>
@@ -157,10 +157,15 @@
         <translation>Сохранение данных</translation>
     </message>
     <message>
-        <location filename="../../main.py" line="44"/>
         <location filename="../../ui/windows/preferences/main.py" line="69"/>
+        <location filename="../../ui/windows/preferences/recovery.py" line="20"/>
         <source>Preferences file error</source>
         <translation>Ошибка файла настроек</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/recovery.py" line="28"/>
+        <source>Open folder</source>
+        <translation>Открыть папку</translation>
     </message>
     <message>
         <location filename="../../ui/tray.py" line="40"/>
@@ -178,20 +183,20 @@
         <translation>Ошибка запуска генерации</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/edit.py" line="23"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="70"/>
+        <location filename="../../ui/widgets/prompt/edit.py" line="24"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="69"/>
         <location filename="../../ui/windows/main/tab/icon.py" line="22"/>
         <source>Prompt</source>
         <translation>Промпт</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/main.py" line="71"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="70"/>
         <source>Templates</source>
         <translation>Шаблоны</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/main.py" line="73"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="104"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="72"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="111"/>
         <source>Load template</source>
         <translation>Загрузить шаблон</translation>
     </message>
@@ -200,39 +205,39 @@
         <translation type="vanished">Сохранить как шаблон</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/main.py" line="74"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="124"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="73"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="131"/>
         <source>Save template</source>
         <translation>Сохранить шаблон</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/main.py" line="75"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="134"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="74"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="141"/>
         <source>Update template</source>
         <translation>Обновить шаблон</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/main.py" line="76"/>
-        <location filename="../../ui/widgets/prompt/manage.py" line="30"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="75"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="31"/>
         <source>Manage templates</source>
         <translation>Управление шаблонами</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/edit.py" line="33"/>
-        <location filename="../../ui/widgets/prompt/edit.py" line="40"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="88"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="106"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="129"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="138"/>
+        <location filename="../../ui/widgets/prompt/edit.py" line="32"/>
+        <location filename="../../ui/widgets/prompt/edit.py" line="39"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="95"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="113"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="136"/>
         <location filename="../../ui/widgets/prompt/main.py" line="145"/>
-        <location filename="../../ui/widgets/prompt/manage.py" line="75"/>
-        <location filename="../../ui/widgets/prompt/manage.py" line="95"/>
-        <location filename="../../ui/widgets/prompt/manage.py" line="118"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="152"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="76"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="97"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="120"/>
         <source>Prompt templates</source>
         <translation>Шаблоны промптов</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/main.py" line="88"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="95"/>
         <source>No saved templates.</source>
         <translation>Сохранённых шаблонов пока нет.</translation>
     </message>
@@ -459,12 +464,12 @@
         <translation>Workflow иконки</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="126"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="131"/>
         <source>Loading models...</source>
         <translation>Загрузка моделей...</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="139"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="144"/>
         <source>No models</source>
         <translation>Нет моделей</translation>
     </message>
@@ -507,9 +512,9 @@
         <translation type="vanished">Новый провайдер</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/main.py" line="95"/>
-        <location filename="../../ui/widgets/prompt/main.py" line="124"/>
-        <location filename="../../ui/widgets/prompt/manage.py" line="87"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="102"/>
+        <location filename="../../ui/widgets/prompt/main.py" line="131"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="89"/>
         <source>Name</source>
         <translation>Название</translation>
     </message>
@@ -523,47 +528,47 @@
         <translation>Ключ API (необязательно)</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/edit.py" line="20"/>
+        <location filename="../../ui/widgets/prompt/edit.py" line="21"/>
         <source>Edit template “{name}”</source>
         <translation>Редактирование шаблона «{name}»</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/edit.py" line="27"/>
+        <location filename="../../ui/widgets/prompt/edit.py" line="26"/>
         <source>Save</source>
         <translation>Сохранить</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/manage.py" line="39"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="40"/>
         <source>Edit</source>
         <translation>Редактировать</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/manage.py" line="42"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="43"/>
         <source>Rename</source>
         <translation>Переименовать</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/manage.py" line="45"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="46"/>
         <source>Delete</source>
         <translation>Удалить</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/manage.py" line="52"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="53"/>
         <source>Close</source>
         <translation>Закрыть</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/manage.py" line="87"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="89"/>
         <source>Rename template</source>
         <translation>Переименовать шаблон</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/manage.py" line="107"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="109"/>
         <source>Delete template</source>
         <translation>Удалить шаблон</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/manage.py" line="108"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="110"/>
         <source>Delete template “{name}”?</source>
         <translation>Удалить шаблон «{name}»?</translation>
     </message>

@@ -2,6 +2,7 @@ from contextlib import ExitStack
 from pathlib import Path
 
 from loguru import logger
+from pydantic import ValidationError
 from PySide6.QtCore import QIODevice, QSaveFile
 
 from config.preferences.main import PreferencesConfig
@@ -10,21 +11,39 @@ from config.preferences.sections.types import TextProvider
 
 class PreferencesRepository:
     def __init__(self, path: Path) -> None:
-        self._path = path
+        self.path = path
 
-    def load(self) -> PreferencesConfig:
-        if not self._path.exists():
-            return PreferencesConfig()
+    def load(self) -> tuple[PreferencesConfig, Path | None, str | None]:
+        preferences, backup, details = self._read_with_backup()
+        if backup is not None:
+            self._write(self.path, preferences.model_dump_json(indent=2).encode())
+            logger.warning("Recreated preferences and saved a backup to {}", backup)
+        return preferences, backup, details
 
-        return PreferencesConfig.model_validate_json(
-            self._path.read_text(encoding="utf-8")
-        )
+    def _read_with_backup(self) -> tuple[PreferencesConfig, Path | None, str | None]:
+        try:
+            data = self.path.read_bytes()
+        except FileNotFoundError:
+            return PreferencesConfig(), None, None
+
+        try:
+            return PreferencesConfig.model_validate_json(data), None, None
+        except ValidationError as error:
+            details = str(error)
+
+        preferences = PreferencesConfig()
+        backup = self.path.with_name(f"{self.path.name}.bak")
+        suffix = 1
+        while backup.exists(follow_symlinks=False):
+            backup = self.path.with_name(f"{self.path.name}.{suffix}.bak")
+            suffix += 1
+
+        self._write(backup, data)
+        return preferences, backup, details
 
     def save(self, preferences: PreferencesConfig) -> None:
-        try:
-            previous_providers = list(self.load().model.text_providers.values())
-        except (OSError, ValueError):
-            previous_providers = []
+        previous, _, _ = self._read_with_backup()
+        previous_providers = previous.model.text_providers.values()
 
         updated = preferences.model_copy(deep=True)
         providers = updated.model.text_providers
@@ -34,7 +53,7 @@ class PreferencesRepository:
                 if provider.save_api_key():
                     rollback.callback(self._delete_api_key, provider)
 
-            self._write(updated)
+            self._write(self.path, updated.model_dump_json(indent=2).encode())
             rollback.pop_all()
 
         preferences.model.text_providers = providers
@@ -47,18 +66,14 @@ class PreferencesRepository:
             ):
                 self._delete_api_key(provider)
 
-    def _write(self, preferences: PreferencesConfig) -> None:
-        data = preferences.model_dump_json(indent=2).encode("utf-8")
-        file = QSaveFile(str(self._path))
+    @staticmethod
+    def _write(path: Path, data: bytes) -> None:
+        file = QSaveFile(str(path))
 
         if not file.open(QIODevice.OpenModeFlag.WriteOnly):
             raise OSError(file.errorString())
 
-        if file.write(data) != len(data):
-            message = file.errorString()
-            file.cancelWriting()
-            raise OSError(message)
-
+        file.write(data)
         if not file.commit():
             raise OSError(file.errorString())
 

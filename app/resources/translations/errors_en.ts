@@ -94,7 +94,7 @@
         <translation>Could not connect. Check the API URL and key.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="137"/>
+        <location filename="../../ui/windows/preferences/tab/model/main.py" line="142"/>
         <source>text_provider_models_unavailable</source>
         <translation>Could not load models.</translation>
     </message>
@@ -129,7 +129,7 @@
         <translation>Could not save the prompt templates file.</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/edit.py" line="33"/>
+        <location filename="../../ui/widgets/prompt/edit.py" line="32"/>
         <source>prompt_template_text_required</source>
         <translation>Enter the prompt text.</translation>
     </message>
@@ -169,6 +169,18 @@
         <location filename="../../generation/engines/text/main.py" line="94"/>
         <source>text_response_unexpected_finish</source>
         <translation>The model ended generation with status {reason}.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/recovery.py" line="13"/>
+        <source>preferences_recovered</source>
+        <translation>Could not load the preferences file. This can happen after an application update.
+
+A new preferences.json file was created with default settings. A copy of the previous file was saved as “{backup}”.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/recovery.py" line="15"/>
+        <source>preferences_recovery_failed</source>
+        <translation>Could not read or restore the preferences file. The application will start with default settings. Check that you can access the preferences folder.</translation>
     </message>
 </context>
 </TS>

@@ -10,6 +10,7 @@ from config.preferences.sections.prompt import PromptConfig
 class PreferencesConfig(BaseSettings):
     model_config = SettingsConfigDict(
         extra="ignore",
+        hide_input_in_errors=True,
     )
 
     general: GeneralConfig = GeneralConfig()

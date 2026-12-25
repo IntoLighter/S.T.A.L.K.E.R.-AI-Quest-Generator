@@ -6,10 +6,7 @@ import types
 
 from loguru import logger
 from PySide6.QtGui import QIcon
-from PySide6.QtWidgets import (
-    QApplication,
-    QMessageBox,
-)
+from PySide6.QtWidgets import QApplication
 
 from config.constants.main import constants_config
 from config.preferences.main import PreferencesConfig
@@ -17,8 +14,9 @@ from config.preferences.repository import PreferencesRepository
 from config.prompt_templates.repository import PromptTemplateRepository
 from ui.windows.exception.main import ExceptionDialog
 from ui.windows.main.window import MainWindow
+from ui.windows.preferences.recovery import PreferencesRecoveryDialog
 from utils.logging import log_environment, log_unhandled_exception, setup_logging
-from utils.translation import set_language, ui
+from utils.translation import set_language
 
 
 def exception_hook(
@@ -38,11 +36,19 @@ def on_app_stopped() -> None:
 
 def create_preferences_config(repository: PreferencesRepository) -> PreferencesConfig:
     try:
-        preferences_config = repository.load()
-    except Exception as e:
-        logger.exception("Failed to load preferences, falling back to defaults")
-        QMessageBox.warning(None, ui("Preferences file error"), str(e))
+        preferences_config, backup, details = repository.load()
+    except OSError as error:
+        logger.error("Failed to load preferences, falling back to defaults: {}", error)
         preferences_config = PreferencesConfig()
+        backup = None
+        details = str(error)
+
+    set_language(preferences_config.general.interface_language)
+
+    if details is not None:
+        dialog = PreferencesRecoveryDialog(repository.path.parent, backup, details)
+        dialog.exec()
+
     return preferences_config
 
 
@@ -62,7 +68,6 @@ if __name__ == "__main__":
         constants_config.paths.preferences_path
     )
     preferences_config = create_preferences_config(preferences_repository)
-    set_language(preferences_config.general.interface_language)
 
     logger.debug("Preferences path: {}", constants_config.paths.preferences_path)
     logger.debug("Log path: {}", constants_config.paths.log_path)
