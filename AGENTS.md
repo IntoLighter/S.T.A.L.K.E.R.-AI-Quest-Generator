@@ -23,6 +23,7 @@
 
 ## Python formatting
 
+- Do not write docstrings for Python modules, classes, functions, or methods.
 - Use one blank line between distinct logical steps within a function or
   method. Separate setup from the checks that follow and consecutive guard
   clauses from each other. Keep statements that implement the same step together.
