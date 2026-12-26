@@ -16,5 +16,4 @@ class GeneralConfig(BaseModel):
     interface_language: Language = DEFAULT_LANGUAGE
     generation_language: Language = DEFAULT_LANGUAGE
     show_notifications: bool = True
-
     save_path: Path | None = None
