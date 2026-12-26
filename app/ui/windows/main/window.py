@@ -83,7 +83,9 @@ class MainWindow(RetranslateMixin, QMainWindow):
 
     def get_configurator(self) -> QAction:
         action = QAction(self)
-        action.setShortcut(QKeySequence("Ctrl+s"))
+        action.setShortcuts(
+            (QKeySequence("Ctrl+Shift+G"), QKeySequence("Ctrl+Shift+п"))
+        )
         action.triggered.connect(self.show_configurator)
         return action
 
