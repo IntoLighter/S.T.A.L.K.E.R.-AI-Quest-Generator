@@ -139,7 +139,7 @@
         <translation>Could not save settings. Your changes are still in this window.</translation>
     </message>
     <message>
-        <location filename="../../generation/engines/image/main.py" line="39"/>
+        <location filename="../../generation/engines/image/main.py" line="30"/>
         <source>icon_workflow_timed_out</source>
         <translation>ComfyUI did not finish generating the icon within {seconds:g} seconds.</translation>
     </message>
@@ -181,6 +181,47 @@ A new preferences.json file was created with default settings. A copy of the pre
         <location filename="../../ui/windows/preferences/recovery.py" line="15"/>
         <source>preferences_recovery_failed</source>
         <translation>Could not read or restore the preferences file. The application will start with default settings. Check that you can access the preferences folder.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/comfyui.py" line="24"/>
+        <source>comfyui_workflow_invalid_json</source>
+        <translation>The workflow contains invalid JSON. {details}</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/comfyui.py" line="28"/>
+        <location filename="../../generation/engines/comfyui.py" line="41"/>
+        <source>comfyui_workflow_invalid_graph</source>
+        <translation>Place the ComfyUI API-format graph in the workflow field of the JSON document.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/comfyui.py" line="44"/>
+        <source>comfyui_workflow_invalid_bindings</source>
+        <translation>Add a bindings object to the workflow JSON.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/comfyui.py" line="48"/>
+        <source>comfyui_workflow_binding_required</source>
+        <translation>Add an entry for “{parameter}” to the bindings object.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/comfyui.py" line="66"/>
+        <source>comfyui_workflow_parameter_missing</source>
+        <translation>No value was provided for the workflow parameter “{parameter}”.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/comfyui.py" line="77"/>
+        <source>comfyui_workflow_invalid_binding</source>
+        <translation>The binding for “{parameter}” must specify a node ID and an input name as strings.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/comfyui.py" line="85"/>
+        <source>comfyui_workflow_binding_target_missing</source>
+        <translation>The binding for “{parameter}” refers to a missing input “{input}” on node “{node}”.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/comfyui.py" line="93"/>
+        <source>comfyui_workflow_duplicate_binding_target</source>
+        <translation>Multiple parameters are bound to input “{input}” on node “{node}”.</translation>
     </message>
 </context>
 </TS>

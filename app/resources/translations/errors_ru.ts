@@ -139,7 +139,7 @@
         <translation>Не удалось сохранить настройки. Изменения остались в этом окне.</translation>
     </message>
     <message>
-        <location filename="../../generation/engines/image/main.py" line="39"/>
+        <location filename="../../generation/engines/image/main.py" line="30"/>
         <source>icon_workflow_timed_out</source>
         <translation>ComfyUI не завершил генерацию иконки за {seconds:g} сек.</translation>
     </message>
@@ -181,6 +181,47 @@
         <location filename="../../ui/windows/preferences/recovery.py" line="15"/>
         <source>preferences_recovery_failed</source>
         <translation>Не удалось прочитать или восстановить файл настроек. Приложение запустится с настройками по умолчанию. Проверьте доступ к папке с настройками.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/comfyui.py" line="24"/>
+        <source>comfyui_workflow_invalid_json</source>
+        <translation>Некорректный JSON рабочего процесса. {details}</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/comfyui.py" line="28"/>
+        <location filename="../../generation/engines/comfyui.py" line="41"/>
+        <source>comfyui_workflow_invalid_graph</source>
+        <translation>Поместите граф ComfyUI в формате API в поле workflow документа JSON.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/comfyui.py" line="44"/>
+        <source>comfyui_workflow_invalid_bindings</source>
+        <translation>Добавьте объект bindings в JSON рабочего процесса.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/comfyui.py" line="48"/>
+        <source>comfyui_workflow_binding_required</source>
+        <translation>Добавьте привязку для параметра «{parameter}» в объект bindings.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/comfyui.py" line="66"/>
+        <source>comfyui_workflow_parameter_missing</source>
+        <translation>Для параметра рабочего процесса «{parameter}» не передано значение.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/comfyui.py" line="77"/>
+        <source>comfyui_workflow_invalid_binding</source>
+        <translation>В привязке «{parameter}» укажите ID узла и имя входа в виде строк.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/comfyui.py" line="85"/>
+        <source>comfyui_workflow_binding_target_missing</source>
+        <translation>Для параметра «{parameter}» не найден вход «{input}» узла «{node}».</translation>
+    </message>
+    <message>
+        <location filename="../../generation/engines/comfyui.py" line="93"/>
+        <source>comfyui_workflow_duplicate_binding_target</source>
+        <translation>К входу «{input}» узла «{node}» привязано несколько параметров.</translation>
     </message>
 </context>
 </TS>

@@ -1,58 +1,72 @@
-import asyncio
-import json
 import random
 from io import BytesIO
+from pathlib import PurePath
+from typing import Any
 
 import requests
-from comfykit import ComfyKit
 from config.constants.main import constants_config
 from PIL import Image
 from utils.translation import err
 
+from generation.engines.comfyui import ComfyUIClient, ComfyUIError
 from generation.errors import ImageGenerationError
 
 
 class ImageEngine:
     def __init__(self, workflow: str, comfyui_url: str) -> None:
         self.workflow = workflow
-        self.comfyui_url = comfyui_url
-        self.kit = ComfyKit(comfyui_url=self.comfyui_url)
+        self.client = ComfyUIClient(comfyui_url)
 
     def generate(self, prompt: str) -> Image.Image:
-        try:
-            workflow = json.loads(self.workflow)
-        except json.JSONDecodeError as e:
-            msg = f"Invalid icon workflow JSON: {e}"
-            raise ImageGenerationError(msg) from e
-
         seed = random.randrange(constants_config.generation.icon_seed_limit)
         timeout = constants_config.generation.icon_workflow_timeout
 
         try:
-            result = asyncio.run(
-                asyncio.wait_for(
-                    self.kit.execute_json(workflow, {"prompt": prompt, "seed": seed}),
-                    timeout=timeout,
-                )
+            workflow = self.client.import_workflow(
+                self.workflow, {"prompt": prompt, "seed": seed}
             )
-        except TimeoutError as e:
+            outputs = self.client.run_workflow(workflow, timeout=timeout)
+        except (TimeoutError, requests.Timeout) as e:
             msg = err("icon_workflow_timed_out").format(seconds=timeout)
             raise ImageGenerationError(msg) from e
+        except (ComfyUIError, requests.RequestException) as e:
+            raise ImageGenerationError(str(e)) from e
 
-        if result.status in {"error", "timeout"}:
-            raise ImageGenerationError(result.msg)
-
-        if not result.images:
-            msg = "ComfyUI returned no images"
-            raise ImageGenerationError(msg)
+        file = self._first_image(outputs)
 
         try:
-            response = requests.get(
-                result.images[0],
+            content = self.client.download_file(
+                file,
                 timeout=constants_config.generation.icon_download_timeout,
             )
-            response.raise_for_status()
-            return Image.open(BytesIO(response.content))
+            image = Image.open(BytesIO(content))
+            image.load()
         except (requests.RequestException, OSError) as e:
             msg = f"Failed to download icon: {e}"
             raise ImageGenerationError(msg) from e
+
+        return image
+
+    @staticmethod
+    def _first_image(outputs: dict[str, Any]) -> dict[str, Any]:
+        extensions = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tiff"}
+
+        for output in outputs.values():
+            if not isinstance(output, dict):
+                continue
+
+            for key in ("images", "gifs", "audio"):
+                files = output.get(key)
+
+                if not isinstance(files, list):
+                    continue
+
+                for file in files:
+                    match file:
+                        case {"filename": str(filename)} if (
+                            PurePath(filename).suffix.lower() in extensions
+                        ):
+                            return file
+
+        msg = "ComfyUI returned no images"
+        raise ImageGenerationError(msg)
