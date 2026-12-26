@@ -3,11 +3,11 @@ from collections.abc import Callable
 
 from openai.types.chat import ChatCompletionMessageParam
 from pydantic import BaseModel
-from utils.logging import log_execution
-from utils.translation import err
 
-from generation.engines.text.main import TextEngine
-from generation.errors import TextGenerationError
+from app.generation.engines.text.main import TextEngine
+from app.generation.errors import TextGenerationError
+from app.utils.logging import log_execution
+from app.utils.translation import err
 
 
 class TextStage(ABC):

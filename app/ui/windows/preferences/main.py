@@ -1,5 +1,3 @@
-from config.preferences.main import PreferencesConfig
-from config.preferences.repository import PreferencesRepository
 from loguru import logger
 from PySide6.QtWidgets import (
     QMessageBox,
@@ -7,16 +5,18 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-from utils.translation import err, set_language, ui
 
-from ui.dialog import BaseDialog
-from ui.utils.tabs import get_tabs
-from ui.windows.preferences.tab.base import PreferencesTab
-from ui.windows.preferences.tab.configurator import ConfiguratorTab
-from ui.windows.preferences.tab.general import GeneralTab
-from ui.windows.preferences.tab.generation import GenerationTab
-from ui.windows.preferences.tab.model.main import ModelTab
-from ui.windows.preferences.tab.prompt.main import PromptTab
+from app.config.preferences.main import PreferencesConfig
+from app.config.preferences.repository import PreferencesRepository
+from app.ui.dialog import BaseDialog
+from app.ui.utils.tabs import get_tabs
+from app.ui.windows.preferences.tab.base import PreferencesTab
+from app.ui.windows.preferences.tab.configurator import ConfiguratorTab
+from app.ui.windows.preferences.tab.general import GeneralTab
+from app.ui.windows.preferences.tab.generation import GenerationTab
+from app.ui.windows.preferences.tab.model.main import ModelTab
+from app.ui.windows.preferences.tab.prompt.main import PromptTab
+from app.utils.translation import err, set_language, ui
 
 
 class PreferencesDialog(BaseDialog):

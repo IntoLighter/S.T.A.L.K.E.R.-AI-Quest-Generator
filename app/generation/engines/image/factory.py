@@ -1,7 +1,6 @@
-from config.constants.main import constants_config
-from config.preferences.main import PreferencesConfig
-
-from generation.engines.image.main import ImageEngine
+from app.config.constants.main import constants_config
+from app.config.preferences.main import PreferencesConfig
+from app.generation.engines.image.main import ImageEngine
 
 
 def create_image_engine(preferences_config: PreferencesConfig) -> ImageEngine:

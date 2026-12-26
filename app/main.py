@@ -1,22 +1,26 @@
-import resources.rc_main  # noqa: F401 I001
 import signal
 import sys
 import traceback
 import types
+from pathlib import Path
 
 from loguru import logger
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 
-from config.constants.main import constants_config
-from config.preferences.main import PreferencesConfig
-from config.preferences.repository import PreferencesRepository
-from config.prompt_templates.repository import PromptTemplateRepository
-from ui.windows.exception.main import ExceptionDialog
-from ui.windows.main.window import MainWindow
-from ui.windows.preferences.recovery import PreferencesRecoveryDialog
-from utils.logging import log_environment, log_unhandled_exception, setup_logging
-from utils.translation import set_language
+# Running this file directly puts app/ on the import path instead of its parent.
+if not __package__ and not getattr(sys, "frozen", False):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from app.config.constants.main import constants_config
+from app.config.preferences.main import PreferencesConfig
+from app.config.preferences.repository import PreferencesRepository
+from app.config.prompt_templates.repository import PromptTemplateRepository
+from app.ui.windows.exception.main import ExceptionDialog
+from app.ui.windows.main.window import MainWindow
+from app.ui.windows.preferences.recovery import PreferencesRecoveryDialog
+from app.utils.logging import log_environment, log_unhandled_exception, setup_logging
+from app.utils.translation import set_language
 
 
 def exception_hook(

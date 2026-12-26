@@ -8,9 +8,10 @@ from functools import wraps
 from typing import Concatenate
 
 import PySide6
-from config.constants.main import constants_config
 from loguru import logger
 from PySide6.QtCore import QMessageLogContext, QtMsgType, qInstallMessageHandler
+
+from app.config.constants.main import constants_config
 
 _QT_LEVELS = {
     QtMsgType.QtDebugMsg: "DEBUG",

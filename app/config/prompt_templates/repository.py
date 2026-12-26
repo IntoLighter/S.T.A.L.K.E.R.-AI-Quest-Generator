@@ -4,7 +4,8 @@ from pathlib import Path
 
 from pydantic import TypeAdapter, ValidationError
 from PySide6.QtCore import QIODevice, QLockFile, QSaveFile
-from utils.translation import err
+
+from app.utils.translation import err
 
 
 class PromptTemplateError(Exception):

@@ -1,12 +1,12 @@
-from config.preferences.sections.prompt import PromptConfig
 from PySide6.QtWidgets import QTabWidget
-from utils.translation import ui
 
-from ui.utils.layout import get_layout_with_scroll
-from ui.windows.preferences.tab.base import PreferencesTab
-from ui.windows.preferences.tab.prompt.tabs.concept import ConceptTab
-from ui.windows.preferences.tab.prompt.tabs.icon import IconTab
-from ui.windows.preferences.tab.prompt.tabs.metadata import MetadataTab
+from app.config.preferences.sections.prompt import PromptConfig
+from app.ui.utils.layout import get_layout_with_scroll
+from app.ui.windows.preferences.tab.base import PreferencesTab
+from app.ui.windows.preferences.tab.prompt.tabs.concept import ConceptTab
+from app.ui.windows.preferences.tab.prompt.tabs.icon import IconTab
+from app.ui.windows.preferences.tab.prompt.tabs.metadata import MetadataTab
+from app.utils.translation import ui
 
 
 class PromptTab(PreferencesTab):

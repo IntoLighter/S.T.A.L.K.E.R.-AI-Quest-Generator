@@ -3,16 +3,16 @@ from os import linesep
 from pathlib import Path
 from typing import Self
 
-from config.constants.main import constants_config
 from loguru import logger
 from PySide6.QtCore import QIODevice, QSaveFile
-from utils.path import (
+
+from app.config.constants.main import constants_config
+from app.generation.entity import GenerationResult
+from app.utils.path import (
     get_unique_counter_name_path,
     get_unique_name_path,
     sanitize_filename,
 )
-
-from generation.entity import GenerationResult
 
 
 @dataclass

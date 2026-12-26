@@ -2,12 +2,11 @@ import json
 import re
 from collections.abc import Callable
 
-from config.constants.main import constants_config
-
-from generation.engines.text.main import TextEngine
-from generation.entity import Metadata
-from generation.errors import InvalidQuestIdError, MetadataParseError
-from generation.stages.base import TextGenerationStage, TextStreamingStage
+from app.config.constants.main import constants_config
+from app.generation.engines.text.main import TextEngine
+from app.generation.entity import Metadata
+from app.generation.errors import InvalidQuestIdError, MetadataParseError
+from app.generation.stages.base import TextGenerationStage, TextStreamingStage
 
 ID_PATTERN = re.compile(r"[a-z](?:[a-z0-9_]*[a-z0-9])?")
 

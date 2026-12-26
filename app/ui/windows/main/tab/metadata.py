@@ -1,10 +1,10 @@
-from config.constants.main import constants_config
-from generation.entity import QuestData
-from generation.workers.base import BaseWorker
 from PySide6.QtCore import Slot
-from utils.translation import ui
 
-from ui.windows.main.tab.base import GenerationTab
+from app.config.constants.main import constants_config
+from app.generation.entity import QuestData
+from app.generation.workers.base import BaseWorker
+from app.ui.windows.main.tab.base import GenerationTab
+from app.utils.translation import ui
 
 
 class MetadataTab(GenerationTab):

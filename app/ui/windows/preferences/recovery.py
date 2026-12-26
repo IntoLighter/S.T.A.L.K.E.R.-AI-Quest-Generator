@@ -4,7 +4,8 @@ from typing import override
 from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QMessageBox
-from utils.translation import err, ui
+
+from app.utils.translation import err, ui
 
 
 class PreferencesRecoveryDialog(QMessageBox):

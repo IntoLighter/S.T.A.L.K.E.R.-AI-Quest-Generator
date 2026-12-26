@@ -3,7 +3,7 @@ from pathlib import Path
 from pydantic import BaseModel
 from PySide6.QtCore import QLocale
 
-from config.preferences.sections.types import Language
+from app.config.preferences.sections.types import Language
 
 DEFAULT_LANGUAGE = (
     Language.RU

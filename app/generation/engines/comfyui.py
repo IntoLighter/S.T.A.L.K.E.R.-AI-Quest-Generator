@@ -4,7 +4,8 @@ from typing import Any
 from urllib.parse import quote
 
 import requests
-from utils.translation import err
+
+from app.utils.translation import err
 
 
 class ComfyUIError(Exception):

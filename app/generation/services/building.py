@@ -1,10 +1,10 @@
 import re
 from functools import lru_cache
 
-from config.constants.main import constants_config
 from jinja2 import DictLoader, Environment
 
-from generation.entity import Metadata, QuestData
+from app.config.constants.main import constants_config
+from app.generation.entity import Metadata, QuestData
 
 TASK_TEMPLATE = "task.xml.j2"
 ARTICLE_TEMPLATE = "article.xml.j2"

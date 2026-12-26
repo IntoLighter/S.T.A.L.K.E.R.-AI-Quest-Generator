@@ -1,8 +1,8 @@
 from pydantic import BaseModel
 
-from config.constants.main import constants_config
-from config.preferences.sections.types import TextOption
-from config.utils.mixins import CodeDefaultSectionMixin
+from app.config.constants.main import constants_config
+from app.config.preferences.sections.types import TextOption
+from app.config.utils.mixins import CodeDefaultSectionMixin
 
 
 class PromptConfig(CodeDefaultSectionMixin, BaseModel):

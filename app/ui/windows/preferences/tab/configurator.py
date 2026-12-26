@@ -1,10 +1,10 @@
-from config.constants.main import constants_config
-from config.preferences.sections.configurator import ConfiguratorConfig
 from PySide6.QtWidgets import QLabel
-from utils.translation import ui
 
-from ui.utils.layout import add_text_editor, get_layout_with_scroll
-from ui.windows.preferences.tab.base import PreferencesTab
+from app.config.constants.main import constants_config
+from app.config.preferences.sections.configurator import ConfiguratorConfig
+from app.ui.utils.layout import add_text_editor, get_layout_with_scroll
+from app.ui.windows.preferences.tab.base import PreferencesTab
+from app.utils.translation import ui
 
 
 class ConfiguratorTab(PreferencesTab):

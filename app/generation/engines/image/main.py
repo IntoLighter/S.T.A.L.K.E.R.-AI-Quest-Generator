@@ -4,12 +4,12 @@ from pathlib import PurePath
 from typing import Any
 
 import requests
-from config.constants.main import constants_config
 from PIL import Image
-from utils.translation import err
 
-from generation.engines.comfyui import ComfyUIClient, ComfyUIError
-from generation.errors import ImageGenerationError
+from app.config.constants.main import constants_config
+from app.generation.engines.comfyui import ComfyUIClient, ComfyUIError
+from app.generation.errors import ImageGenerationError
+from app.utils.translation import err
 
 
 class ImageEngine:

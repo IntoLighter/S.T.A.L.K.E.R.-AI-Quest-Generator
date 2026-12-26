@@ -1,11 +1,12 @@
-from config.constants.main import constants_config
 from PySide6.QtCore import Signal, Slot
 from PySide6.QtGui import QAction, QIcon
 from PySide6.QtWidgets import (
     QMenu,
     QSystemTrayIcon,
 )
-from utils.translation import ui
+
+from app.config.constants.main import constants_config
+from app.utils.translation import ui
 
 
 class Tray(QSystemTrayIcon):

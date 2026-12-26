@@ -1,6 +1,5 @@
-from config.preferences.sections.types import TextProvider
-
-from generation.engines.text.main import TextEngine
+from app.config.preferences.sections.types import TextProvider
+from app.generation.engines.text.main import TextEngine
 
 
 def create_text_engine(provider: TextProvider) -> TextEngine:

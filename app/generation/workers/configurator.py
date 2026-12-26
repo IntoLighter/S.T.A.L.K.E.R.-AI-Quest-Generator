@@ -1,10 +1,9 @@
-from config.preferences.main import PreferencesConfig
-
-from generation.engines.image.main import ImageEngine
-from generation.engines.text.main import TextEngine
-from generation.entity import ConfiguratorParameters, IconRecords
-from generation.stages.base import TextStreamingStage
-from generation.workers.base import BaseWorker
+from app.config.preferences.main import PreferencesConfig
+from app.generation.engines.image.main import ImageEngine
+from app.generation.engines.text.main import TextEngine
+from app.generation.entity import ConfiguratorParameters, IconRecords
+from app.generation.stages.base import TextStreamingStage
+from app.generation.workers.base import BaseWorker
 
 
 class ConfiguratorWorker(BaseWorker):

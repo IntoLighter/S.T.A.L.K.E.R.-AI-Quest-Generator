@@ -1,10 +1,5 @@
 from dataclasses import dataclass
 
-from config.constants.main import constants_config
-from config.prompt_templates.repository import (
-    PromptTemplateError,
-    PromptTemplateRepository,
-)
 from PySide6.QtCore import Slot
 from PySide6.QtGui import QTextCursor
 from PySide6.QtWidgets import (
@@ -17,11 +12,16 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-from utils.translation import ui
 
-from ui.utils.layout import add_text_editor
-from ui.utils.retranslate import RetranslateMixin
-from ui.widgets.prompt.manage import PromptTemplatesManageDialog
+from app.config.constants.main import constants_config
+from app.config.prompt_templates.repository import (
+    PromptTemplateError,
+    PromptTemplateRepository,
+)
+from app.ui.utils.layout import add_text_editor
+from app.ui.utils.retranslate import RetranslateMixin
+from app.ui.widgets.prompt.manage import PromptTemplatesManageDialog
+from app.utils.translation import ui
 
 
 @dataclass

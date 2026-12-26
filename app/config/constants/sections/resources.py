@@ -1,5 +1,6 @@
 from pydantic import BaseModel
-from utils.resource import read_resource
+
+from app.utils.resource import read_resource
 
 
 class ResourcesConfig(BaseModel):

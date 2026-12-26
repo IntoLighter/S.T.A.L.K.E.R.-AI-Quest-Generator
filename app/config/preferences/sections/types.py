@@ -5,8 +5,8 @@ import keyring
 from keyring.errors import PasswordDeleteError
 from pydantic import AnyHttpUrl, BaseModel, Field, PrivateAttr
 
-from config.constants.main import constants_config
-from config.utils.mixins import CodeDefaultOptionMixin
+from app.config.constants.main import constants_config
+from app.config.utils.mixins import CodeDefaultOptionMixin
 
 
 class Language(enum.StrEnum):

@@ -1,6 +1,5 @@
 from collections.abc import Collection
 
-from config.preferences.sections.types import TextProvider
 from pydantic import ValidationError
 from PySide6.QtCore import Qt, Slot
 from PySide6.QtWidgets import (
@@ -14,9 +13,10 @@ from PySide6.QtWidgets import (
     QStyle,
     QWidget,
 )
-from utils.translation import err, ui
 
-from ui.windows.preferences.tab.model.loader import ModelsLoader
+from app.config.preferences.sections.types import TextProvider
+from app.ui.windows.preferences.tab.model.loader import ModelsLoader
+from app.utils.translation import err, ui
 
 
 class ProviderDialog(QDialog):

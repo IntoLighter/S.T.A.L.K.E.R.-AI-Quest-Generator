@@ -1,9 +1,5 @@
 from pathlib import Path
 
-from config.constants.main import constants_config
-from config.preferences.main import PreferencesConfig
-from config.preferences.repository import PreferencesRepository
-from config.prompt_templates.repository import PromptTemplateRepository
 from PySide6.QtCore import Qt, QUrl, Slot
 from PySide6.QtGui import QAction, QCloseEvent, QDesktopServices, QKeySequence
 from PySide6.QtWidgets import (
@@ -14,13 +10,17 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QSystemTrayIcon,
 )
-from utils.translation import ui
 
-from ui.tray import Tray
-from ui.utils.retranslate import RetranslateMixin
-from ui.windows.configurator.main import ConfiguratorDialog
-from ui.windows.main.widget import MainWidget
-from ui.windows.preferences.main import PreferencesDialog
+from app.config.constants.main import constants_config
+from app.config.preferences.main import PreferencesConfig
+from app.config.preferences.repository import PreferencesRepository
+from app.config.prompt_templates.repository import PromptTemplateRepository
+from app.ui.tray import Tray
+from app.ui.utils.retranslate import RetranslateMixin
+from app.ui.windows.configurator.main import ConfiguratorDialog
+from app.ui.windows.main.widget import MainWidget
+from app.ui.windows.preferences.main import PreferencesDialog
+from app.utils.translation import ui
 
 
 class MainWindow(RetranslateMixin, QMainWindow):

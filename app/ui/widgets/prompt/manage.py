@@ -1,7 +1,3 @@
-from config.prompt_templates.repository import (
-    PromptTemplateError,
-    PromptTemplateRepository,
-)
 from PySide6.QtCore import Slot
 from PySide6.QtWidgets import (
     QDialog,
@@ -14,9 +10,13 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-from utils.translation import ui
 
-from ui.widgets.prompt.edit import PromptTemplateEditDialog
+from app.config.prompt_templates.repository import (
+    PromptTemplateError,
+    PromptTemplateRepository,
+)
+from app.ui.widgets.prompt.edit import PromptTemplateEditDialog
+from app.utils.translation import ui
 
 
 class PromptTemplatesManageDialog(QDialog):

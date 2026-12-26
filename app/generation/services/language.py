@@ -1,5 +1,5 @@
-from config.constants.main import constants_config
-from config.preferences.sections.types import Language
+from app.config.constants.main import constants_config
+from app.config.preferences.sections.types import Language
 
 GENERATION_LANGUAGE_NAMES = {
     Language.EN: "English",

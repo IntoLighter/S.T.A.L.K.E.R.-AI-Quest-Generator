@@ -1,4 +1,3 @@
-from config.constants.sections.ui import EditorSize
 from PySide6.QtWidgets import (
     QBoxLayout,
     QCheckBox,
@@ -9,6 +8,8 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+
+from app.config.constants.sections.ui import EditorSize
 
 
 def get_layout_with_scroll(parent: QWidget) -> QVBoxLayout:

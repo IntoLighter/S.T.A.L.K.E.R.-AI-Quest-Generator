@@ -1,5 +1,3 @@
-from config.constants.main import constants_config
-from config.preferences.sections.model import ModelConfig
 from PySide6.QtCore import QSignalBlocker, Slot
 from PySide6.QtWidgets import (
     QComboBox,
@@ -10,13 +8,15 @@ from PySide6.QtWidgets import (
     QLabel,
     QPushButton,
 )
-from utils.translation import err, ui
 
-from ui.utils.layout import get_layout_with_scroll
-from ui.widgets.text_option import TextOptionEditor
-from ui.windows.preferences.tab.base import PreferencesTab
-from ui.windows.preferences.tab.model.loader import ModelsLoader
-from ui.windows.preferences.tab.model.provider import ProviderDialog
+from app.config.constants.main import constants_config
+from app.config.preferences.sections.model import ModelConfig
+from app.ui.utils.layout import get_layout_with_scroll
+from app.ui.widgets.text_option import TextOptionEditor
+from app.ui.windows.preferences.tab.base import PreferencesTab
+from app.ui.windows.preferences.tab.model.loader import ModelsLoader
+from app.ui.windows.preferences.tab.model.provider import ProviderDialog
+from app.utils.translation import err, ui
 
 
 class ModelTab(PreferencesTab):

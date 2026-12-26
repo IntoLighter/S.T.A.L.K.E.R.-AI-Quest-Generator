@@ -1,7 +1,5 @@
 import pathlib
 
-from config.preferences.sections.general import GeneralConfig
-from config.preferences.sections.types import Language
 from PySide6.QtCore import Slot
 from PySide6.QtWidgets import (
     QBoxLayout,
@@ -14,10 +12,12 @@ from PySide6.QtWidgets import (
     QPushButton,
     QVBoxLayout,
 )
-from utils.translation import ui
 
-from ui.utils.layout import add_checkbox_row
-from ui.windows.preferences.tab.base import PreferencesTab
+from app.config.preferences.sections.general import GeneralConfig
+from app.config.preferences.sections.types import Language
+from app.ui.utils.layout import add_checkbox_row
+from app.ui.windows.preferences.tab.base import PreferencesTab
+from app.utils.translation import ui
 
 LANGUAGE_NAMES = {
     Language.EN: "English",

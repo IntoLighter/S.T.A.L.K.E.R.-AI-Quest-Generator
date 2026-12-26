@@ -1,18 +1,22 @@
-from config.constants.main import constants_config
-from config.preferences.main import PreferencesConfig
-from config.prompt_templates.repository import PromptTemplateRepository
-from generation.entity import ConfiguratorParameters
 from loguru import logger
 from PySide6.QtWidgets import (
     QLabel,
     QWidget,
 )
-from utils.translation import err, ui
 
-from ui.dialog import BaseDialog
-from ui.utils.layout import add_checkbox_row, add_text_editor, get_layout_with_scroll
-from ui.utils.message import show_generation_start_error
-from ui.widgets.prompt.main import PromptEditor
+from app.config.constants.main import constants_config
+from app.config.preferences.main import PreferencesConfig
+from app.config.prompt_templates.repository import PromptTemplateRepository
+from app.generation.entity import ConfiguratorParameters
+from app.ui.dialog import BaseDialog
+from app.ui.utils.layout import (
+    add_checkbox_row,
+    add_text_editor,
+    get_layout_with_scroll,
+)
+from app.ui.utils.message import show_generation_start_error
+from app.ui.widgets.prompt.main import PromptEditor
+from app.utils.translation import err, ui
 
 
 class ConfiguratorDialog(BaseDialog):

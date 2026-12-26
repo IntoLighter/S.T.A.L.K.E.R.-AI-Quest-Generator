@@ -1,12 +1,12 @@
 from pydantic_settings import BaseSettings
 
-from config.constants.sections.app import AppConfig
-from config.constants.sections.endpoints import EndpointsConfig
-from config.constants.sections.generation import GenerationConfig
-from config.constants.sections.logging import LoggingConfig
-from config.constants.sections.paths import PathsConfig
-from config.constants.sections.resources import ResourcesConfig
-from config.constants.sections.ui import UIConfig
+from app.config.constants.sections.app import AppConfig
+from app.config.constants.sections.endpoints import EndpointsConfig
+from app.config.constants.sections.generation import GenerationConfig
+from app.config.constants.sections.logging import LoggingConfig
+from app.config.constants.sections.paths import PathsConfig
+from app.config.constants.sections.resources import ResourcesConfig
+from app.config.constants.sections.ui import UIConfig
 
 
 class ConstantsConfig(BaseSettings):

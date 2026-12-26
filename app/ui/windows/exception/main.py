@@ -2,10 +2,11 @@ import platform
 import webbrowser
 from urllib.parse import urlencode
 
-from config.constants.main import constants_config
 from PySide6.QtCore import Qt, Slot
 from PySide6.QtWidgets import QApplication, QMessageBox, QWidget
-from utils.translation import err, ui
+
+from app.config.constants.main import constants_config
+from app.utils.translation import err, ui
 
 
 class ExceptionDialog(QMessageBox):

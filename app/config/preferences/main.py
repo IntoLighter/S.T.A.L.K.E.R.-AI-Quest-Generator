@@ -1,10 +1,10 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from config.preferences.sections.configurator import ConfiguratorConfig
-from config.preferences.sections.general import GeneralConfig
-from config.preferences.sections.generation import GenerationConfig
-from config.preferences.sections.model import ModelConfig
-from config.preferences.sections.prompt import PromptConfig
+from app.config.preferences.sections.configurator import ConfiguratorConfig
+from app.config.preferences.sections.general import GeneralConfig
+from app.config.preferences.sections.generation import GenerationConfig
+from app.config.preferences.sections.model import ModelConfig
+from app.config.preferences.sections.prompt import PromptConfig
 
 
 class PreferencesConfig(BaseSettings):

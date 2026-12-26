@@ -1,9 +1,9 @@
-from config.constants.sections.ui import EditorSize
-from generation.workers.base import BaseWorker
 from PySide6.QtGui import QTextCursor
 from PySide6.QtWidgets import QLabel, QPlainTextEdit, QVBoxLayout, QWidget
 
-from ui.utils.retranslate import RetranslateMixin
+from app.config.constants.sections.ui import EditorSize
+from app.generation.workers.base import BaseWorker
+from app.ui.utils.retranslate import RetranslateMixin
 
 
 class GenerationTab(RetranslateMixin, QWidget):

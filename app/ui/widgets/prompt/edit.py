@@ -1,13 +1,13 @@
-from config.constants.main import constants_config
-from config.prompt_templates.repository import (
+from PySide6.QtWidgets import QLabel, QMessageBox, QVBoxLayout, QWidget
+
+from app.config.constants.main import constants_config
+from app.config.prompt_templates.repository import (
     PromptTemplateError,
     PromptTemplateRepository,
 )
-from PySide6.QtWidgets import QLabel, QMessageBox, QVBoxLayout, QWidget
-from utils.translation import err, ui
-
-from ui.dialog import BaseDialog
-from ui.utils.layout import add_text_editor
+from app.ui.dialog import BaseDialog
+from app.ui.utils.layout import add_text_editor
+from app.utils.translation import err, ui
 
 
 class PromptTemplateEditDialog(BaseDialog):

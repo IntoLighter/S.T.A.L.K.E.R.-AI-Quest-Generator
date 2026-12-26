@@ -1,10 +1,10 @@
-from config.constants.main import constants_config
-from config.preferences.sections.types import TextOption
 from PySide6.QtWidgets import QVBoxLayout
-from utils.translation import ui
 
-from ui.widgets.text_option import TextOptionEditor
-from ui.windows.preferences.tab.base import PreferencesTab
+from app.config.constants.main import constants_config
+from app.config.preferences.sections.types import TextOption
+from app.ui.widgets.text_option import TextOptionEditor
+from app.ui.windows.preferences.tab.base import PreferencesTab
+from app.utils.translation import ui
 
 
 class ConceptTab(PreferencesTab):

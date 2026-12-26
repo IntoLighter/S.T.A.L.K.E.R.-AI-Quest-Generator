@@ -1,7 +1,8 @@
-from config.constants.main import constants_config
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QBoxLayout, QDialog, QHBoxLayout, QPushButton, QWidget
-from utils.translation import ui
+
+from app.config.constants.main import constants_config
+from app.utils.translation import ui
 
 
 class BaseDialog(QDialog):

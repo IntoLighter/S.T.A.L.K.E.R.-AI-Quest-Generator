@@ -1,5 +1,7 @@
 from PySide6.QtCore import QFile, QIODevice
 
+import app.resources.rc_main  # noqa: F401
+
 
 def read_resource(path: str) -> str:
     file = QFile(path)

@@ -3,30 +3,30 @@ from collections.abc import Callable
 from pathlib import Path
 
 import openai
-from config.preferences.main import PreferencesConfig
 from loguru import logger
 from PySide6.QtCore import QObject, Signal, Slot
-from utils.error import ErrorInfo
-from utils.translation import err, ui
 
-from generation.engines.image.main import ImageEngine
-from generation.engines.text.main import TextEngine
-from generation.entity import GenerationResult, IconRecords, QuestData
-from generation.errors import (
+from app.config.preferences.main import PreferencesConfig
+from app.generation.engines.image.main import ImageEngine
+from app.generation.engines.text.main import TextEngine
+from app.generation.entity import GenerationResult, IconRecords, QuestData
+from app.generation.errors import (
     ImageGenerationError,
     MetadataParseError,
     TextGenerationError,
 )
-from generation.services.building import create_quest_data
-from generation.services.language import add_generation_language
-from generation.services.saving import QuestSaver
-from generation.stages.concept import ConceptStage
-from generation.stages.icon import IconPromptStage, IconRecordsStage
-from generation.stages.metadata import (
+from app.generation.services.building import create_quest_data
+from app.generation.services.language import add_generation_language
+from app.generation.services.saving import QuestSaver
+from app.generation.stages.concept import ConceptStage
+from app.generation.stages.icon import IconPromptStage, IconRecordsStage
+from app.generation.stages.metadata import (
     IdStage,
     MetadataTextStage,
     parse_metadata,
 )
+from app.utils.error import ErrorInfo
+from app.utils.translation import err, ui
 
 
 class BaseWorker(QObject):

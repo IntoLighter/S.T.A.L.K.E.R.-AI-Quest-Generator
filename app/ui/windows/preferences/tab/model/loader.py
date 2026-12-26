@@ -1,9 +1,10 @@
 from functools import partial
 
-from config.preferences.sections.types import TextProvider
-from generation.engines.text.factory import create_text_engine
 from loguru import logger
 from PySide6.QtCore import QObject, QThreadPool, Signal
+
+from app.config.preferences.sections.types import TextProvider
+from app.generation.engines.text.factory import create_text_engine
 
 
 class ModelsLoader(QObject):

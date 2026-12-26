@@ -5,8 +5,8 @@ from loguru import logger
 from pydantic import ValidationError
 from PySide6.QtCore import QIODevice, QSaveFile
 
-from config.preferences.main import PreferencesConfig
-from config.preferences.sections.types import TextProvider
+from app.config.preferences.main import PreferencesConfig
+from app.config.preferences.sections.types import TextProvider
 
 
 class PreferencesRepository:

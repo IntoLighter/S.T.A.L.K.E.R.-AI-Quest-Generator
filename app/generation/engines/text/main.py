@@ -1,14 +1,14 @@
 from collections.abc import Iterator
 
-from config.constants.main import constants_config
 from loguru import logger
 from openai import Omit, OpenAI, omit
 from openai.types.chat import ChatCompletionMessageParam
 from openai.types.shared_params import ResponseFormatJSONSchema
 from pydantic import BaseModel
-from utils.translation import err
 
-from generation.errors import TextGenerationError
+from app.config.constants.main import constants_config
+from app.generation.errors import TextGenerationError
+from app.utils.translation import err
 
 
 class TextEngine:

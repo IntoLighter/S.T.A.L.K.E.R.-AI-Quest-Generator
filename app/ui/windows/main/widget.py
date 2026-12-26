@@ -1,14 +1,5 @@
 from pathlib import Path
 
-from config.preferences.main import PreferencesConfig
-from config.prompt_templates.repository import PromptTemplateRepository
-from generation.engines.image.factory import create_image_engine
-from generation.engines.text.factory import create_text_engine
-from generation.engines.text.main import TextEngine
-from generation.entity import ConfiguratorParameters, QuestData
-from generation.workers.base import BaseWorker
-from generation.workers.configurator import ConfiguratorWorker
-from generation.workers.normal import NormalWorker
 from PySide6.QtCore import Qt, QThread, Signal, Slot
 from PySide6.QtWidgets import (
     QMessageBox,
@@ -16,21 +7,30 @@ from PySide6.QtWidgets import (
     QTabWidget,
     QWidget,
 )
-from utils.error import (
+
+from app.config.preferences.main import PreferencesConfig
+from app.config.prompt_templates.repository import PromptTemplateRepository
+from app.generation.engines.image.factory import create_image_engine
+from app.generation.engines.text.factory import create_text_engine
+from app.generation.engines.text.main import TextEngine
+from app.generation.entity import ConfiguratorParameters, QuestData
+from app.generation.workers.base import BaseWorker
+from app.generation.workers.configurator import ConfiguratorWorker
+from app.generation.workers.normal import NormalWorker
+from app.ui.utils.layout import get_layout_with_scroll
+from app.ui.utils.message import show_generation_start_error
+from app.ui.utils.retranslate import RetranslateMixin
+from app.ui.utils.tabs import get_tabs
+from app.ui.widgets.prompt.main import PromptEditor
+from app.ui.windows.exception.main import ExceptionDialog
+from app.ui.windows.main.tab.base import GenerationTab
+from app.ui.windows.main.tab.concept import ConceptTab
+from app.ui.windows.main.tab.icon import IconTab
+from app.ui.windows.main.tab.metadata import MetadataTab
+from app.utils.error import (
     ErrorInfo,
 )
-from utils.translation import err, ui
-
-from ui.utils.layout import get_layout_with_scroll
-from ui.utils.message import show_generation_start_error
-from ui.utils.retranslate import RetranslateMixin
-from ui.utils.tabs import get_tabs
-from ui.widgets.prompt.main import PromptEditor
-from ui.windows.exception.main import ExceptionDialog
-from ui.windows.main.tab.base import GenerationTab
-from ui.windows.main.tab.concept import ConceptTab
-from ui.windows.main.tab.icon import IconTab
-from ui.windows.main.tab.metadata import MetadataTab
+from app.utils.translation import err, ui
 
 
 class MainWidget(RetranslateMixin, QWidget):

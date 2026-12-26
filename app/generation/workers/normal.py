@@ -1,5 +1,5 @@
-from generation.entity import IconRecords
-from generation.workers.base import BaseWorker
+from app.generation.entity import IconRecords
+from app.generation.workers.base import BaseWorker
 
 
 class NormalWorker(BaseWorker):

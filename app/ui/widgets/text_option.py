@@ -1,6 +1,3 @@
-from config.constants.main import constants_config
-from config.constants.sections.ui import EditorSize
-from config.preferences.sections.types import TextOption, ValueSource
 from PySide6.QtCore import Slot
 from PySide6.QtWidgets import (
     QButtonGroup,
@@ -11,7 +8,11 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-from utils.translation import ui
+
+from app.config.constants.main import constants_config
+from app.config.constants.sections.ui import EditorSize
+from app.config.preferences.sections.types import TextOption, ValueSource
+from app.utils.translation import ui
 
 
 class TextOptionEditor(QWidget):

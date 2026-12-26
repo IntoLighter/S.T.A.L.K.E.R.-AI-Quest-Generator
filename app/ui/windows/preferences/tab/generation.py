@@ -1,9 +1,9 @@
-from config.preferences.sections.generation import GenerationConfig
 from PySide6.QtWidgets import QVBoxLayout
-from utils.translation import ui
 
-from ui.utils.layout import add_checkbox_row
-from ui.windows.preferences.tab.base import PreferencesTab
+from app.config.preferences.sections.generation import GenerationConfig
+from app.ui.utils.layout import add_checkbox_row
+from app.ui.windows.preferences.tab.base import PreferencesTab
+from app.utils.translation import ui
 
 
 class GenerationTab(PreferencesTab):
