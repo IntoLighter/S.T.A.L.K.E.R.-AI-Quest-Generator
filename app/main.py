@@ -73,8 +73,8 @@ if __name__ == "__main__":
     )
     preferences_config = create_preferences_config(preferences_repository)
 
-    logger.debug("Preferences path: {}", constants_config.paths.preferences_path)
-    logger.debug("Log path: {}", constants_config.paths.log_path)
+    logger.debug("Config path: {}", constants_config.paths.config_path)
+    logger.debug("Local data path: {}", constants_config.paths.local_data_path)
     logger.debug("Save path: {}", preferences_config.general.save_path)
 
     window = MainWindow(
