@@ -3,7 +3,7 @@ from PySide6.QtWidgets import QLabel
 from app.config.constants.main import constants_config
 from app.config.preferences.sections.configurator import ConfiguratorConfig
 from app.ui.utils.layout import add_text_editor, get_layout_with_scroll
-from app.ui.windows.preferences.tab.base import PreferencesTab
+from app.ui.windows.preferences.tabs.base import PreferencesTab
 from app.utils.translation import ui
 
 

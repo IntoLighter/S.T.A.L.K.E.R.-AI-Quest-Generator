@@ -38,29 +38,29 @@
         <translation>Errors while saving files</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="84"/>
+        <location filename="../../ui/windows/configurator/main.py" line="88"/>
         <source>generation_empty</source>
         <translation>Cannot start an empty generation.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="92"/>
+        <location filename="../../ui/windows/configurator/main.py" line="96"/>
         <source>metadata_without_concept</source>
         <translation>Cannot generate metadata without a concept.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="100"/>
+        <location filename="../../ui/windows/configurator/main.py" line="104"/>
         <source>icon_prompt_without_concept</source>
         <translation>Cannot generate an icon prompt without a concept.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/exception/main.py" line="16"/>
+        <location filename="../../ui/windows/exception/main.py" line="17"/>
         <source>unexpected_error</source>
         <translation>An unexpected error occurred</translation>
     </message>
     <message>
         <location filename="../../generation/stages/base.py" line="31"/>
         <location filename="../../generation/workers/base.py" line="202"/>
-        <location filename="../../ui/windows/configurator/main.py" line="107"/>
+        <location filename="../../ui/windows/configurator/main.py" line="111"/>
         <location filename="../../ui/windows/main/widget.py" line="94"/>
         <source>generation_text_model_not_set</source>
         <translation>Cannot start generation. Text model is not set.</translation>
@@ -71,60 +71,60 @@
         <translation>Cannot start generation. Concept generation is disabled.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="83"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="83"/>
         <source>text_provider_name_required</source>
         <translation>Enter a provider name.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="86"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="86"/>
         <source>text_provider_name_duplicate</source>
         <translation>A provider with this name already exists.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="66"/>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="91"/>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="112"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="66"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="91"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="112"/>
         <source>text_provider_url_invalid</source>
         <translation>Enter a valid HTTP or HTTPS API URL.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="65"/>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="128"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="65"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="128"/>
         <source>text_provider_connection_failed</source>
         <translation>Could not connect. Check the API URL and key.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="142"/>
+        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="142"/>
         <source>text_provider_models_unavailable</source>
         <translation>Could not load models.</translation>
     </message>
     <message>
-        <location filename="../../config/prompt_templates/repository.py" line="25"/>
+        <location filename="../../config/prompt_templates/repository.py" line="26"/>
         <source>prompt_templates_read_failed</source>
         <translation>Could not read the prompt templates file.</translation>
     </message>
     <message>
-        <location filename="../../config/prompt_templates/repository.py" line="31"/>
-        <location filename="../../config/prompt_templates/repository.py" line="40"/>
-        <location filename="../../config/prompt_templates/repository.py" line="71"/>
+        <location filename="../../config/prompt_templates/repository.py" line="32"/>
+        <location filename="../../config/prompt_templates/repository.py" line="41"/>
+        <location filename="../../config/prompt_templates/repository.py" line="72"/>
         <source>prompt_template_missing</source>
         <translation>This template no longer exists.</translation>
     </message>
     <message>
-        <location filename="../../config/prompt_templates/repository.py" line="56"/>
+        <location filename="../../config/prompt_templates/repository.py" line="57"/>
         <source>prompt_template_name_required</source>
         <translation>Enter a template name.</translation>
     </message>
     <message>
-        <location filename="../../config/prompt_templates/repository.py" line="58"/>
+        <location filename="../../config/prompt_templates/repository.py" line="59"/>
         <source>prompt_template_name_duplicate</source>
         <translation>A template with this name already exists.</translation>
     </message>
     <message>
-        <location filename="../../config/prompt_templates/repository.py" line="65"/>
-        <location filename="../../config/prompt_templates/repository.py" line="79"/>
-        <location filename="../../config/prompt_templates/repository.py" line="82"/>
-        <location filename="../../config/prompt_templates/repository.py" line="84"/>
+        <location filename="../../config/prompt_templates/repository.py" line="66"/>
+        <location filename="../../config/prompt_templates/repository.py" line="80"/>
+        <location filename="../../config/prompt_templates/repository.py" line="83"/>
+        <location filename="../../config/prompt_templates/repository.py" line="85"/>
         <source>prompt_templates_write_failed</source>
         <translation>Could not save the prompt templates file.</translation>
     </message>
@@ -171,55 +171,55 @@
         <translation>The model ended generation with status {reason}.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/recovery.py" line="13"/>
+        <location filename="../../ui/windows/preferences/recovery.py" line="14"/>
         <source>preferences_recovered</source>
         <translation>Could not load the preferences file. This can happen after an application update.
 
 A new preferences.json file was created with default settings. A copy of the previous file was saved as “{backup}”.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/recovery.py" line="15"/>
+        <location filename="../../ui/windows/preferences/recovery.py" line="16"/>
         <source>preferences_recovery_failed</source>
         <translation>Could not read or restore the preferences file. The application will start with default settings. Check that you can access the preferences folder.</translation>
     </message>
     <message>
-        <location filename="../../generation/engines/comfyui.py" line="24"/>
+        <location filename="../../generation/engines/comfyui.py" line="25"/>
         <source>comfyui_workflow_invalid_json</source>
         <translation>The workflow contains invalid JSON. {details}</translation>
     </message>
     <message>
-        <location filename="../../generation/engines/comfyui.py" line="28"/>
-        <location filename="../../generation/engines/comfyui.py" line="41"/>
+        <location filename="../../generation/engines/comfyui.py" line="29"/>
+        <location filename="../../generation/engines/comfyui.py" line="42"/>
         <source>comfyui_workflow_invalid_graph</source>
         <translation>Place the ComfyUI API-format graph in the workflow field of the JSON document.</translation>
     </message>
     <message>
-        <location filename="../../generation/engines/comfyui.py" line="44"/>
+        <location filename="../../generation/engines/comfyui.py" line="45"/>
         <source>comfyui_workflow_invalid_bindings</source>
         <translation>Add a bindings object to the workflow JSON.</translation>
     </message>
     <message>
-        <location filename="../../generation/engines/comfyui.py" line="48"/>
+        <location filename="../../generation/engines/comfyui.py" line="49"/>
         <source>comfyui_workflow_binding_required</source>
         <translation>Add an entry for “{parameter}” to the bindings object.</translation>
     </message>
     <message>
-        <location filename="../../generation/engines/comfyui.py" line="66"/>
+        <location filename="../../generation/engines/comfyui.py" line="67"/>
         <source>comfyui_workflow_parameter_missing</source>
         <translation>No value was provided for the workflow parameter “{parameter}”.</translation>
     </message>
     <message>
-        <location filename="../../generation/engines/comfyui.py" line="77"/>
+        <location filename="../../generation/engines/comfyui.py" line="78"/>
         <source>comfyui_workflow_invalid_binding</source>
         <translation>The binding for “{parameter}” must specify a node ID and an input name as strings.</translation>
     </message>
     <message>
-        <location filename="../../generation/engines/comfyui.py" line="85"/>
+        <location filename="../../generation/engines/comfyui.py" line="86"/>
         <source>comfyui_workflow_binding_target_missing</source>
         <translation>The binding for “{parameter}” refers to a missing input “{input}” on node “{node}”.</translation>
     </message>
     <message>
-        <location filename="../../generation/engines/comfyui.py" line="93"/>
+        <location filename="../../generation/engines/comfyui.py" line="94"/>
         <source>comfyui_workflow_duplicate_binding_target</source>
         <translation>Multiple parameters are bound to input “{input}” on node “{node}”.</translation>
     </message>

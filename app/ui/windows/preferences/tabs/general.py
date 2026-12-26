@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (
 from app.config.preferences.sections.general import GeneralConfig
 from app.config.preferences.sections.types import Language
 from app.ui.utils.layout import add_checkbox_row
-from app.ui.windows.preferences.tab.base import PreferencesTab
+from app.ui.windows.preferences.tabs.base import PreferencesTab
 from app.utils.translation import ui
 
 LANGUAGE_NAMES = {

@@ -4,7 +4,7 @@ from app.config.constants.main import constants_config
 from app.generation.entity import IconRecords
 from app.generation.workers.base import BaseWorker
 from app.ui.utils.image import get_pixmap
-from app.ui.windows.main.tab.base import GenerationTab
+from app.ui.windows.main.tabs.base import GenerationTab
 from app.utils.translation import ui
 
 

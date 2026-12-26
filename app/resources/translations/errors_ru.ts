@@ -38,29 +38,29 @@
         <translation>Ошибки при сохранении файлов</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="84"/>
+        <location filename="../../ui/windows/configurator/main.py" line="88"/>
         <source>generation_empty</source>
         <translation>Невозможно запустить пустую генерацию.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="92"/>
+        <location filename="../../ui/windows/configurator/main.py" line="96"/>
         <source>metadata_without_concept</source>
         <translation>Невозможно сгенерировать метаданные без концепта.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="100"/>
+        <location filename="../../ui/windows/configurator/main.py" line="104"/>
         <source>icon_prompt_without_concept</source>
         <translation>Невозможно сгенерировать промпт иконки без концепта.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/exception/main.py" line="16"/>
+        <location filename="../../ui/windows/exception/main.py" line="17"/>
         <source>unexpected_error</source>
         <translation>Произошла непредвиденная ошибка</translation>
     </message>
     <message>
         <location filename="../../generation/stages/base.py" line="31"/>
         <location filename="../../generation/workers/base.py" line="202"/>
-        <location filename="../../ui/windows/configurator/main.py" line="107"/>
+        <location filename="../../ui/windows/configurator/main.py" line="111"/>
         <location filename="../../ui/windows/main/widget.py" line="94"/>
         <source>generation_text_model_not_set</source>
         <translation>Невозможно запустить генерацию. Текстовая модель не задана.</translation>
@@ -71,60 +71,60 @@
         <translation>Невозможно запустить генерацию. Отключена генерация концепта.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="83"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="83"/>
         <source>text_provider_name_required</source>
         <translation>Введите имя провайдера.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="86"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="86"/>
         <source>text_provider_name_duplicate</source>
         <translation>Провайдер с таким именем уже существует.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="66"/>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="91"/>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="112"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="66"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="91"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="112"/>
         <source>text_provider_url_invalid</source>
         <translation>Введите корректный адрес API с протоколом HTTP или HTTPS.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="65"/>
-        <location filename="../../ui/windows/preferences/tab/model/provider.py" line="128"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="65"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="128"/>
         <source>text_provider_connection_failed</source>
         <translation>Не удалось подключиться. Проверьте адрес API и ключ.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tab/model/main.py" line="142"/>
+        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="142"/>
         <source>text_provider_models_unavailable</source>
         <translation>Не удалось загрузить модели.</translation>
     </message>
     <message>
-        <location filename="../../config/prompt_templates/repository.py" line="25"/>
+        <location filename="../../config/prompt_templates/repository.py" line="26"/>
         <source>prompt_templates_read_failed</source>
         <translation>Не удалось прочитать файл шаблонов промптов.</translation>
     </message>
     <message>
-        <location filename="../../config/prompt_templates/repository.py" line="31"/>
-        <location filename="../../config/prompt_templates/repository.py" line="40"/>
-        <location filename="../../config/prompt_templates/repository.py" line="71"/>
+        <location filename="../../config/prompt_templates/repository.py" line="32"/>
+        <location filename="../../config/prompt_templates/repository.py" line="41"/>
+        <location filename="../../config/prompt_templates/repository.py" line="72"/>
         <source>prompt_template_missing</source>
         <translation>Шаблон больше не существует.</translation>
     </message>
     <message>
-        <location filename="../../config/prompt_templates/repository.py" line="56"/>
+        <location filename="../../config/prompt_templates/repository.py" line="57"/>
         <source>prompt_template_name_required</source>
         <translation>Введите название шаблона.</translation>
     </message>
     <message>
-        <location filename="../../config/prompt_templates/repository.py" line="58"/>
+        <location filename="../../config/prompt_templates/repository.py" line="59"/>
         <source>prompt_template_name_duplicate</source>
         <translation>Шаблон с таким названием уже существует.</translation>
     </message>
     <message>
-        <location filename="../../config/prompt_templates/repository.py" line="65"/>
-        <location filename="../../config/prompt_templates/repository.py" line="79"/>
-        <location filename="../../config/prompt_templates/repository.py" line="82"/>
-        <location filename="../../config/prompt_templates/repository.py" line="84"/>
+        <location filename="../../config/prompt_templates/repository.py" line="66"/>
+        <location filename="../../config/prompt_templates/repository.py" line="80"/>
+        <location filename="../../config/prompt_templates/repository.py" line="83"/>
+        <location filename="../../config/prompt_templates/repository.py" line="85"/>
         <source>prompt_templates_write_failed</source>
         <translation>Не удалось сохранить файл шаблонов промптов.</translation>
     </message>
@@ -171,55 +171,55 @@
         <translation>Модель завершила генерацию со статусом {reason}.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/recovery.py" line="13"/>
+        <location filename="../../ui/windows/preferences/recovery.py" line="14"/>
         <source>preferences_recovered</source>
         <translation>Не удалось загрузить файл настроек. Такое может случиться после обновления приложения.
 
 Создан новый файл preferences.json с настройками по умолчанию. Копия прежнего файла сохранена как «{backup}».</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/recovery.py" line="15"/>
+        <location filename="../../ui/windows/preferences/recovery.py" line="16"/>
         <source>preferences_recovery_failed</source>
         <translation>Не удалось прочитать или восстановить файл настроек. Приложение запустится с настройками по умолчанию. Проверьте доступ к папке с настройками.</translation>
     </message>
     <message>
-        <location filename="../../generation/engines/comfyui.py" line="24"/>
+        <location filename="../../generation/engines/comfyui.py" line="25"/>
         <source>comfyui_workflow_invalid_json</source>
         <translation>Некорректный JSON рабочего процесса. {details}</translation>
     </message>
     <message>
-        <location filename="../../generation/engines/comfyui.py" line="28"/>
-        <location filename="../../generation/engines/comfyui.py" line="41"/>
+        <location filename="../../generation/engines/comfyui.py" line="29"/>
+        <location filename="../../generation/engines/comfyui.py" line="42"/>
         <source>comfyui_workflow_invalid_graph</source>
         <translation>Поместите граф ComfyUI в формате API в поле workflow документа JSON.</translation>
     </message>
     <message>
-        <location filename="../../generation/engines/comfyui.py" line="44"/>
+        <location filename="../../generation/engines/comfyui.py" line="45"/>
         <source>comfyui_workflow_invalid_bindings</source>
         <translation>Добавьте объект bindings в JSON рабочего процесса.</translation>
     </message>
     <message>
-        <location filename="../../generation/engines/comfyui.py" line="48"/>
+        <location filename="../../generation/engines/comfyui.py" line="49"/>
         <source>comfyui_workflow_binding_required</source>
         <translation>Добавьте привязку для параметра «{parameter}» в объект bindings.</translation>
     </message>
     <message>
-        <location filename="../../generation/engines/comfyui.py" line="66"/>
+        <location filename="../../generation/engines/comfyui.py" line="67"/>
         <source>comfyui_workflow_parameter_missing</source>
         <translation>Для параметра рабочего процесса «{parameter}» не передано значение.</translation>
     </message>
     <message>
-        <location filename="../../generation/engines/comfyui.py" line="77"/>
+        <location filename="../../generation/engines/comfyui.py" line="78"/>
         <source>comfyui_workflow_invalid_binding</source>
         <translation>В привязке «{parameter}» укажите ID узла и имя входа в виде строк.</translation>
     </message>
     <message>
-        <location filename="../../generation/engines/comfyui.py" line="85"/>
+        <location filename="../../generation/engines/comfyui.py" line="86"/>
         <source>comfyui_workflow_binding_target_missing</source>
         <translation>Для параметра «{parameter}» не найден вход «{input}» узла «{node}».</translation>
     </message>
     <message>
-        <location filename="../../generation/engines/comfyui.py" line="93"/>
+        <location filename="../../generation/engines/comfyui.py" line="94"/>
         <source>comfyui_workflow_duplicate_binding_target</source>
         <translation>К входу «{input}» узла «{node}» привязано несколько параметров.</translation>
     </message>

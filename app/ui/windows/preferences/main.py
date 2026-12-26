@@ -10,12 +10,12 @@ from app.config.preferences.main import PreferencesConfig
 from app.config.preferences.repository import PreferencesRepository
 from app.ui.dialog import BaseDialog
 from app.ui.utils.tabs import get_tabs
-from app.ui.windows.preferences.tab.base import PreferencesTab
-from app.ui.windows.preferences.tab.configurator import ConfiguratorTab
-from app.ui.windows.preferences.tab.general import GeneralTab
-from app.ui.windows.preferences.tab.generation import GenerationTab
-from app.ui.windows.preferences.tab.model.main import ModelTab
-from app.ui.windows.preferences.tab.prompt.main import PromptTab
+from app.ui.windows.preferences.tabs.base import PreferencesTab
+from app.ui.windows.preferences.tabs.configurator import ConfiguratorTab
+from app.ui.windows.preferences.tabs.general import GeneralTab
+from app.ui.windows.preferences.tabs.generation import GenerationTab
+from app.ui.windows.preferences.tabs.model.main import ModelTab
+from app.ui.windows.preferences.tabs.prompt.main import PromptTab
 from app.utils.translation import err, set_language, ui
 
 

@@ -23,10 +23,10 @@ from app.ui.utils.retranslate import RetranslateMixin
 from app.ui.utils.tabs import get_tabs
 from app.ui.widgets.prompt.main import PromptEditor
 from app.ui.windows.exception.main import ExceptionDialog
-from app.ui.windows.main.tab.base import GenerationTab
-from app.ui.windows.main.tab.concept import ConceptTab
-from app.ui.windows.main.tab.icon import IconTab
-from app.ui.windows.main.tab.metadata import MetadataTab
+from app.ui.windows.main.tabs.base import GenerationTab
+from app.ui.windows.main.tabs.concept import ConceptTab
+from app.ui.windows.main.tabs.icon import IconTab
+from app.ui.windows.main.tabs.metadata import MetadataTab
 from app.utils.error import (
     ErrorInfo,
 )

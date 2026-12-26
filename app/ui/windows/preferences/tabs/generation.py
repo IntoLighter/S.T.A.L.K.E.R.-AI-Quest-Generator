@@ -2,7 +2,7 @@ from PySide6.QtWidgets import QVBoxLayout
 
 from app.config.preferences.sections.generation import GenerationConfig
 from app.ui.utils.layout import add_checkbox_row
-from app.ui.windows.preferences.tab.base import PreferencesTab
+from app.ui.windows.preferences.tabs.base import PreferencesTab
 from app.utils.translation import ui
 
 

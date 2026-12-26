@@ -15,7 +15,7 @@ from PySide6.QtWidgets import (
 )
 
 from app.config.preferences.sections.types import TextProvider
-from app.ui.windows.preferences.tab.model.loader import ModelsLoader
+from app.ui.windows.preferences.tabs.model.loader import ModelsLoader
 from app.utils.translation import err, ui
 
 

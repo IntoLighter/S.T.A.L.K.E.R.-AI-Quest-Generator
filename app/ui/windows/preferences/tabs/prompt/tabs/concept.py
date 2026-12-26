@@ -3,7 +3,7 @@ from PySide6.QtWidgets import QVBoxLayout
 from app.config.constants.main import constants_config
 from app.config.preferences.sections.types import TextOption
 from app.ui.widgets.text_option import TextOptionEditor
-from app.ui.windows.preferences.tab.base import PreferencesTab
+from app.ui.windows.preferences.tabs.base import PreferencesTab
 from app.utils.translation import ui
 
 

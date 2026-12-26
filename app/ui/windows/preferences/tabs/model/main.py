@@ -13,9 +13,9 @@ from app.config.constants.main import constants_config
 from app.config.preferences.sections.model import ModelConfig
 from app.ui.utils.layout import get_layout_with_scroll
 from app.ui.widgets.text_option import TextOptionEditor
-from app.ui.windows.preferences.tab.base import PreferencesTab
-from app.ui.windows.preferences.tab.model.loader import ModelsLoader
-from app.ui.windows.preferences.tab.model.provider import ProviderDialog
+from app.ui.windows.preferences.tabs.base import PreferencesTab
+from app.ui.windows.preferences.tabs.model.loader import ModelsLoader
+from app.ui.windows.preferences.tabs.model.provider import ProviderDialog
 from app.utils.translation import err, ui
 
 
