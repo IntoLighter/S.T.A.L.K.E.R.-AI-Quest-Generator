@@ -36,6 +36,4 @@ class PathsConfig(BaseModel):
 
     @cached_property
     def log_path(self) -> Path:
-        path: Path = self.local_data_path / "logs" / "app.log"
-        path.parent.mkdir(parents=True, exist_ok=True)
-        return path
+        return self.local_data_path / "app.log"
