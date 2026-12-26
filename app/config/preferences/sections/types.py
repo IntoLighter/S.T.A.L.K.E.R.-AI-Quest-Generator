@@ -29,6 +29,20 @@ class TextOption(CodeDefaultOptionMixin, BaseModel):
         return self.system if self.source is ValueSource.SYSTEM else self.custom
 
 
+class LocalizedPromptOption(TextOption):
+    system_ru: str = Field(exclude=True)
+
+    def system_for(self, language: Language) -> str:
+        return self.system_ru if language is Language.RU else self.system
+
+    def value_for(self, language: Language) -> str:
+        return (
+            self.system_for(language)
+            if self.source is ValueSource.SYSTEM
+            else self.custom
+        )
+
+
 class TextProvider(BaseModel):
     base_url: AnyHttpUrl
     api_key_id: UUID | None = None

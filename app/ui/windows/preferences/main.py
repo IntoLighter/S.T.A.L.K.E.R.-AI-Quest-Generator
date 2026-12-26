@@ -46,7 +46,9 @@ class PreferencesDialog(BaseDialog):
         self.model_tab = ModelTab(self.draft.model)
         self.tab_widget.addTab(self.model_tab, ui("Models"))
 
-        self.prompt_tab = PromptTab(self.draft.prompt)
+        self.prompt_tab = PromptTab(
+            self.draft.prompt, self.draft.general.generation_language
+        )
         self.tab_widget.addTab(self.prompt_tab, ui("Prompts"))
 
         self.configurator_tab = ConfiguratorTab(self.draft.configurator)

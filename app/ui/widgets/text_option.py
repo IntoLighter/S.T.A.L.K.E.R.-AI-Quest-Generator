@@ -1,4 +1,4 @@
-from PySide6.QtCore import Slot
+from PySide6.QtCore import QSignalBlocker, Slot
 from PySide6.QtWidgets import (
     QButtonGroup,
     QHBoxLayout,
@@ -24,6 +24,7 @@ class TextOptionEditor(QWidget):
     ) -> None:
         super().__init__()
         self.option = option
+        self._system_text = option.system
 
         self.main_layout = QVBoxLayout(self)
         self.main_layout.setContentsMargins(0, 0, 0, 0)
@@ -44,11 +45,7 @@ class TextOptionEditor(QWidget):
         row.addWidget(self.custom_button)
 
         self.editor = QPlainTextEdit()
-        mode_to_content = {
-            ValueSource.SYSTEM: self.option.system,
-            ValueSource.CUSTOM: self.option.custom,
-        }
-        self.editor.setPlainText(mode_to_content[self.option.source])
+        self.editor.setPlainText(self.option.value)
         self.editor.setMinimumHeight(size.height)
         self.editor.setReadOnly(self.option.source == ValueSource.SYSTEM)
         self.editor.textChanged.connect(self.on_text_changed)
@@ -61,6 +58,12 @@ class TextOptionEditor(QWidget):
         }
         source_to_button[self.option.source].setChecked(True)
 
+    def set_system_text(self, text: str) -> None:
+        self._system_text = text
+
+        if self.option.source is ValueSource.SYSTEM:
+            self.editor.setPlainText(text)
+
     @Slot()
     def on_text_changed(self) -> None:
         if self.option.source == ValueSource.CUSTOM:
@@ -70,9 +73,10 @@ class TextOptionEditor(QWidget):
     def on_source_changed(self) -> None:
         if self.system_button.isChecked():
             self.option.source = ValueSource.SYSTEM
-            self.editor.setPlainText(self.option.system)
+            self.editor.setPlainText(self._system_text)
             self.editor.setReadOnly(True)
         elif self.custom_button.isChecked():
             self.option.source = ValueSource.CUSTOM
-            self.editor.setPlainText(self.option.custom)
+            with QSignalBlocker(self.editor):
+                self.editor.setPlainText(self.option.custom)
             self.editor.setReadOnly(False)

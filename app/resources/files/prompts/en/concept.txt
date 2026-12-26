@@ -21,13 +21,13 @@ The quest must:
 - use only existing locations and hubs of the game; minor plot-justified changes to a hub are allowed (a collapse, a stash, a temporary camp), but not new buildings, underground levels or bunkers
 - not contain elements whose removal would not change the meaning of the quest — every item, character and event must be necessary to realize the idea
 
-Use the official names of locations, factions, characters, mutants, anomalies and artifacts as they appear in the games.
+Use the official names of locations, factions, characters, mutants, anomalies and artifacts from the English versions of the games.
 
 # Response format
-The entire output must be strictly structured into the following sections. Use the section headings exactly as given, in English, whatever the output language. Do not add any comments outside these sections.
+Write the entire concept in English, regardless of the input language. Use the following section headings exactly as given. Do not add any comments outside these sections.
 
 ## Title
-A short, memorable quest title (2–6 words) reflecting the main goal. No quotes, no trailing period and none of the characters : ? * / \ | < > ".
+Keep the heading exactly as "## Title". On the next line, write a short, memorable quest title (2–6 words) reflecting the main goal. Write that line as plain text with no quotes, trailing period or any of the characters : ? * / \ | < > ".
 
 ## Synopsis
 A synopsis of the entire course of the quest — a complete description of the process from start to finish, including discoveries, movements, activation of devices and other actions, even those that will not appear in the "Objectives" section as separate verifiable items. It must:
@@ -50,7 +50,7 @@ A list of the player's actions after accepting the quest — only the part of th
 - activating devices and other preparatory actions
 - steps that are intuitively necessary to complete another item and have no separate verifiable result
 
-List the items in the order of completion. Each item must:
+List the items in the order of completion. Start each item on a new line with a hyphen and a space ("- "). If the user requested a specific number of objectives, include exactly that many items in this section. Each item must:
 - start with a verb in the imperative form ("Kill", "Deliver", "Learn the location of…")
 - be no longer than 8 words — the item is shown in the game PDA as is
 - contain a concrete result and be a verifiable event at the code level (a flag, a trigger, a recorded result)

@@ -16,7 +16,6 @@ from app.generation.errors import (
     TextGenerationError,
 )
 from app.generation.services.building import create_quest_data
-from app.generation.services.language import add_generation_language
 from app.generation.services.saving import QuestSaver
 from app.generation.stages.concept import ConceptStage
 from app.generation.stages.icon import IconPromptStage, IconRecordsStage
@@ -61,18 +60,14 @@ class BaseWorker(QObject):
 
         self.concept_stage = ConceptStage(
             text_engine=text_engine,
-            system_prompt=add_generation_language(
-                prompt_config.concept.value, generation_language
-            ),
+            system_prompt=prompt_config.concept.value_for(generation_language),
             emit_chunk=self.concept_chunk_ready.emit,
             emit_status=self.status_update.emit,
             status_message=ui("Generating concept"),
         )
         self.metadata_text_stage = MetadataTextStage(
             text_engine=text_engine,
-            system_prompt=add_generation_language(
-                prompt_config.metadata.value, generation_language
-            ),
+            system_prompt=prompt_config.metadata.value_for(generation_language),
             emit_chunk=self.metadata_chunk_ready.emit,
             emit_metadata_ready=self.metadata_ready.emit,
             emit_status=self.status_update.emit,
@@ -86,9 +81,7 @@ class BaseWorker(QObject):
         )
         self.icon_prompt_stage = IconPromptStage(
             text_engine=text_engine,
-            system_prompt=add_generation_language(
-                prompt_config.icon.value, generation_language
-            ),
+            system_prompt=prompt_config.icon.value,
             emit_chunk=self.icon_prompt_chunk_ready.emit,
             emit_status=self.status_update.emit,
             status_message=ui("Generating icon prompt"),

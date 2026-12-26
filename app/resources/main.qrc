@@ -3,11 +3,16 @@
         <file alias="icon.ico">files/icon.ico</file>
     </qresource>
     <qresource prefix="/prompts">
-        <file alias="concept.txt">files/prompts/concept.txt</file>
         <file alias="icon.txt">files/prompts/icon.txt</file>
         <file alias="id.txt">files/prompts/id.txt</file>
-        <file alias="language.txt">files/prompts/language.txt</file>
-        <file alias="metadata.txt">files/prompts/metadata.txt</file>
+    </qresource>
+    <qresource prefix="/prompts/en">
+        <file alias="concept.txt">files/prompts/en/concept.txt</file>
+        <file alias="metadata.txt">files/prompts/en/metadata.txt</file>
+    </qresource>
+    <qresource prefix="/prompts/ru">
+        <file alias="concept.txt">files/prompts/ru/concept.txt</file>
+        <file alias="metadata.txt">files/prompts/ru/metadata.txt</file>
     </qresource>
     <qresource prefix="/templates/quest_data">
         <file alias="article.xml.j2">files/templates/quest_data/article.xml.j2</file>

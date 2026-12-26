@@ -1,4 +1,4 @@
-You generate a technical quest identifier from the quest title.
+You generate a technical quest identifier from a quest title in English or Russian.
 
 Rules:
 - Only lowercase Latin letters, digits and underscores (a-z, 0-9, _)
