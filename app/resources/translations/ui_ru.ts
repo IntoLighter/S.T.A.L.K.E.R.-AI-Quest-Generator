@@ -395,7 +395,7 @@
         <translation>Выберите папку</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="32"/>
+        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="33"/>
         <source>Text</source>
         <translation>Текст</translation>
     </message>
@@ -408,7 +408,7 @@
         <translation type="vanished">Удаленная</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="40"/>
+        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="41"/>
         <source>No provider selected</source>
         <translation>Провайдер не выбран</translation>
     </message>
@@ -421,7 +421,7 @@
         <translation type="vanished">Провайдер текстовых моделей</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="62"/>
+        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="63"/>
         <source>Select a model</source>
         <translation>Выберите модель</translation>
     </message>
@@ -434,42 +434,51 @@
         <translation type="vanished">Текстовая модель</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="50"/>
+        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="51"/>
         <source>Add</source>
         <translation>Добавить</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="54"/>
+        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="55"/>
         <source>Remove</source>
         <translation>Удалить</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="37"/>
+        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="75"/>
+        <source>Images</source>
+        <translation>Изображения</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="80"/>
+        <source>Workflow</source>
+        <translation>Workflow</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="38"/>
         <source>Provider</source>
         <translation>Провайдер</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="66"/>
+        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="67"/>
         <source>Refresh</source>
         <translation>Обновить</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="59"/>
+        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="60"/>
         <source>Model</source>
         <translation>Модель</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="75"/>
         <source>Icon workflow</source>
-        <translation>Workflow иконки</translation>
+        <translation type="vanished">Workflow иконки</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="131"/>
+        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="136"/>
         <source>Loading models...</source>
         <translation>Загрузка моделей...</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="144"/>
+        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="149"/>
         <source>No models</source>
         <translation>Нет моделей</translation>
     </message>

@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QPushButton,
+    QVBoxLayout,
 )
 
 from app.config.constants.main import constants_config
@@ -71,12 +72,16 @@ class ModelTab(PreferencesTab):
         self.status_label.setWordWrap(True)
         form.addRow("", self.status_label)
 
+        images_group = QGroupBox(ui("Images"))
+        images_layout = QVBoxLayout(images_group)
+        layout.addWidget(images_group)
+
         self.icon_workflow_editor = TextOptionEditor(
-            label=ui("Icon workflow"),
+            label=ui("Workflow"),
             option=self.model_config.icon_workflow,
             size=constants_config.ui.icon_workflow_editor_size,
         )
-        layout.addWidget(self.icon_workflow_editor)
+        images_layout.addWidget(self.icon_workflow_editor)
 
         self.load_models()
 
