@@ -7,6 +7,14 @@
       "request": "launch",
       "program": "app/main.py",
       "console": "integratedTerminal"
+    },
+    {
+      "name": "Main (-O)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "app/main.py",
+      "pythonArgs": ["-O"],
+      "console": "integratedTerminal"
     }
   ]
 }
