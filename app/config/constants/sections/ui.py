@@ -15,6 +15,8 @@ class UIConfig(BaseModel):
     window_size: tuple[int, int] = (1280, 720)
     dialog_size: tuple[int, int] = (1024, 576)
     quest_generated_tray_message_msecs: int = 5000
+    generation_tab_spacing: int = 5
+    field_label_left_margin: int = 5
 
     editor_size: EditorSize = EditorSize(stretch=1)
     concept_editor_size: EditorSize = EditorSize(stretch=4)

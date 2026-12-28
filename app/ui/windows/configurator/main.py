@@ -1,6 +1,7 @@
 from loguru import logger
 from PySide6.QtWidgets import (
     QLabel,
+    QVBoxLayout,
     QWidget,
 )
 
@@ -31,7 +32,10 @@ class ConfiguratorDialog(BaseDialog):
         self.preferences_config = preferences_config
         logger.info("Window 'Configurator' created")
 
-        self.main_layout = get_layout_with_scroll(self)
+        layout = QVBoxLayout(self)
+        content = QWidget()
+        layout.addWidget(content, stretch=1)
+        self.main_layout = get_layout_with_scroll(content)
 
         self.prompt_editor = PromptEditor(prompt_template_repository)
         self.main_layout.addWidget(self.prompt_editor)
@@ -81,7 +85,7 @@ class ConfiguratorDialog(BaseDialog):
             checked=generation.should_generate_dialogs,
         )
 
-        self.add_close_buttons(self.main_layout, ui("Generate"))
+        self.add_close_buttons(layout, ui("Generate"))
 
     def accept(self) -> None:
         parameters = self.parameters

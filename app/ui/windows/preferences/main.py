@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
 from app.config.preferences.main import PreferencesConfig
 from app.config.preferences.repository import PreferencesRepository
 from app.ui.dialog import BaseDialog
+from app.ui.theme import apply_theme
 from app.ui.utils.tabs import get_tabs
 from app.ui.windows.preferences.tabs.base import PreferencesTab
 from app.ui.windows.preferences.tabs.configurator import ConfiguratorTab
@@ -57,7 +58,7 @@ class PreferencesDialog(BaseDialog):
         self.add_close_buttons(self.main_layout, ui("OK"))
 
     def accept(self) -> None:
-        previous_interface_language = self.preferences_config.general.interface_language
+        previous_general = self.preferences_config.general
 
         for tab in get_tabs(self.tab_widget, PreferencesTab):
             tab.save()
@@ -85,7 +86,10 @@ class PreferencesDialog(BaseDialog):
         logger.info("Window 'Settings' accepted")
         super().accept()
 
-        if self.draft.general.interface_language != previous_interface_language:
+        if self.draft.general.interface_theme != previous_general.interface_theme:
+            apply_theme(self.draft.general.interface_theme)
+
+        if self.draft.general.interface_language != previous_general.interface_language:
             set_language(self.draft.general.interface_language)
 
     def reject(self) -> None:

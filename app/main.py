@@ -16,6 +16,7 @@ from app.config.constants.main import constants_config
 from app.config.preferences.main import PreferencesConfig
 from app.config.preferences.repository import PreferencesRepository
 from app.config.prompt_templates.repository import PromptTemplateRepository
+from app.ui.theme import apply_theme
 from app.ui.windows.exception.main import ExceptionDialog
 from app.ui.windows.main.window import MainWindow
 from app.ui.windows.preferences.recovery import PreferencesRecoveryDialog
@@ -47,6 +48,7 @@ def create_preferences_config(repository: PreferencesRepository) -> PreferencesC
         backup = None
         details = str(error)
 
+    apply_theme(preferences_config.general.interface_theme)
     set_language(preferences_config.general.interface_language)
 
     if details is not None:
@@ -62,6 +64,11 @@ if __name__ == "__main__":
 
     app = QApplication(sys.argv)
     app.setApplicationName(constants_config.app.name)
+    app.setStyle("Fusion")
+    font = app.font()
+    font.setPointSize(10)
+    app.setFont(font)
+
     setup_logging()
     log_environment()
 

@@ -36,11 +36,13 @@ class PromptEditor(RetranslateMixin, QWidget):
         self.repository = repository
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(10)
 
         header = QHBoxLayout()
         layout.addLayout(header)
 
         self.prompt_label = QLabel()
+        self.prompt_label.setObjectName("promptLabel")
         header.addWidget(self.prompt_label, stretch=1)
 
         self.templates_button = QToolButton()
@@ -62,11 +64,15 @@ class PromptEditor(RetranslateMixin, QWidget):
         self.prompt_editor = add_text_editor(
             layout, "", constants_config.ui.editor_size
         )
+        self.setFocusProxy(self.prompt_editor)
 
         self.retranslate_ui()
 
     def retranslate_ui(self) -> None:
         self.prompt_label.setText(ui("Prompt"))
+        self.prompt_editor.setPlaceholderText(
+            ui("Describe the quest you want to generate…")
+        )
         templates_label = ui("Templates")
         self.templates_button.setText(f"{templates_label} ▼")
         self.load_template_action.setText(ui("Load template"))

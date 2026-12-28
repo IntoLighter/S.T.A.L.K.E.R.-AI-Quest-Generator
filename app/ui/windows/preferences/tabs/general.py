@@ -14,7 +14,7 @@ from PySide6.QtWidgets import (
 )
 
 from app.config.preferences.sections.general import GeneralConfig
-from app.config.preferences.sections.types import Language
+from app.config.preferences.sections.types import InterfaceTheme, Language
 from app.ui.utils.layout import add_checkbox_row
 from app.ui.windows.preferences.tabs.base import PreferencesTab
 from app.utils.translation import ui
@@ -32,38 +32,57 @@ class GeneralTab(PreferencesTab):
 
         self.main_layout = QVBoxLayout(self)
 
+        self.add_theme_editor()
         self.add_language_editor()
         self.add_notifications_editor()
         self.add_save_path_editor()
 
         self.main_layout.addStretch()
 
+    def add_theme_editor(self) -> None:
+        group = QGroupBox(ui("Interface"))
+        group_layout = QVBoxLayout(group)
+
+        self.interface_theme_editor = self.add_choice_row(
+            group_layout,
+            ui("Theme"),
+            {InterfaceTheme.DARK: ui("Dark"), InterfaceTheme.LIGHT: ui("Light")},
+            self.general_config.interface_theme,
+        )
+
+        self.main_layout.addWidget(group)
+
     def add_language_editor(self) -> None:
         group = QGroupBox(ui("Language"))
         group_layout = QVBoxLayout(group)
 
-        self.interface_language_editor = self.add_language_row(
+        self.interface_language_editor = self.add_choice_row(
             group_layout,
             ui("Interface"),
+            LANGUAGE_NAMES,
             self.general_config.interface_language,
         )
-        self.generation_language_editor = self.add_language_row(
+        self.generation_language_editor = self.add_choice_row(
             group_layout,
             ui("Generation"),
+            LANGUAGE_NAMES,
             self.general_config.generation_language,
         )
 
         self.main_layout.addWidget(group)
 
     @staticmethod
-    def add_language_row(layout: QBoxLayout, text: str, current: Language) -> QComboBox:
+    def add_choice_row[T](
+        layout: QBoxLayout, text: str, choices: dict[T, str], current: T
+    ) -> QComboBox:
         row = QHBoxLayout()
         layout.addLayout(row)
-        row.addWidget(QLabel(text))
+        label = QLabel(text)
+        row.addWidget(label)
 
         editor = QComboBox()
-        for language, name in LANGUAGE_NAMES.items():
-            editor.addItem(name, language)
+        for value, name in choices.items():
+            editor.addItem(name, value)
         editor.setCurrentIndex(editor.findData(current))
         row.addWidget(editor)
         row.addStretch()
@@ -121,6 +140,9 @@ class GeneralTab(PreferencesTab):
             self.save_path_editor.setText(folder)
 
     def save(self) -> None:
+        self.general_config.interface_theme = InterfaceTheme(
+            self.interface_theme_editor.currentData()
+        )
         self.general_config.interface_language = Language(
             self.interface_language_editor.currentData()
         )

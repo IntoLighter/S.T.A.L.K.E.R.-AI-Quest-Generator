@@ -15,6 +15,7 @@ class PromptTab(PreferencesTab):
     def __init__(self, prompt_config: PromptConfig, language: Language) -> None:
         super().__init__()
         self.main_layout = get_layout_with_scroll(self)
+        self.main_layout.setContentsMargins(0, 0, 0, 0)
 
         self.tab_widget = QTabWidget()
         self.main_layout.addWidget(self.tab_widget)

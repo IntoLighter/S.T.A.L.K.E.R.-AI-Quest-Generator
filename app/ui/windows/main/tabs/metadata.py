@@ -9,7 +9,8 @@ from app.utils.translation import ui
 
 class MetadataTab(GenerationTab):
     def __init__(self) -> None:
-        super().__init__()
+        super().__init__(scrollable=True)
+
         self.metadata_label, self.metadata_editor = self.create_plain_text_editor(
             constants_config.ui.metadata_editor_size,
         )

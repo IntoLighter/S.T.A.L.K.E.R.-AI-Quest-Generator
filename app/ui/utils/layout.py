@@ -1,8 +1,6 @@
 from PySide6.QtWidgets import (
     QBoxLayout,
     QCheckBox,
-    QHBoxLayout,
-    QLabel,
     QPlainTextEdit,
     QScrollArea,
     QVBoxLayout,
@@ -14,6 +12,7 @@ from app.config.constants.sections.ui import EditorSize
 
 def get_layout_with_scroll(parent: QWidget) -> QVBoxLayout:
     main_layout = QVBoxLayout(parent)
+    main_layout.setContentsMargins(0, 0, 0, 0)
 
     scroll = QScrollArea(widgetResizable=True)
     main_layout.addWidget(scroll)
@@ -26,15 +25,9 @@ def get_layout_with_scroll(parent: QWidget) -> QVBoxLayout:
 
 
 def add_checkbox_row(layout: QBoxLayout, text: str, *, checked: bool) -> QCheckBox:
-    row = QHBoxLayout()
-    layout.addLayout(row)
-
-    row.addWidget(QLabel(text))
-
-    checkbox = QCheckBox()
+    checkbox = QCheckBox(text)
     checkbox.setChecked(checked)
-    row.addWidget(checkbox)
-    row.addStretch()
+    layout.addWidget(checkbox)
 
     return checkbox
 

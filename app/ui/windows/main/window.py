@@ -53,7 +53,13 @@ class MainWindow(RetranslateMixin, QMainWindow):
         self.setCentralWidget(self.main_widget)
 
         self.status_label = QLabel()
+        self.status_label.setContentsMargins(20, 0, 0, 0)
+        self.statusBar().setMinimumHeight(26)
         self.statusBar().addWidget(self.status_label)
+
+        version_label = QLabel(f"v{constants_config.app.version}")
+        version_label.setObjectName("statusVersion")
+        self.statusBar().addPermanentWidget(version_label)
 
         self.set_menubar()
         self.retranslate_ui()
@@ -169,7 +175,7 @@ class MainWindow(RetranslateMixin, QMainWindow):
         elif not self.preferences_config.general.save_path:
             self.show_status(ui("Save path is not set"))
         else:
-            self.show_status("")
+            self.show_status(ui("Ready to generate"))
 
     @Slot(str)
     def show_status(self, status: str) -> None:

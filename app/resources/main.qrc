@@ -2,6 +2,9 @@
     <qresource prefix="/">
         <file alias="icon.ico">files/icon.ico</file>
     </qresource>
+    <qresource prefix="/art">
+        <file alias="workspace-banner.jpg">files/art/workspace-banner.jpg</file>
+    </qresource>
     <qresource prefix="/prompts">
         <file alias="icon.txt">files/prompts/icon.txt</file>
         <file alias="id.txt">files/prompts/id.txt</file>

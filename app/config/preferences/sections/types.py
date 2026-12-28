@@ -14,6 +14,11 @@ class Language(enum.StrEnum):
     EN = "en"
 
 
+class InterfaceTheme(enum.StrEnum):
+    DARK = "dark"
+    LIGHT = "light"
+
+
 class ValueSource(enum.StrEnum):
     SYSTEM = "system"
     CUSTOM = "custom"

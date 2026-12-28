@@ -43,22 +43,22 @@
         <translation>Ошибки при сохранении файлов</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="95"/>
+        <location filename="../../ui/windows/configurator/main.py" line="99"/>
         <source>generation_empty</source>
         <translation>Невозможно запустить пустую генерацию.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="103"/>
+        <location filename="../../ui/windows/configurator/main.py" line="107"/>
         <source>metadata_without_concept</source>
         <translation>Невозможно сгенерировать метаданные без концепта.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="111"/>
+        <location filename="../../ui/windows/configurator/main.py" line="115"/>
         <source>icon_prompt_without_concept</source>
         <translation>Невозможно сгенерировать промпт иконки без концепта.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="119"/>
+        <location filename="../../ui/windows/configurator/main.py" line="123"/>
         <source>dialogs_without_context</source>
         <translation>Для генерации диалогов укажите запрос или концепцию квеста.</translation>
     </message>
@@ -70,13 +70,13 @@
     <message>
         <location filename="../../generation/stages/base.py" line="31"/>
         <location filename="../../generation/workers/base.py" line="292"/>
-        <location filename="../../ui/windows/configurator/main.py" line="126"/>
-        <location filename="../../ui/windows/main/widget.py" line="98"/>
+        <location filename="../../ui/windows/configurator/main.py" line="130"/>
+        <location filename="../../ui/windows/main/widget.py" line="140"/>
         <source>generation_text_model_not_set</source>
         <translation>Невозможно запустить генерацию. Текстовая модель не задана.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/widget.py" line="105"/>
+        <location filename="../../ui/windows/main/widget.py" line="147"/>
         <source>generation_concept_disabled</source>
         <translation>Невозможно запустить генерацию. Отключена генерация концепта.</translation>
     </message>
@@ -144,7 +144,7 @@
         <translation>Введите текст промпта.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/main.py" line="72"/>
+        <location filename="../../ui/windows/preferences/main.py" line="73"/>
         <source>preferences_write_failed</source>
         <translation>Не удалось сохранить настройки. Изменения остались в этом окне.</translation>
     </message>

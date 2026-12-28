@@ -2,9 +2,13 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt, QThread, Signal, Slot
 from PySide6.QtWidgets import (
+    QFrame,
+    QHBoxLayout,
+    QLabel,
     QMessageBox,
     QPushButton,
     QTabWidget,
+    QVBoxLayout,
     QWidget,
 )
 
@@ -17,12 +21,12 @@ from app.generation.entity import ConfiguratorParameters, QuestData
 from app.generation.workers.base import BaseWorker
 from app.generation.workers.configurator import ConfiguratorWorker
 from app.generation.workers.normal import NormalWorker
-from app.ui.utils.layout import get_layout_with_scroll
 from app.ui.utils.message import show_generation_start_error
 from app.ui.utils.retranslate import RetranslateMixin
 from app.ui.utils.tabs import get_tabs
 from app.ui.widgets.prompt.main import PromptEditor
 from app.ui.windows.exception.main import ExceptionDialog
+from app.ui.windows.main.banner import WorkspaceBanner
 from app.ui.windows.main.tabs.base import GenerationTab
 from app.ui.windows.main.tabs.concept import ConceptTab
 from app.ui.windows.main.tabs.dialogs import DialogsTab
@@ -49,20 +53,52 @@ class MainWidget(RetranslateMixin, QWidget):
         self.worker: BaseWorker | None = None
         self.saved_quest_path: Path | None = None
 
-        self.main_layout = get_layout_with_scroll(self)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(20, 16, 20, 16)
+        layout.setSpacing(14)
+        layout.addWidget(WorkspaceBanner())
+
+        workspace = QHBoxLayout()
+        workspace.setSpacing(14)
+        layout.addLayout(workspace, stretch=1)
+
+        brief = QFrame()
+        brief.setObjectName("questBrief")
+        brief_layout = QVBoxLayout(brief)
+        brief_layout.setContentsMargins(14, 14, 14, 14)
+        brief_layout.setSpacing(12)
+        workspace.addWidget(brief, stretch=3)
 
         self.prompt_editor = PromptEditor(prompt_template_repository)
-        self.main_layout.addWidget(self.prompt_editor)
+        brief_layout.addWidget(self.prompt_editor, stretch=1)
 
         self.generate_button = QPushButton()
+        self.generate_button.setObjectName("generateQuest")
         self.generate_button.clicked.connect(self.on_generate_button_clicked)
-        self.main_layout.addWidget(self.generate_button)
+        brief_layout.addWidget(self.generate_button)
+
+        results = QFrame()
+        results.setObjectName("questResults")
+        results_layout = QVBoxLayout(results)
+        results_layout.setContentsMargins(14, 17, 14, 14)
+        results_layout.setSpacing(12)
+        workspace.addWidget(results, stretch=8)
+
+        self.results_heading = QLabel()
+        self.results_heading.setObjectName("resultsHeading")
+        results_layout.addWidget(self.results_heading)
+
+        self.tab_widget = QTabWidget()
+        self.tab_widget.setObjectName("resultTabs")
+        results_layout.addWidget(self.tab_widget, stretch=1)
 
         self.add_tabs()
         self.retranslate_ui()
+        self.prompt_editor.setFocus()
 
     def retranslate_ui(self) -> None:
         self.update_generate_button_text()
+        self.results_heading.setText(ui("Results"))
         self.tab_widget.setTabText(
             self.tab_widget.indexOf(self.concept_tab), ui("Concept")
         )
@@ -83,6 +119,12 @@ class MainWidget(RetranslateMixin, QWidget):
             self.generate_button.setText(ui("Stop quest generation"))
         else:
             self.generate_button.setText(ui("Generate quest"))
+
+        if self.generate_button.property("running") != self.is_generating:
+            self.generate_button.setProperty("running", self.is_generating)
+            style = self.generate_button.style()
+            style.unpolish(self.generate_button)
+            style.polish(self.generate_button)
 
     @Slot()
     def on_generate_button_clicked(self) -> None:
@@ -235,9 +277,6 @@ class MainWidget(RetranslateMixin, QWidget):
         self.generation_completed.emit(self.saved_quest_path)
 
     def add_tabs(self) -> None:
-        self.tab_widget = QTabWidget()
-        self.main_layout.addWidget(self.tab_widget)
-
         self.concept_tab = ConceptTab()
         self.tab_widget.addTab(self.concept_tab, "")
 

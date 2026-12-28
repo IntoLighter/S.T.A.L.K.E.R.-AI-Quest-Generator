@@ -1,5 +1,5 @@
 from PySide6.QtCore import Slot
-from PySide6.QtWidgets import QLabel, QLineEdit, QPlainTextEdit, QTabWidget
+from PySide6.QtWidgets import QLineEdit, QPlainTextEdit, QTabWidget
 
 from app.config.constants.main import constants_config
 from app.generation.entity import DialogData, PlannedDialog
@@ -10,14 +10,14 @@ from app.utils.translation import ui
 
 class DialogPreview(GenerationTab):
     def __init__(self) -> None:
-        super().__init__()
+        super().__init__(scrollable=True)
         size = constants_config.ui.editor_size
         self.json_label, self.json_editor = self.create_plain_text_editor(size)
         self.dialog_label, self.dialog_editor = self.create_plain_text_editor(size)
         self.strings_label, self.strings_editor = self.create_plain_text_editor(size)
 
-        self.start_label = QLabel()
-        self.main_layout.addWidget(self.start_label)
+        self.start_label = self.add_field_label(self.main_layout)
+
         self.start_editor = QLineEdit()
         self.start_editor.setReadOnly(True)
         self.main_layout.addWidget(self.start_editor)
@@ -52,9 +52,7 @@ class DialogsTab(GenerationTab):
 
         self.plan_editor = QPlainTextEdit()
         self.plan_editor.setReadOnly(True)
-        self.plan_editor.setMinimumHeight(
-            constants_config.ui.concept_editor_size.height
-        )
+        self.plan_editor.setMinimumHeight(constants_config.ui.editor_size.height)
         self.tabs.addTab(self.plan_editor, "")
 
         self.previews: dict[str, DialogPreview] = {}
