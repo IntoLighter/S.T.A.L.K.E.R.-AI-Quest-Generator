@@ -1,8 +1,14 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from enum import StrEnum
 from typing import Annotated
 
 from PIL import Image
-from pydantic import AfterValidator, BaseModel, ConfigDict, field_validator
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    field_validator,
+)
 
 
 def _validate_non_blank_text(value: str) -> str:
@@ -23,6 +29,59 @@ class Objective(BaseModel):
     description: NonBlankText
 
 
+class DialogSpeaker(StrEnum):
+    PLAYER = "player"
+    NPC = "npc"
+
+
+class DialogQuestState(StrEnum):
+    ANY = "any"
+    BEFORE_START = "before_start"
+    IN_PROGRESS = "in_progress"
+    COMPLETED = "completed"
+
+
+class DialogScene(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: NonBlankText
+    title: NonBlankText
+    purpose: NonBlankText
+    availability: NonBlankText
+    quest_state: DialogQuestState
+    first_speaker: DialogSpeaker
+
+
+class DialogCharacter(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: NonBlankText
+    name: NonBlankText
+    dialogs: list[DialogScene]
+
+
+class DialogPlan(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    quest_title: NonBlankText
+    characters: list[DialogCharacter]
+
+
+class DialogExchange(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    player_line: NonBlankText
+    npc_line: NonBlankText
+    replies: list["DialogExchange"]
+
+
+class Dialog(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    npc_opening: str
+    replies: list[DialogExchange]
+
+
 class Metadata(BaseModel):
     model_config = ConfigDict(json_schema_extra={"additionalProperties": False})
 
@@ -40,8 +99,27 @@ class Metadata(BaseModel):
         return objectives
 
 
+@dataclass(frozen=True)
+class PlannedDialog:
+    id: str
+    character_id: str
+    character_name: str
+    scene: DialogScene
+
+
+@dataclass(frozen=True)
+class DialogData:
+    id: str
+    json_text: str
+    gameplay: str
+    strings: str
+    start_record: str
+    has_encoding_replacements: bool
+
+
 @dataclass
 class QuestData:
+    quest_id: str
     task: str
     article: str
     infoportions: str
@@ -62,6 +140,7 @@ class GenerationResult:
     quest_data: QuestData | None = None
     icon_prompt: str | None = None
     icon_records: IconRecords | None = None
+    dialogs: list[DialogData] = field(default_factory=list)
 
 
 @dataclass
@@ -69,6 +148,7 @@ class ConfiguratorParameters:
     should_generate_concept: bool
     should_generate_metadata: bool
     should_generate_icon: bool
+    should_generate_dialogs: bool
 
     prompt: str
     concept: str
@@ -82,4 +162,5 @@ class ConfiguratorParameters:
             or self.should_generate_metadata
             or bool(self.metadata)
             or (self.should_generate_icon and not self.icon_prompt)
+            or self.should_generate_dialogs
         )

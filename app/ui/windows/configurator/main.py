@@ -75,6 +75,12 @@ class ConfiguratorDialog(BaseDialog):
             constants_config.ui.icon_prompt_editor_size,
         )
 
+        self.should_generate_dialogs_editor = add_checkbox_row(
+            self.main_layout,
+            ui("Generate dialogs"),
+            checked=generation.should_generate_dialogs,
+        )
+
         self.add_close_buttons(self.main_layout, ui("Generate"))
 
     def accept(self) -> None:
@@ -84,6 +90,7 @@ class ConfiguratorDialog(BaseDialog):
             parameters.should_generate_concept
             or parameters.should_generate_metadata
             or parameters.should_generate_icon
+            or parameters.should_generate_dialogs
         ):
             show_generation_start_error(self, err("generation_empty"))
             return
@@ -104,6 +111,14 @@ class ConfiguratorDialog(BaseDialog):
             show_generation_start_error(self, err("icon_prompt_without_concept"))
             return
 
+        if parameters.should_generate_dialogs and not (
+            parameters.should_generate_concept
+            or parameters.concept
+            or parameters.prompt
+        ):
+            show_generation_start_error(self, err("dialogs_without_context"))
+            return
+
         if (
             parameters.requires_text_model
             and not self.preferences_config.model.selected_text_model
@@ -120,6 +135,7 @@ class ConfiguratorDialog(BaseDialog):
             should_generate_concept=self.should_generate_concept_editor.isChecked(),
             should_generate_metadata=self.should_generate_metadata_editor.isChecked(),
             should_generate_icon=self.should_generate_icon_editor.isChecked(),
+            should_generate_dialogs=self.should_generate_dialogs_editor.isChecked(),
             prompt=self.prompt_editor.prompt,
             concept=self.concept_editor.toPlainText().strip(),
             metadata=self.metadata_editor.toPlainText().strip(),

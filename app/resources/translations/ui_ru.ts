@@ -11,16 +11,16 @@
     <message>
         <location filename="../../ui/windows/configurator/main.py" line="30"/>
         <location filename="../../ui/windows/main/window.py" line="63"/>
-        <location filename="../../ui/windows/preferences/main.py" line="53"/>
+        <location filename="../../ui/windows/preferences/main.py" line="55"/>
         <source>Configurator</source>
         <translation>Конфигуратор</translation>
     </message>
     <message>
         <location filename="../../ui/windows/configurator/main.py" line="42"/>
         <location filename="../../ui/windows/main/tabs/concept.py" line="18"/>
-        <location filename="../../ui/windows/main/widget.py" line="66"/>
+        <location filename="../../ui/windows/main/widget.py" line="67"/>
         <location filename="../../ui/windows/preferences/tabs/configurator.py" line="16"/>
-        <location filename="../../ui/windows/preferences/tabs/prompt/main.py" line="21"/>
+        <location filename="../../ui/windows/preferences/tabs/prompt/main.py" line="26"/>
         <location filename="../../ui/windows/preferences/tabs/prompt/tabs/concept.py" line="16"/>
         <source>Concept</source>
         <translation>Концепт</translation>
@@ -34,9 +34,9 @@
     <message>
         <location filename="../../ui/windows/configurator/main.py" line="54"/>
         <location filename="../../ui/windows/main/tabs/metadata.py" line="30"/>
-        <location filename="../../ui/windows/main/widget.py" line="69"/>
+        <location filename="../../ui/windows/main/widget.py" line="70"/>
         <location filename="../../ui/windows/preferences/tabs/configurator.py" line="23"/>
-        <location filename="../../ui/windows/preferences/tabs/prompt/main.py" line="24"/>
+        <location filename="../../ui/windows/preferences/tabs/prompt/main.py" line="32"/>
         <location filename="../../ui/windows/preferences/tabs/prompt/tabs/metadata.py" line="16"/>
         <source>Metadata</source>
         <translation>Метаданные</translation>
@@ -60,7 +60,13 @@
         <translation>Генерировать иконку</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="78"/>
+        <location filename="../../ui/windows/configurator/main.py" line="80"/>
+        <location filename="../../ui/windows/preferences/tabs/generation.py" line="32"/>
+        <source>Generate dialogs</source>
+        <translation>Генерировать диалоги</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/configurator/main.py" line="84"/>
         <source>Generate</source>
         <translation>Сгенерировать</translation>
     </message>
@@ -127,37 +133,47 @@
         <translation>Ожидание остановки генерации перед выходом…</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="69"/>
+        <location filename="../../generation/workers/base.py" line="82"/>
         <source>Generating concept</source>
         <translation>Генерация концепта</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="79"/>
+        <location filename="../../generation/workers/base.py" line="90"/>
         <source>Generating metadata</source>
         <translation>Генерация метаданных</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="85"/>
+        <location filename="../../generation/workers/base.py" line="96"/>
         <source>Generating quest ID</source>
         <translation>Генерация ID квеста</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="94"/>
+        <location filename="../../generation/workers/base.py" line="102"/>
+        <source>Planning dialogs</source>
+        <translation>Планирование диалогов</translation>
+    </message>
+    <message>
+        <location filename="../../generation/workers/base.py" line="108"/>
+        <source>Generating dialog</source>
+        <translation>Генерация диалога</translation>
+    </message>
+    <message>
+        <location filename="../../generation/workers/base.py" line="115"/>
         <source>Generating icon prompt</source>
         <translation>Генерация промпта иконки</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="100"/>
+        <location filename="../../generation/workers/base.py" line="121"/>
         <source>Generating icon</source>
         <translation>Генерация иконки</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="263"/>
+        <location filename="../../generation/workers/base.py" line="357"/>
         <source>Saving data</source>
         <translation>Сохранение данных</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/main.py" line="69"/>
+        <location filename="../../ui/windows/preferences/main.py" line="71"/>
         <location filename="../../ui/windows/preferences/recovery.py" line="21"/>
         <source>Preferences file error</source>
         <translation>Ошибка файла настроек</translation>
@@ -250,18 +266,18 @@
         <translation type="vanished">Название шаблона</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/text_option.py" line="38"/>
+        <location filename="../../ui/widgets/text_option.py" line="39"/>
         <source>System</source>
         <translation>Системный</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/text_option.py" line="42"/>
+        <location filename="../../ui/widgets/text_option.py" line="43"/>
         <source>Custom</source>
         <translation>Собственный</translation>
     </message>
     <message>
         <location filename="../../ui/windows/exception/main.py" line="16"/>
-        <location filename="../../ui/windows/main/widget.py" line="193"/>
+        <location filename="../../ui/windows/main/widget.py" line="212"/>
         <source>Error</source>
         <translation>Ошибка</translation>
     </message>
@@ -301,29 +317,40 @@
         <translation>Инфопоршни</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/widget.py" line="81"/>
+        <location filename="../../ui/windows/main/widget.py" line="85"/>
         <source>Generate quest</source>
         <translation>Сгенерировать квест</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/widget.py" line="79"/>
+        <location filename="../../ui/windows/main/widget.py" line="83"/>
         <source>Stop quest generation</source>
         <translation>Остановить генерацию квеста</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/widget.py" line="71"/>
-        <location filename="../../ui/windows/preferences/tabs/prompt/main.py" line="27"/>
+        <location filename="../../ui/windows/main/widget.py" line="74"/>
+        <location filename="../../ui/windows/preferences/tabs/prompt/main.py" line="44"/>
+        <source>Dialogs</source>
+        <translation>Диалоги</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/main/widget.py" line="72"/>
+        <location filename="../../ui/windows/preferences/tabs/prompt/main.py" line="35"/>
         <location filename="../../ui/windows/preferences/tabs/prompt/tabs/icon.py" line="16"/>
         <source>Icon</source>
         <translation>Иконка</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/widget.py" line="177"/>
+        <location filename="../../ui/windows/main/widget.py" line="191"/>
+        <source>Characters outside Windows-1251 were replaced with &apos;?&apos; in the dialog XML. The original text is available in the dialog JSON.</source>
+        <translation>Символы вне Windows-1251 в XML диалога заменены на «?». Исходный текст доступен в JSON диалога.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/main/widget.py" line="199"/>
         <source>Information</source>
         <translation>Информация</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/widget.py" line="179"/>
+        <location filename="../../ui/windows/main/widget.py" line="182"/>
         <source>Characters outside Windows-1251 were replaced with &apos;?&apos; in the game XML. The original text is available in the Metadata tab.</source>
         <translation>В игровом XML символы вне Windows-1251 заменены на «?». Исходный текст доступен на вкладке «Метаданные».</translation>
     </message>
@@ -338,12 +365,12 @@
         <translation>Модели</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/main.py" line="50"/>
+        <location filename="../../ui/windows/preferences/main.py" line="52"/>
         <source>Prompts</source>
         <translation>Промпты</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/main.py" line="55"/>
+        <location filename="../../ui/windows/preferences/main.py" line="57"/>
         <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="72"/>
         <source>OK</source>
         <translation>ОК</translation>
@@ -580,6 +607,46 @@
         <location filename="../../ui/widgets/prompt/manage.py" line="110"/>
         <source>Delete template “{name}”?</source>
         <translation>Удалить шаблон «{name}»?</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/main/tabs/dialogs.py" line="29"/>
+        <source>Dialog JSON</source>
+        <translation>JSON диалога</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/main/tabs/dialogs.py" line="30"/>
+        <source>Dialog XML</source>
+        <translation>XML диалога</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/main/tabs/dialogs.py" line="31"/>
+        <source>Dialog string table</source>
+        <translation>Таблица строк</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/main/tabs/dialogs.py" line="32"/>
+        <source>Dialog start record</source>
+        <translation>Запись запуска диалога</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/main/tabs/dialogs.py" line="34"/>
+        <source>Dialog generation failed.</source>
+        <translation>Не удалось сгенерировать диалог.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/main/tabs/dialogs.py" line="64"/>
+        <source>Plan</source>
+        <translation>План</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tabs/prompt/tabs/dialogs.py" line="17"/>
+        <source>Dialog plan</source>
+        <translation>Планирование диалогов</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/preferences/tabs/prompt/tabs/dialogs.py" line="24"/>
+        <source>Dialog generation</source>
+        <translation>Генерация диалогов</translation>
     </message>
 </context>
 </TS>

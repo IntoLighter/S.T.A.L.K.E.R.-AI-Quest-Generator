@@ -1,0 +1,20 @@
+<game_dialogs>
+    <dialog id="{{ dialog_id }}">
+{% for info in has_info %}
+        <has_info>{{ info }}</has_info>
+{% endfor %}
+{% for info in lacks_info %}
+        <dont_has_info>{{ info }}</dont_has_info>
+{% endfor %}
+        <phrase_list>
+{% for phrase in phrases %}
+            <phrase id="{{ loop.index0 }}">
+                <text>{{ dialog_id }}_phrase_{{ loop.index0 }}</text>
+{% for target in phrase.next_phrases %}
+                <next>{{ target }}</next>
+{% endfor %}
+            </phrase>
+{% endfor %}
+        </phrase_list>
+    </dialog>
+</game_dialogs>

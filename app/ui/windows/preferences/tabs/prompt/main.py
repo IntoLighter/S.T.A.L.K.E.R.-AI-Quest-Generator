@@ -5,6 +5,7 @@ from app.config.preferences.sections.types import Language
 from app.ui.utils.layout import get_layout_with_scroll
 from app.ui.windows.preferences.tabs.base import PreferencesTab
 from app.ui.windows.preferences.tabs.prompt.tabs.concept import ConceptTab
+from app.ui.windows.preferences.tabs.prompt.tabs.dialogs import DialogsTab
 from app.ui.windows.preferences.tabs.prompt.tabs.icon import IconTab
 from app.ui.windows.preferences.tabs.prompt.tabs.metadata import MetadataTab
 from app.utils.translation import ui
@@ -32,3 +33,12 @@ class PromptTab(PreferencesTab):
 
         self.icon_tab = IconTab(prompt_config.icon)
         self.tab_widget.addTab(self.icon_tab, ui("Icon"))
+
+        self.dialogs_tab = DialogsTab(prompt_config.dialog_plan, prompt_config.dialog)
+        self.dialogs_tab.plan_editor.set_system_text(
+            prompt_config.dialog_plan.system_for(language)
+        )
+        self.dialogs_tab.dialog_editor.set_system_text(
+            prompt_config.dialog.system_for(language)
+        )
+        self.tab_widget.addTab(self.dialogs_tab, ui("Dialogs"))

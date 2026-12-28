@@ -116,12 +116,18 @@ class QuestSaver:
         }
 
         resource_files: dict[str, str] = {}
-        if result.quest_data:
+        if quest_data := result.quest_data:
             resource_files = {
-                "task.xml": result.quest_data.task,
-                "storyline_info.xml": result.quest_data.article,
-                "info.xml": result.quest_data.infoportions,
+                "task.xml": quest_data.task,
+                "storyline_info.xml": quest_data.article,
+                "info.xml": quest_data.infoportions,
             }
+
+        for dialog in result.dialogs:
+            generation_files[f"{dialog.id}.json"] = dialog.json_text
+            resource_files[f"dialogs_{dialog.id}.xml"] = dialog.gameplay
+            resource_files[f"string_table_{dialog.id}.xml"] = dialog.strings
+            resource_files[f"dialog_start_{dialog.id}.xml"] = dialog.start_record
 
         return [
             TextFile(

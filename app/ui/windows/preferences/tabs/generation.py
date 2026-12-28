@@ -27,6 +27,11 @@ class GenerationTab(PreferencesTab):
             ui("Generate icon"),
             checked=generation_config.should_generate_icon,
         )
+        self.should_generate_dialogs_editor = add_checkbox_row(
+            layout,
+            ui("Generate dialogs"),
+            checked=generation_config.should_generate_dialogs,
+        )
         layout.addStretch()
 
     def save(self) -> None:
@@ -38,3 +43,6 @@ class GenerationTab(PreferencesTab):
             self.should_generate_metadata_editor.isChecked()
         )
         generation.should_generate_icon = self.should_generate_icon_editor.isChecked()
+        generation.should_generate_dialogs = (
+            self.should_generate_dialogs_editor.isChecked()
+        )

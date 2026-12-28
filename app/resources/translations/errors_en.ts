@@ -8,49 +8,59 @@
         <translation type="vanished">Cannot start the configurator. Text model is not set.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="207"/>
+        <location filename="../../generation/workers/base.py" line="297"/>
         <source>quest_id_generation_failed</source>
         <translation>Failed to generate quest ID. Using fallback.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="218"/>
+        <location filename="../../generation/workers/base.py" line="310"/>
         <source>text_server_connection_failed</source>
         <translation>Connection error. Check that the text generation program is running.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="223"/>
+        <location filename="../../generation/workers/base.py" line="315"/>
         <source>text_generation_failed</source>
         <translation>Text generation error. Check the generation program output.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="230"/>
+        <location filename="../../generation/workers/base.py" line="322"/>
         <source>metadata_json_invalid</source>
         <translation>Invalid quest metadata. Check the JSON, add at least one objective, and fill in the title and description for the quest and every objective.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="233"/>
+        <location filename="../../generation/workers/base.py" line="325"/>
+        <source>dialog_json_invalid</source>
+        <translation>The model returned an invalid dialog plan or dialog.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/workers/base.py" line="327"/>
         <source>image_generation_failed</source>
         <translation>Image generation error.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="250"/>
+        <location filename="../../generation/workers/base.py" line="344"/>
         <source>files_saving_failed</source>
         <translation>Errors while saving files</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="88"/>
+        <location filename="../../ui/windows/configurator/main.py" line="95"/>
         <source>generation_empty</source>
         <translation>Cannot start an empty generation.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="96"/>
+        <location filename="../../ui/windows/configurator/main.py" line="103"/>
         <source>metadata_without_concept</source>
         <translation>Cannot generate metadata without a concept.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="104"/>
+        <location filename="../../ui/windows/configurator/main.py" line="111"/>
         <source>icon_prompt_without_concept</source>
         <translation>Cannot generate an icon prompt without a concept.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/configurator/main.py" line="119"/>
+        <source>dialogs_without_context</source>
+        <translation>Provide a quest request or concept to generate dialogs.</translation>
     </message>
     <message>
         <location filename="../../ui/windows/exception/main.py" line="17"/>
@@ -59,14 +69,14 @@
     </message>
     <message>
         <location filename="../../generation/stages/base.py" line="31"/>
-        <location filename="../../generation/workers/base.py" line="202"/>
-        <location filename="../../ui/windows/configurator/main.py" line="111"/>
-        <location filename="../../ui/windows/main/widget.py" line="94"/>
+        <location filename="../../generation/workers/base.py" line="292"/>
+        <location filename="../../ui/windows/configurator/main.py" line="126"/>
+        <location filename="../../ui/windows/main/widget.py" line="98"/>
         <source>generation_text_model_not_set</source>
         <translation>Cannot start generation. Text model is not set.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/widget.py" line="101"/>
+        <location filename="../../ui/windows/main/widget.py" line="105"/>
         <source>generation_concept_disabled</source>
         <translation>Cannot start generation. Concept generation is disabled.</translation>
     </message>
@@ -94,7 +104,7 @@
         <translation>Could not connect. Check the API URL and key.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="142"/>
+        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="147"/>
         <source>text_provider_models_unavailable</source>
         <translation>Could not load models.</translation>
     </message>
@@ -134,7 +144,7 @@
         <translation>Enter the prompt text.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/main.py" line="70"/>
+        <location filename="../../ui/windows/preferences/main.py" line="72"/>
         <source>preferences_write_failed</source>
         <translation>Could not save settings. Your changes are still in this window.</translation>
     </message>

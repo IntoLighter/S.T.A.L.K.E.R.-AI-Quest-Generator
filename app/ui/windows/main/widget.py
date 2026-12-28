@@ -25,6 +25,7 @@ from app.ui.widgets.prompt.main import PromptEditor
 from app.ui.windows.exception.main import ExceptionDialog
 from app.ui.windows.main.tabs.base import GenerationTab
 from app.ui.windows.main.tabs.concept import ConceptTab
+from app.ui.windows.main.tabs.dialogs import DialogsTab
 from app.ui.windows.main.tabs.icon import IconTab
 from app.ui.windows.main.tabs.metadata import MetadataTab
 from app.utils.error import (
@@ -69,6 +70,9 @@ class MainWidget(RetranslateMixin, QWidget):
             self.tab_widget.indexOf(self.metadata_tab), ui("Metadata")
         )
         self.tab_widget.setTabText(self.tab_widget.indexOf(self.icon_tab), ui("Icon"))
+        self.tab_widget.setTabText(
+            self.tab_widget.indexOf(self.dialogs_tab), ui("Dialogs")
+        )
 
     @property
     def is_generating(self) -> bool:
@@ -147,6 +151,7 @@ class MainWidget(RetranslateMixin, QWidget):
             tab.bind_worker(worker)
 
         worker.quest_data_ready.connect(self.show_xml_encoding_notice)
+        worker.dialog_encoding_replaced.connect(self.show_dialog_xml_encoding_notice)
         worker.status_update.connect(self.status_update_signal)
         worker.error_occurred.connect(self.show_generation_error)
         worker.unknown_error_occurred.connect(self.show_generation_unknown_error)
@@ -172,13 +177,27 @@ class MainWidget(RetranslateMixin, QWidget):
         if not quest_data.has_encoding_replacements:
             return
 
-        dialog = QMessageBox(
-            QMessageBox.Icon.Information,
-            ui("Information"),
+        self.show_encoding_notice(
             ui(
                 "Characters outside Windows-1251 were replaced with '?' in "
                 "the game XML. The original text is available in the Metadata tab."
-            ),
+            )
+        )
+
+    @Slot()
+    def show_dialog_xml_encoding_notice(self) -> None:
+        self.show_encoding_notice(
+            ui(
+                "Characters outside Windows-1251 were replaced with '?' in "
+                "the dialog XML. The original text is available in the dialog JSON."
+            )
+        )
+
+    def show_encoding_notice(self, message: str) -> None:
+        dialog = QMessageBox(
+            QMessageBox.Icon.Information,
+            ui("Information"),
+            message,
             buttons=QMessageBox.StandardButton.Ok,
             parent=self,
         )
@@ -227,3 +246,6 @@ class MainWidget(RetranslateMixin, QWidget):
 
         self.icon_tab = IconTab()
         self.tab_widget.addTab(self.icon_tab, "")
+
+        self.dialogs_tab = DialogsTab()
+        self.tab_widget.addTab(self.dialogs_tab, "")

@@ -1,3 +1,4 @@
+import json
 import traceback
 from collections.abc import Callable
 from pathlib import Path
@@ -6,22 +7,32 @@ import openai
 from loguru import logger
 from PySide6.QtCore import QObject, Signal, Slot
 
+from app.config.constants.main import constants_config
 from app.config.preferences.main import PreferencesConfig
 from app.generation.engines.image.main import ImageEngine
 from app.generation.engines.text.main import TextEngine
-from app.generation.entity import GenerationResult, IconRecords, QuestData
+from app.generation.entity import DialogData, GenerationResult, IconRecords, QuestData
 from app.generation.errors import (
+    DialogParseError,
     ImageGenerationError,
     MetadataParseError,
     TextGenerationError,
 )
-from app.generation.services.building import create_quest_data
+from app.generation.services.building import create_dialog_data, create_quest_data
 from app.generation.services.saving import QuestSaver
 from app.generation.stages.concept import ConceptStage
+from app.generation.stages.dialogs import (
+    DialogPlanStage,
+    DialogStage,
+    assign_dialog_ids,
+    parse_dialog,
+    parse_dialog_plan,
+)
 from app.generation.stages.icon import IconPromptStage, IconRecordsStage
 from app.generation.stages.metadata import (
     IdStage,
     MetadataTextStage,
+    create_fallback_id,
     parse_metadata,
 )
 from app.utils.error import ErrorInfo
@@ -33,6 +44,11 @@ class BaseWorker(QObject):
     metadata_chunk_ready = Signal(str)
     metadata_ready = Signal(str)
     quest_data_ready = Signal(QuestData)
+    dialog_plan_ready = Signal(str)
+    dialogs_planned = Signal(object)
+    dialog_ready = Signal(DialogData)
+    dialog_failed = Signal(str)
+    dialog_encoding_replaced = Signal()
     icon_prompt_chunk_ready = Signal(str)
     icon_ready = Signal(IconRecords)
     status_update = Signal(str)
@@ -78,6 +94,18 @@ class BaseWorker(QObject):
             system_prompt=prompt_config.id.value,
             emit_status=self.status_update.emit,
             status_message=ui("Generating quest ID"),
+        )
+        self.dialog_plan_stage = DialogPlanStage(
+            text_engine=text_engine,
+            system_prompt=prompt_config.dialog_plan.value_for(generation_language),
+            emit_status=self.status_update.emit,
+            status_message=ui("Planning dialogs"),
+        )
+        self.dialog_stage = DialogStage(
+            text_engine=text_engine,
+            system_prompt=prompt_config.dialog.value_for(generation_language),
+            emit_status=self.status_update.emit,
+            status_message=ui("Generating dialog"),
         )
         self.icon_prompt_stage = IconPromptStage(
             text_engine=text_engine,
@@ -139,17 +167,18 @@ class BaseWorker(QObject):
         concept = result.concept or ""
 
         try:
-            result.metadata_text = self.build_metadata_text(concept)
-
-            if result.metadata_text is not None:
-                result.metadata = parse_metadata(result.metadata_text)
-
-            if result.metadata and not self._is_interrupted():
-                quest_id = self.create_quest_id(result.metadata.title)
-                result.quest_data = create_quest_data(result.metadata, quest_id)
-                self.quest_data_ready.emit(result.quest_data)
+            self.build_quest_data(concept, result)
         except Exception as e:
             self.handle_stage_exception(e)
+
+        if self._is_interrupted():
+            return result
+
+        if self.should_generate_dialogs:
+            try:
+                self.build_dialogs(concept, result)
+            except Exception as e:
+                self.handle_stage_exception(e)
 
         if self._is_interrupted():
             return result
@@ -165,6 +194,74 @@ class BaseWorker(QObject):
             self.handle_stage_exception(e)
 
         return result
+
+    def build_quest_data(self, concept: str, result: GenerationResult) -> None:
+        result.metadata_text = self.build_metadata_text(concept)
+        if result.metadata_text is None:
+            return
+
+        result.metadata = parse_metadata(result.metadata_text)
+        if self._is_interrupted():
+            return
+
+        quest_id = self.create_quest_id(result.metadata.title)
+        result.quest_data = create_quest_data(result.metadata, quest_id)
+        self.quest_data_ready.emit(result.quest_data)
+
+    @property
+    def should_generate_dialogs(self) -> bool:
+        return self.preferences_config.generation.should_generate_dialogs
+
+    def build_dialogs(self, concept: str, result: GenerationResult) -> None:
+        quest_context = concept or self.quest_prompt
+        plan = parse_dialog_plan(self.dialog_plan_stage(quest_context))
+        self.dialog_plan_ready.emit(plan.model_dump_json(indent=2))
+
+        if self._is_interrupted() or not any(
+            character.dialogs for character in plan.characters
+        ):
+            return
+
+        quest_id = (
+            result.quest_data.quest_id
+            if result.quest_data
+            else self.create_quest_id(plan.quest_title)
+        )
+        if self._is_interrupted():
+            return
+
+        planned_dialogs = assign_dialog_ids(plan, quest_id)
+        self.dialogs_planned.emit(planned_dialogs)
+        for planned in planned_dialogs:
+            if self._is_interrupted():
+                break
+
+            scene = planned.scene
+            dialog_input = {
+                "concept": quest_context,
+                "selected": {
+                    "character": planned.character_name,
+                    "title": scene.title,
+                    "purpose": scene.purpose,
+                    "availability": scene.availability,
+                    "first_speaker": scene.first_speaker,
+                },
+            }
+            try:
+                text = self.dialog_stage(json.dumps(dialog_input, ensure_ascii=False))
+                dialog = parse_dialog(text, scene.first_speaker)
+                data = create_dialog_data(planned, dialog, result.quest_data)
+            except Exception as e:
+                e.add_note(planned.id)
+                self.handle_stage_exception(e)
+                self.dialog_failed.emit(planned.id)
+                continue
+
+            result.dialogs.append(data)
+            self.dialog_ready.emit(data)
+
+        if any(dialog.has_encoding_replacements for dialog in result.dialogs):
+            self.dialog_encoding_replaced.emit()
 
     def build_concept(self) -> str | None:
         raise NotImplementedError
@@ -199,7 +296,9 @@ class BaseWorker(QObject):
         except Exception as e:
             self.handle_exception(e, err("quest_id_generation_failed"))
 
-        quest_id = self.id_stage.create_fallback(title)
+        quest_id = create_fallback_id(
+            title, constants_config.generation.quest_id_fallback
+        )
         logger.info("Using fallback quest ID")
         return quest_id
 
@@ -222,6 +321,8 @@ class BaseWorker(QObject):
                     e,
                     err("metadata_json_invalid"),
                 )
+            case DialogParseError():
+                self.handle_exception(e, err("dialog_json_invalid"))
             case ImageGenerationError():
                 self.handle_exception(e, err("image_generation_failed"), str(e))
             case _:

@@ -38,6 +38,8 @@ A synopsis of the entire course of the quest — a complete description of the p
 
 It must be possible to reconstruct the full list of objectives from the synopsis without additional information. Style — restrained, in the manner of a design script, without literary generalizations.
 
+If the request specifies dialog requirements, record them together in the synopsis. Preserve the exact number of conversations, their topics and availability, who speaks first, and which alternatives are choices within the same conversation. Copy any specified dialog ID verbatim and label it as the dialog ID.
+
 ## Goal
 One sentence: the player's final goal in the quest.
 
@@ -61,7 +63,7 @@ If at the start of the quest the player does not know about a specific object, p
 For each, specify the name of the existing location or hub, what happens in it according to the quest plot, and which minor justified hub changes are involved, if any.
 
 ## Characters
-Key NPCs: motivation, personality, attitude towards what is happening. Characters may be ambiguous and do not have to be "good" or "bad".
+Key NPCs: motivation, personality, attitude towards what is happening. Characters may be ambiguous and do not have to be "good" or "bad". Copy any specified character ID verbatim and label it as the character ID.
 
 ## Items
 Quest items, artifacts, notes and devices through which the idea of the quest is revealed. For each — a short explanation of its role in the plot.

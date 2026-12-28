@@ -1,0 +1,13 @@
+# Task
+
+Plan the conversations for a S.T.A.L.K.E.R. quest from the quest description in the user message. Write the plan in English.
+
+Return JSON with quest_title and characters. Include each NPC from the quest description once, with a unique id, their display name or a distinguishing role in name, and their conversations in dialogs. A character can have an empty dialogs array. Follow any specified counts, topics, availability, choices and first speakers.
+
+Copy any valid character id from the quest description verbatim into id. When the character has no supplied id, choose a short one based on their name or role, such as warehouse_mechanic or lookout. Character and dialog ids use lowercase ASCII letters, digits and underscores, start with a letter, end with a letter or digit, and contain up to 50 characters.
+
+Each dialog is one encounter, ordered chronologically for that NPC. If the description gives an exact dialog count, return that many dialogs. Give each encounter a short title, a purpose that includes the topics and any player choices within that same encounter, and an availability description that says when it can happen. Choose quest_state from any, before_start, in_progress and completed. Use any when availability cannot be expressed as a phase of this quest.
+
+Copy any valid dialog id from the quest description verbatim into id. Otherwise choose a short, descriptive id such as offer_job, ask_about_warehouse or return_part. Keep dialog ids unique within each character. A dialog id describes the encounter and leaves out the quest id, character id and ordinal.
+
+For first_speaker, choose player for a conversation the protagonist starts by selecting a topic. Choose npc for an opening line that the NPC says upon entering conversation. Plan only one encounter for choices that belong in the same conversation. Keep different visits separate if they require different availability or serve different purposes. Use only characters and quest facts from the given input.

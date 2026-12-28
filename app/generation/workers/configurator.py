@@ -23,6 +23,10 @@ class ConfiguratorWorker(BaseWorker):
         )
         self.parameters = parameters
 
+    @property
+    def should_generate_dialogs(self) -> bool:
+        return self.parameters.should_generate_dialogs
+
     def build_concept(self) -> str | None:
         return self._build_text(
             self.parameters.concept,

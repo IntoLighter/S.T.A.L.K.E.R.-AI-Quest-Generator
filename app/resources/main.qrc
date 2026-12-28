@@ -8,14 +8,20 @@
     </qresource>
     <qresource prefix="/prompts/en">
         <file alias="concept.txt">files/prompts/en/concept.txt</file>
+        <file alias="dialog.txt">files/prompts/en/dialog.txt</file>
+        <file alias="dialog_plan.txt">files/prompts/en/dialog_plan.txt</file>
         <file alias="metadata.txt">files/prompts/en/metadata.txt</file>
     </qresource>
     <qresource prefix="/prompts/ru">
         <file alias="concept.txt">files/prompts/ru/concept.txt</file>
+        <file alias="dialog.txt">files/prompts/ru/dialog.txt</file>
+        <file alias="dialog_plan.txt">files/prompts/ru/dialog_plan.txt</file>
         <file alias="metadata.txt">files/prompts/ru/metadata.txt</file>
     </qresource>
     <qresource prefix="/templates/quest_data">
         <file alias="article.xml.j2">files/templates/quest_data/article.xml.j2</file>
+        <file alias="dialog_strings.xml.j2">files/templates/quest_data/dialog_strings.xml.j2</file>
+        <file alias="dialogs.xml.j2">files/templates/quest_data/dialogs.xml.j2</file>
         <file alias="infoportions.xml.j2">files/templates/quest_data/infoportions.xml.j2</file>
         <file alias="task.xml.j2">files/templates/quest_data/task.xml.j2</file>
     </qresource>

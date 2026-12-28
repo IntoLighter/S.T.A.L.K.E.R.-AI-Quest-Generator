@@ -8,49 +8,59 @@
         <translation type="vanished">Невозможно запустить конфигуратор. Текстовая модель не задана.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="207"/>
+        <location filename="../../generation/workers/base.py" line="297"/>
         <source>quest_id_generation_failed</source>
         <translation>Ошибка генерации ID квеста. Используется fallback.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="218"/>
+        <location filename="../../generation/workers/base.py" line="310"/>
         <source>text_server_connection_failed</source>
         <translation>Ошибка подключения. Проверьте, запущена ли программа генерации текста.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="223"/>
+        <location filename="../../generation/workers/base.py" line="315"/>
         <source>text_generation_failed</source>
         <translation>Ошибка генерации текста. Проверьте вывод программы генерации.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="230"/>
+        <location filename="../../generation/workers/base.py" line="322"/>
         <source>metadata_json_invalid</source>
         <translation>Некорректные метаданные квеста. Проверьте JSON, добавьте хотя бы одну цель и заполните название и описание квеста и каждой цели.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="233"/>
+        <location filename="../../generation/workers/base.py" line="325"/>
+        <source>dialog_json_invalid</source>
+        <translation>Модель вернула некорректный план или диалог.</translation>
+    </message>
+    <message>
+        <location filename="../../generation/workers/base.py" line="327"/>
         <source>image_generation_failed</source>
         <translation>Возникла ошибка генерации изображения.</translation>
     </message>
     <message>
-        <location filename="../../generation/workers/base.py" line="250"/>
+        <location filename="../../generation/workers/base.py" line="344"/>
         <source>files_saving_failed</source>
         <translation>Ошибки при сохранении файлов</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="88"/>
+        <location filename="../../ui/windows/configurator/main.py" line="95"/>
         <source>generation_empty</source>
         <translation>Невозможно запустить пустую генерацию.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="96"/>
+        <location filename="../../ui/windows/configurator/main.py" line="103"/>
         <source>metadata_without_concept</source>
         <translation>Невозможно сгенерировать метаданные без концепта.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="104"/>
+        <location filename="../../ui/windows/configurator/main.py" line="111"/>
         <source>icon_prompt_without_concept</source>
         <translation>Невозможно сгенерировать промпт иконки без концепта.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/configurator/main.py" line="119"/>
+        <source>dialogs_without_context</source>
+        <translation>Для генерации диалогов укажите запрос или концепцию квеста.</translation>
     </message>
     <message>
         <location filename="../../ui/windows/exception/main.py" line="17"/>
@@ -59,14 +69,14 @@
     </message>
     <message>
         <location filename="../../generation/stages/base.py" line="31"/>
-        <location filename="../../generation/workers/base.py" line="202"/>
-        <location filename="../../ui/windows/configurator/main.py" line="111"/>
-        <location filename="../../ui/windows/main/widget.py" line="94"/>
+        <location filename="../../generation/workers/base.py" line="292"/>
+        <location filename="../../ui/windows/configurator/main.py" line="126"/>
+        <location filename="../../ui/windows/main/widget.py" line="98"/>
         <source>generation_text_model_not_set</source>
         <translation>Невозможно запустить генерацию. Текстовая модель не задана.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/widget.py" line="101"/>
+        <location filename="../../ui/windows/main/widget.py" line="105"/>
         <source>generation_concept_disabled</source>
         <translation>Невозможно запустить генерацию. Отключена генерация концепта.</translation>
     </message>
@@ -94,7 +104,7 @@
         <translation>Не удалось подключиться. Проверьте адрес API и ключ.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="142"/>
+        <location filename="../../ui/windows/preferences/tabs/model/main.py" line="147"/>
         <source>text_provider_models_unavailable</source>
         <translation>Не удалось загрузить модели.</translation>
     </message>
@@ -134,7 +144,7 @@
         <translation>Введите текст промпта.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/main.py" line="70"/>
+        <location filename="../../ui/windows/preferences/main.py" line="72"/>
         <source>preferences_write_failed</source>
         <translation>Не удалось сохранить настройки. Изменения остались в этом окне.</translation>
     </message>

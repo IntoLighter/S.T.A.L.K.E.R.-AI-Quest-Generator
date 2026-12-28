@@ -16,3 +16,11 @@ class PromptConfig(CodeDefaultSectionMixin, BaseModel):
     )
     id: TextOption = TextOption(system=constants_config.resources.default_id_prompt)
     icon: TextOption = TextOption(system=constants_config.resources.default_icon_prompt)
+    dialog_plan: LocalizedPromptOption = LocalizedPromptOption(
+        system=constants_config.resources.dialog_plan_prompt_en,
+        system_ru=constants_config.resources.dialog_plan_prompt_ru,
+    )
+    dialog: LocalizedPromptOption = LocalizedPromptOption(
+        system=constants_config.resources.dialog_prompt_en,
+        system_ru=constants_config.resources.dialog_prompt_ru,
+    )

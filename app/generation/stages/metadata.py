@@ -74,30 +74,31 @@ class IdStage(TextGenerationStage):
     def _generate(self, title: str, /) -> str:
         quest_id = super()._generate(title).strip()
 
-        if not self._is_valid(quest_id):
+        if not is_valid_id(quest_id):
             msg = f"Invalid quest ID: {quest_id!r}"
             raise InvalidQuestIdError(msg)
 
         return quest_id
 
-    def _is_valid(self, quest_id: str) -> bool:
-        return (
-            len(quest_id) <= constants_config.generation.quest_id_max_length
-            and ID_PATTERN.fullmatch(quest_id) is not None
-        )
 
-    def create_fallback(self, title: str) -> str:
-        max_length = constants_config.generation.quest_id_max_length
-        fallback = constants_config.generation.quest_id_fallback
+def is_valid_id(value: str) -> bool:
+    return (
+        len(value) <= constants_config.generation.quest_id_max_length
+        and ID_PATTERN.fullmatch(value) is not None
+    )
 
-        transliterated = title.lower().translate(TRANSLITERATION)
-        quest_id = re.sub(r"[^a-z0-9]+", "_", transliterated).strip("_")
-        quest_id = quest_id[:max_length].rstrip("_")
 
-        if not quest_id:
-            return fallback
+def create_fallback_id(title: str, fallback: str) -> str:
+    max_length = constants_config.generation.quest_id_max_length
 
-        if not quest_id[0].isalpha():
-            quest_id = f"{fallback}_{quest_id}"[:max_length].rstrip("_")
+    transliterated = title.lower().translate(TRANSLITERATION)
+    slug = re.sub(r"[^a-z0-9]+", "_", transliterated).strip("_")
+    slug = slug[:max_length].rstrip("_")
 
-        return quest_id
+    if not slug:
+        return fallback
+
+    if not slug[0].isalpha():
+        slug = f"{fallback}_{slug}"[:max_length].rstrip("_")
+
+    return slug
