@@ -1,6 +1,6 @@
 <string_table>
 {% for phrase in phrases %}
-    <string id="{{ dialog_id }}_phrase_{{ loop.index0 }}">
+    <string id="{{ dialog_id }}_{{ phrase.id }}">
         <text>{{ phrase.text }}</text>
     </string>
 {% endfor %}

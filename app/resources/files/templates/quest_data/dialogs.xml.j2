@@ -8,8 +8,8 @@
 {% endfor %}
         <phrase_list>
 {% for phrase in phrases %}
-            <phrase id="{{ loop.index0 }}">
-                <text>{{ dialog_id }}_phrase_{{ loop.index0 }}</text>
+            <phrase id="{{ phrase.id }}">
+                <text>{{ dialog_id }}_{{ phrase.id }}</text>
 {% for target in phrase.next_phrases %}
                 <next>{{ target }}</next>
 {% endfor %}

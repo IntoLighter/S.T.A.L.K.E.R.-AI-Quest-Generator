@@ -1,7 +1,7 @@
 from PySide6.QtCore import Slot
 
 from app.config.constants.main import constants_config
-from app.generation.entity import QuestData
+from app.generation.entities.metadata import QuestData
 from app.generation.workers.base import BaseWorker
 from app.ui.windows.main.tabs.base import GenerationTab
 from app.utils.translation import ui
@@ -35,7 +35,7 @@ class MetadataTab(GenerationTab):
 
     def bind_worker(self, worker: BaseWorker) -> None:
         worker.metadata_chunk_ready.connect(self.show_metadata_chunk)
-        worker.metadata_ready.connect(self.update_metadata)
+        worker.metadata_preview_replaced.connect(self.replace_metadata_preview)
         worker.quest_data_ready.connect(self.show_quest_data)
 
     @Slot(str)
@@ -43,8 +43,8 @@ class MetadataTab(GenerationTab):
         self.append_chunk(self.metadata_editor, chunk)
 
     @Slot(str)
-    def update_metadata(self, metadata: str) -> None:
-        self.metadata_editor.setPlainText(metadata)
+    def replace_metadata_preview(self, text: str) -> None:
+        self.metadata_editor.setPlainText(text)
 
     @Slot(QuestData)
     def show_quest_data(self, quest_data: QuestData) -> None:

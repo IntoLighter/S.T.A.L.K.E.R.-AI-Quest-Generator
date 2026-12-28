@@ -17,7 +17,8 @@ from app.config.prompt_templates.repository import PromptTemplateRepository
 from app.generation.engines.image.factory import create_image_engine
 from app.generation.engines.text.factory import create_text_engine
 from app.generation.engines.text.main import TextEngine
-from app.generation.entity import ConfiguratorParameters, QuestData
+from app.generation.entities.configurator import ConfiguratorParameters
+from app.generation.entities.metadata import QuestData
 from app.generation.workers.base import BaseWorker
 from app.generation.workers.configurator import ConfiguratorWorker
 from app.generation.workers.normal import NormalWorker
@@ -29,7 +30,7 @@ from app.ui.windows.exception.main import ExceptionDialog
 from app.ui.windows.main.banner import WorkspaceBanner
 from app.ui.windows.main.tabs.base import GenerationTab
 from app.ui.windows.main.tabs.concept import ConceptTab
-from app.ui.windows.main.tabs.dialogs import DialogsTab
+from app.ui.windows.main.tabs.dialogs.main import DialogsTab
 from app.ui.windows.main.tabs.icon import IconTab
 from app.ui.windows.main.tabs.metadata import MetadataTab
 from app.utils.error import (

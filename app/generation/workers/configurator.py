@@ -1,7 +1,9 @@
 from app.config.preferences.main import PreferencesConfig
 from app.generation.engines.image.main import ImageEngine
 from app.generation.engines.text.main import TextEngine
-from app.generation.entity import ConfiguratorParameters, IconRecords
+from app.generation.entities.configurator import ConfiguratorParameters
+from app.generation.entities.icon import IconRecords
+from app.generation.entities.result import GenerationResult
 from app.generation.stages.base import TextStreamingStage
 from app.generation.workers.base import BaseWorker
 
@@ -35,13 +37,15 @@ class ConfiguratorWorker(BaseWorker):
             should_generate=self.parameters.should_generate_concept,
         )
 
-    def build_metadata_text(self, concept: str) -> str | None:
-        return self._build_text(
-            self.parameters.metadata,
-            self.metadata_text_stage,
-            concept,
-            should_generate=self.parameters.should_generate_metadata,
-        )
+    def build_metadata(self, concept: str, result: GenerationResult) -> None:
+        if self.parameters.metadata:
+            self.metadata_chunk_ready.emit(self.parameters.metadata)
+            result.metadata_text = self.parameters.metadata
+            result.metadata = self.metadata_text_stage.parse_and_format(
+                result.metadata_text
+            )
+        elif self.parameters.should_generate_metadata:
+            self._generate_metadata(concept, result)
 
     def build_icon_prompt(self, concept: str) -> str | None:
         return self._build_text(

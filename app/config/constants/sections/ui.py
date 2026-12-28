@@ -21,6 +21,8 @@ class UIConfig(BaseModel):
     editor_size: EditorSize = EditorSize(stretch=1)
     concept_editor_size: EditorSize = EditorSize(stretch=4)
     metadata_editor_size: EditorSize = EditorSize(stretch=2)
+    dialog_editor_size: EditorSize = EditorSize(stretch=3)
+    dialog_strings_editor_size: EditorSize = EditorSize(stretch=2)
     id_editor_size: EditorSize = EditorSize(stretch=2)
     icon_prompt_editor_size: EditorSize = EditorSize(stretch=2)
     icon_workflow_editor_size: EditorSize = EditorSize(stretch=4)

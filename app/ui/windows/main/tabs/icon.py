@@ -3,7 +3,7 @@ from PySide6.QtGui import QPixmap, QResizeEvent
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QSizePolicy, QVBoxLayout
 
 from app.config.constants.main import constants_config
-from app.generation.entity import IconRecords
+from app.generation.entities.icon import IconRecords
 from app.generation.workers.base import BaseWorker
 from app.ui.utils.image import get_pixmap
 from app.ui.windows.main.tabs.base import GenerationTab

@@ -1,47 +1,12 @@
 from PySide6.QtCore import Slot
-from PySide6.QtWidgets import QLineEdit, QPlainTextEdit, QTabWidget
+from PySide6.QtWidgets import QPlainTextEdit, QTabWidget
 
 from app.config.constants.main import constants_config
-from app.generation.entity import DialogData, PlannedDialog
+from app.generation.entities.dialogs import DialogData, PlannedDialog
 from app.generation.workers.base import BaseWorker
 from app.ui.windows.main.tabs.base import GenerationTab
+from app.ui.windows.main.tabs.dialogs.preview import DialogPreview
 from app.utils.translation import ui
-
-
-class DialogPreview(GenerationTab):
-    def __init__(self) -> None:
-        super().__init__(scrollable=True)
-        size = constants_config.ui.editor_size
-        self.json_label, self.json_editor = self.create_plain_text_editor(size)
-        self.dialog_label, self.dialog_editor = self.create_plain_text_editor(size)
-        self.strings_label, self.strings_editor = self.create_plain_text_editor(size)
-
-        self.start_label = self.add_field_label(self.main_layout)
-
-        self.start_editor = QLineEdit()
-        self.start_editor.setReadOnly(True)
-        self.main_layout.addWidget(self.start_editor)
-
-        self.failed = False
-        self.retranslate_ui()
-
-    def retranslate_ui(self) -> None:
-        self.json_label.setText(ui("Dialog JSON"))
-        self.dialog_label.setText(ui("Dialog XML"))
-        self.strings_label.setText(ui("Dialog string table"))
-        self.start_label.setText(ui("Dialog start record"))
-        if self.failed:
-            self.json_editor.setPlaceholderText(ui("Dialog generation failed."))
-
-    def set_dialog(self, data: DialogData) -> None:
-        self.json_editor.setPlainText(data.json_text)
-        self.dialog_editor.setPlainText(data.gameplay)
-        self.strings_editor.setPlainText(data.strings)
-        self.start_editor.setText(data.start_record)
-
-    def show_failure(self) -> None:
-        self.failed = True
-        self.retranslate_ui()
 
 
 class DialogsTab(GenerationTab):
@@ -62,14 +27,21 @@ class DialogsTab(GenerationTab):
         self.tabs.setTabText(0, ui("Plan"))
 
     def bind_worker(self, worker: BaseWorker) -> None:
-        worker.dialog_plan_ready.connect(self.show_plan)
+        worker.dialog_plan_chunk_ready.connect(self.show_plan_chunk)
+        worker.dialog_plan_preview_replaced.connect(self.replace_plan_preview)
         worker.dialogs_planned.connect(self.show_planned_dialogs)
+        worker.dialog_chunk_ready.connect(self.show_dialog_chunk)
+        worker.dialog_preview_replaced.connect(self.replace_dialog_preview)
         worker.dialog_ready.connect(self.show_dialog)
         worker.dialog_failed.connect(self.show_failure)
 
     @Slot(str)
-    def show_plan(self, plan_text: str) -> None:
-        self.plan_editor.setPlainText(plan_text)
+    def show_plan_chunk(self, chunk: str) -> None:
+        self.append_chunk(self.plan_editor, chunk)
+
+    @Slot(str)
+    def replace_plan_preview(self, text: str) -> None:
+        self.plan_editor.setPlainText(text)
 
     @Slot(object)
     def show_planned_dialogs(self, planned_dialogs: list[PlannedDialog]) -> None:
@@ -78,14 +50,22 @@ class DialogsTab(GenerationTab):
             if planned.character_id not in tabs_by_character:
                 tabs = QTabWidget()
                 tabs_by_character[planned.character_id] = tabs
-                self.tabs.addTab(tabs, planned.character_name)
+                self.tabs.addTab(tabs, planned.character_name.replace("&", "&&"))
 
-            preview = DialogPreview()
+            preview = DialogPreview(planned)
             self.previews[planned.id] = preview
             tabs = tabs_by_character[planned.character_id]
             title = planned.scene.title
             index = tabs.addTab(preview, title.replace("&", "&&"))
             tabs.setTabToolTip(index, title)
+
+    @Slot(str, str)
+    def show_dialog_chunk(self, dialog_id: str, chunk: str) -> None:
+        self.previews[dialog_id].show_json_chunk(chunk)
+
+    @Slot(str, str)
+    def replace_dialog_preview(self, dialog_id: str, text: str) -> None:
+        self.previews[dialog_id].json_editor.setPlainText(text)
 
     @Slot(DialogData)
     def show_dialog(self, data: DialogData) -> None:

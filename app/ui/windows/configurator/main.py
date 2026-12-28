@@ -8,7 +8,7 @@ from PySide6.QtWidgets import (
 from app.config.constants.main import constants_config
 from app.config.preferences.main import PreferencesConfig
 from app.config.prompt_templates.repository import PromptTemplateRepository
-from app.generation.entity import ConfiguratorParameters
+from app.generation.entities.configurator import ConfiguratorParameters
 from app.ui.dialog import BaseDialog
 from app.ui.utils.layout import (
     add_checkbox_row,
@@ -116,11 +116,9 @@ class ConfiguratorDialog(BaseDialog):
             return
 
         if parameters.should_generate_dialogs and not (
-            parameters.should_generate_concept
-            or parameters.concept
-            or parameters.prompt
+            parameters.should_generate_concept or parameters.concept
         ):
-            show_generation_start_error(self, err("dialogs_without_context"))
+            show_generation_start_error(self, err("dialogs_without_concept"))
             return
 
         if (

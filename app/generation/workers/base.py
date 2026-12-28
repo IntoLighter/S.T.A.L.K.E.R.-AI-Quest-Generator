@@ -1,6 +1,7 @@
 import json
 import traceback
 from collections.abc import Callable
+from functools import partial
 from pathlib import Path
 
 import openai
@@ -11,9 +12,14 @@ from app.config.constants.main import constants_config
 from app.config.preferences.main import PreferencesConfig
 from app.generation.engines.image.main import ImageEngine
 from app.generation.engines.text.main import TextEngine
-from app.generation.entity import DialogData, GenerationResult, IconRecords, QuestData
+from app.generation.entities.dialogs import Dialog, DialogData, DialogPlan
+from app.generation.entities.icon import IconRecords
+from app.generation.entities.metadata import Metadata, QuestData
+from app.generation.entities.result import GenerationResult
 from app.generation.errors import (
     DialogParseError,
+    DialogPlanParseError,
+    GenerationValidationError,
     ImageGenerationError,
     MetadataParseError,
     TextGenerationError,
@@ -24,17 +30,11 @@ from app.generation.stages.concept import ConceptStage
 from app.generation.stages.dialogs import (
     DialogPlanStage,
     DialogStage,
-    assign_dialog_ids,
-    parse_dialog,
-    parse_dialog_plan,
+    build_planned_dialogs,
 )
 from app.generation.stages.icon import IconPromptStage, IconRecordsStage
-from app.generation.stages.metadata import (
-    IdStage,
-    MetadataTextStage,
-    create_fallback_id,
-    parse_metadata,
-)
+from app.generation.stages.metadata import IdStage, MetadataTextStage
+from app.generation.utils.id import create_fallback_id
 from app.utils.error import ErrorInfo
 from app.utils.translation import err, ui
 
@@ -42,15 +42,18 @@ from app.utils.translation import err, ui
 class BaseWorker(QObject):
     concept_chunk_ready = Signal(str)
     metadata_chunk_ready = Signal(str)
-    metadata_ready = Signal(str)
+    metadata_preview_replaced = Signal(str)
     quest_data_ready = Signal(QuestData)
-    dialog_plan_ready = Signal(str)
+    icon_prompt_chunk_ready = Signal(str)
+    icon_ready = Signal(IconRecords)
+    dialog_plan_chunk_ready = Signal(str)
+    dialog_plan_preview_replaced = Signal(str)
     dialogs_planned = Signal(object)
+    dialog_chunk_ready = Signal(str, str)
+    dialog_preview_replaced = Signal(str, str)
     dialog_ready = Signal(DialogData)
     dialog_failed = Signal(str)
     dialog_encoding_replaced = Signal()
-    icon_prompt_chunk_ready = Signal(str)
-    icon_ready = Signal(IconRecords)
     status_update = Signal(str)
     error_occurred = Signal(ErrorInfo)
     unknown_error_occurred = Signal(str)
@@ -85,27 +88,20 @@ class BaseWorker(QObject):
             text_engine=text_engine,
             system_prompt=prompt_config.metadata.value_for(generation_language),
             emit_chunk=self.metadata_chunk_ready.emit,
-            emit_metadata_ready=self.metadata_ready.emit,
             emit_status=self.status_update.emit,
             status_message=ui("Generating metadata"),
+            emit_formatted=self.metadata_preview_replaced.emit,
+            schema=Metadata,
+            parse_error=MetadataParseError,
+            validation_retries=self.preferences_config.generation.validation_retries,
+            is_interrupted=self._is_interrupted,
+            on_retry=self.show_validation_error,
         )
         self.id_stage = IdStage(
             text_engine=text_engine,
             system_prompt=prompt_config.id.value,
             emit_status=self.status_update.emit,
             status_message=ui("Generating quest ID"),
-        )
-        self.dialog_plan_stage = DialogPlanStage(
-            text_engine=text_engine,
-            system_prompt=prompt_config.dialog_plan.value_for(generation_language),
-            emit_status=self.status_update.emit,
-            status_message=ui("Planning dialogs"),
-        )
-        self.dialog_stage = DialogStage(
-            text_engine=text_engine,
-            system_prompt=prompt_config.dialog.value_for(generation_language),
-            emit_status=self.status_update.emit,
-            status_message=ui("Generating dialog"),
         )
         self.icon_prompt_stage = IconPromptStage(
             text_engine=text_engine,
@@ -119,6 +115,19 @@ class BaseWorker(QObject):
             emit_status=self.status_update.emit,
             emit_icon_ready=self.icon_ready.emit,
             status_message=ui("Generating icon"),
+        )
+        self.dialog_plan_stage = DialogPlanStage(
+            text_engine=text_engine,
+            system_prompt=prompt_config.dialog_plan.value_for(generation_language),
+            emit_chunk=self.dialog_plan_chunk_ready.emit,
+            emit_status=self.status_update.emit,
+            status_message=ui("Planning dialogs"),
+            emit_formatted=self.dialog_plan_preview_replaced.emit,
+            schema=DialogPlan,
+            parse_error=DialogPlanParseError,
+            validation_retries=self.preferences_config.generation.validation_retries,
+            is_interrupted=self._is_interrupted,
+            on_retry=self.show_validation_error,
         )
 
     def request_interruption(self) -> None:
@@ -174,15 +183,6 @@ class BaseWorker(QObject):
         if self._is_interrupted():
             return result
 
-        if self.should_generate_dialogs:
-            try:
-                self.build_dialogs(concept, result)
-            except Exception as e:
-                self.handle_stage_exception(e)
-
-        if self._is_interrupted():
-            return result
-
         try:
             result.icon_prompt = self.build_icon_prompt(concept)
 
@@ -193,29 +193,44 @@ class BaseWorker(QObject):
         except Exception as e:
             self.handle_stage_exception(e)
 
+        if self._is_interrupted():
+            return result
+
+        if self.should_generate_dialogs:
+            try:
+                self.build_dialogs(concept, result)
+            except Exception as e:
+                self.handle_stage_exception(e)
+
         return result
 
     def build_quest_data(self, concept: str, result: GenerationResult) -> None:
-        result.metadata_text = self.build_metadata_text(concept)
-        if result.metadata_text is None:
-            return
-
-        result.metadata = parse_metadata(result.metadata_text)
-        if self._is_interrupted():
+        self.build_metadata(concept, result)
+        if result.metadata is None or self._is_interrupted():
             return
 
         quest_id = self.create_quest_id(result.metadata.title)
         result.quest_data = create_quest_data(result.metadata, quest_id)
         self.quest_data_ready.emit(result.quest_data)
 
+    def _generate_metadata(self, concept: str, result: GenerationResult) -> None:
+        try:
+            result.metadata_text, result.metadata = (
+                self.metadata_text_stage.generate_json(concept)
+            )
+        except MetadataParseError as error:
+            result.metadata_text = error.text
+            raise
+
     @property
     def should_generate_dialogs(self) -> bool:
-        return self.preferences_config.generation.should_generate_dialogs
+        raise NotImplementedError
 
     def build_dialogs(self, concept: str, result: GenerationResult) -> None:
-        quest_context = concept or self.quest_prompt
-        plan = parse_dialog_plan(self.dialog_plan_stage(quest_context))
-        self.dialog_plan_ready.emit(plan.model_dump_json(indent=2))
+        if not concept.strip():
+            raise TextGenerationError(err("dialogs_without_concept"))
+
+        _, plan = self.dialog_plan_stage.generate_json(concept)
 
         if self._is_interrupted() or not any(
             character.dialogs for character in plan.characters
@@ -230,15 +245,19 @@ class BaseWorker(QObject):
         if self._is_interrupted():
             return
 
-        planned_dialogs = assign_dialog_ids(plan, quest_id)
+        planned_dialogs = build_planned_dialogs(plan, quest_id)
         self.dialogs_planned.emit(planned_dialogs)
+
+        dialog_prompt = self.preferences_config.prompt.dialog.value_for(
+            self.preferences_config.general.generation_language
+        )
         for planned in planned_dialogs:
             if self._is_interrupted():
                 break
 
             scene = planned.scene
             dialog_input = {
-                "concept": quest_context,
+                "concept": concept,
                 "selected": {
                     "character": planned.character_name,
                     "title": scene.title,
@@ -248,9 +267,28 @@ class BaseWorker(QObject):
                 },
             }
             try:
-                text = self.dialog_stage(json.dumps(dialog_input, ensure_ascii=False))
-                dialog = parse_dialog(text, scene.first_speaker)
-                data = create_dialog_data(planned, dialog, result.quest_data)
+                dialog_stage = DialogStage(
+                    text_engine=self.text_engine,
+                    system_prompt=dialog_prompt,
+                    emit_chunk=partial(self.dialog_chunk_ready.emit, planned.id),
+                    emit_status=self.status_update.emit,
+                    status_message=ui("Generating dialog"),
+                    emit_formatted=partial(
+                        self.dialog_preview_replaced.emit, planned.id
+                    ),
+                    schema=Dialog,
+                    parse_error=DialogParseError,
+                    validation_retries=self.preferences_config.generation.validation_retries,
+                    is_interrupted=self._is_interrupted,
+                    on_retry=partial(self.show_validation_error, dialog_id=planned.id),
+                )
+                text, dialog = dialog_stage.generate_json(
+                    json.dumps(dialog_input, ensure_ascii=False),
+                    context={"first_speaker": scene.first_speaker},
+                )
+                data = create_dialog_data(
+                    planned, dialog, result.quest_data, json_text=text
+                )
             except Exception as e:
                 e.add_note(planned.id)
                 self.handle_stage_exception(e)
@@ -266,7 +304,7 @@ class BaseWorker(QObject):
     def build_concept(self) -> str | None:
         raise NotImplementedError
 
-    def build_metadata_text(self, concept: str) -> str | None:
+    def build_metadata(self, concept: str, result: GenerationResult) -> None:
         raise NotImplementedError
 
     def build_icon_prompt(self, concept: str) -> str | None:
@@ -316,17 +354,39 @@ class BaseWorker(QObject):
                 )
             case TextGenerationError():
                 self.handle_exception(e, str(e))
-            case MetadataParseError():
-                self.handle_exception(
-                    e,
-                    err("metadata_json_invalid"),
-                )
-            case DialogParseError():
-                self.handle_exception(e, err("dialog_json_invalid"))
+            case GenerationValidationError():
+                self.show_validation_error(e)
             case ImageGenerationError():
                 self.handle_exception(e, err("image_generation_failed"), str(e))
             case _:
                 self.handle_unknown_exception(e)
+
+    def show_validation_error(
+        self,
+        error: GenerationValidationError,
+        retry: int = 0,
+        limit: int = 0,
+        **notes: str,
+    ) -> None:
+        match error:
+            case MetadataParseError():
+                message = err("metadata_json_invalid")
+            case DialogPlanParseError():
+                message = err("dialog_plan_json_invalid")
+            case DialogParseError():
+                message = err("dialog_json_invalid")
+            case _:
+                self.handle_unknown_exception(error)
+                return
+
+        for name, value in notes.items():
+            error.add_note(f"{name}={value}")
+
+        if retry:
+            notice = err("json_validation_retry").format(retry=retry, limit=limit)
+            message = f"{message}\n\n{notice}"
+
+        self.handle_exception(error, message)
 
     def handle_exception(
         self, e: Exception, msg: str, details: str | None = None

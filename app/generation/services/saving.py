@@ -1,3 +1,4 @@
+from collections.abc import Iterator
 from dataclasses import dataclass
 from os import linesep
 from pathlib import Path
@@ -7,7 +8,7 @@ from loguru import logger
 from PySide6.QtCore import QIODevice, QSaveFile
 
 from app.config.constants.main import constants_config
-from app.generation.entity import GenerationResult
+from app.generation.entities.result import GenerationResult
 from app.utils.path import (
     get_unique_counter_name_path,
     get_unique_name_path,
@@ -90,6 +91,9 @@ class QuestSaver:
 
         self.save_icon_records(result, paths)
 
+        for file in self.collect_dialog_files(result, paths):
+            self.save_text_file(file)
+
         return self.errors
 
     def create_quest_path(self, result: GenerationResult) -> Path:
@@ -123,12 +127,6 @@ class QuestSaver:
                 "info.xml": quest_data.infoportions,
             }
 
-        for dialog in result.dialogs:
-            generation_files[f"{dialog.id}.json"] = dialog.json_text
-            resource_files[f"dialogs_{dialog.id}.xml"] = dialog.gameplay
-            resource_files[f"string_table_{dialog.id}.xml"] = dialog.strings
-            resource_files[f"dialog_start_{dialog.id}.xml"] = dialog.start_record
-
         return [
             TextFile(
                 paths.quest / "prompt.txt", self.quest_prompt, generation_encoding
@@ -143,6 +141,29 @@ class QuestSaver:
                 for name, content in resource_files.items()
             ),
         ]
+
+    def collect_dialog_files(
+        self, result: GenerationResult, paths: QuestPaths
+    ) -> Iterator[TextFile]:
+        generation_encoding = constants_config.generation.generation_encoding
+        game_encoding = constants_config.generation.game_encoding
+
+        for dialog in result.dialogs:
+            if dialog.json_text:
+                yield TextFile(
+                    paths.generation / f"{dialog.id}.json",
+                    dialog.json_text,
+                    generation_encoding,
+                )
+
+            resource_files = {
+                f"dialogs_{dialog.id}.xml": dialog.gameplay,
+                f"string_table_{dialog.id}.xml": dialog.strings,
+                f"dialog_start_{dialog.id}.xml": dialog.start_record,
+            }
+            for name, content in resource_files.items():
+                if content:
+                    yield TextFile(paths.resource / name, content, game_encoding)
 
     def save_text_file(self, file: TextFile) -> None:
         try:

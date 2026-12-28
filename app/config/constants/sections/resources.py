@@ -8,12 +8,12 @@ class ResourcesConfig(BaseModel):
     default_concept_prompt_ru: str = read_resource(":/prompts/ru/concept.txt")
     default_metadata_prompt_en: str = read_resource(":/prompts/en/metadata.txt")
     default_metadata_prompt_ru: str = read_resource(":/prompts/ru/metadata.txt")
+    default_id_prompt: str = read_resource(":/prompts/id.txt")
+    default_icon_prompt: str = read_resource(":/prompts/icon.txt")
     dialog_plan_prompt_en: str = read_resource(":/prompts/en/dialog_plan.txt")
     dialog_plan_prompt_ru: str = read_resource(":/prompts/ru/dialog_plan.txt")
     dialog_prompt_en: str = read_resource(":/prompts/en/dialog.txt")
     dialog_prompt_ru: str = read_resource(":/prompts/ru/dialog.txt")
-    default_id_prompt: str = read_resource(":/prompts/id.txt")
-    default_icon_prompt: str = read_resource(":/prompts/icon.txt")
 
     icon_path: str = ":/icon.ico"
 

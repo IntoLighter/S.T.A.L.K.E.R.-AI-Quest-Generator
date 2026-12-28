@@ -22,13 +22,11 @@ Do not add facts, locations, characters or items that are not in the concept.
 
 Write the quest description and the objective descriptions in English, strictly in the first person singular, like a stalker's notes in a PDA: restrained, to the point, without literary generalizations. Use official names from the English versions of the games.
 
-Use plain text only: no markdown, emoji, line breaks or decorative symbols. The only allowed typographic symbols are straight quotes, «», — and …
+Use plain text in field values without Markdown, emoji, line breaks or decorative symbols. The only allowed typographic symbols are straight quotes, «», — and …
 
 # Response format
 
-Return the result strictly as JSON.
-
-Return ONLY the JSON, without Markdown markup, without ``` characters, without explanations.
+Return only JSON without Markdown or explanations. Indent with two spaces per level. Put each object field and each item in a non-empty array on its own line. Keep empty objects and arrays on one line.
 
 The JSON must contain only the following fields (keys always in English):
 - title — the quest title
@@ -40,4 +38,13 @@ The objectives field is an array. Each element of the array must contain:
 - description — the objective description
 
 Example:
-{"title": "Silent Signal", "description": "A Duty patrol went silent near the Agroprom tunnels three days ago. Their commander wants to know what happened, and I could use the reward.", "objectives": [{"title": "Retrieve the patrol's radio log", "description": "The last transmission came from the collector entrance. I should expect bloodsuckers in the tunnels."}]}
+{
+  "title": "Silent Signal",
+  "description": "A Duty patrol went silent near the Agroprom tunnels three days ago. Their commander wants to know what happened, and I could use the reward.",
+  "objectives": [
+    {
+      "title": "Retrieve the patrol's radio log",
+      "description": "The last transmission came from the collector entrance. I should expect bloodsuckers in the tunnels."
+    }
+  ]
+}

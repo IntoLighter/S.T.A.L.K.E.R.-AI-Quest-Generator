@@ -6,11 +6,21 @@ class ImageGenerationError(Exception):
     pass
 
 
-class MetadataParseError(Exception):
+class GenerationValidationError(Exception):
+    def __init__(self, error: ValueError, text: str) -> None:
+        super().__init__(error)
+        self.text = text
+
+
+class MetadataParseError(GenerationValidationError):
     pass
 
 
-class DialogParseError(Exception):
+class DialogPlanParseError(GenerationValidationError):
+    pass
+
+
+class DialogParseError(GenerationValidationError):
     pass
 
 

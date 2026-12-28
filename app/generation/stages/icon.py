@@ -4,7 +4,7 @@ from PIL import ImageOps
 
 from app.config.constants.main import constants_config
 from app.generation.engines.image.main import ImageEngine
-from app.generation.entity import IconRecords
+from app.generation.entities.icon import IconRecords
 from app.generation.stages.base import TextStreamingStage
 from app.utils.logging import log_execution
 

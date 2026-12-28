@@ -4,4 +4,6 @@ Write exactly the selected conversation for a S.T.A.L.K.E.R. quest in English. T
 
 Return JSON with npc_opening and replies. Each exchange in replies has player_line, npc_line and replies. After an NPC line, the player can choose one of the exchanges listed in replies. Each choice has its own NPC answer and any further player choices. An empty replies array ends the conversation.
 
+Return only JSON without Markdown or explanations. Indent with two spaces per level. Put each object field and each item in a non-empty array on its own line. Keep empty objects and arrays on one line.
+
 When first_speaker is player, set npc_opening to "" and put exactly one opening exchange in the top-level replies array. Put player choices after the NPC's response. When first_speaker is npc, put the NPC's initial spoken line in npc_opening and put the player's possible replies in the top-level array. Use empty replies to end a branch. Include each choice requested for this conversation as a separate option after the appropriate NPC line. Keep each spoken line concise, on one line and free of speaker labels or stage directions.
