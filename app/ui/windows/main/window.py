@@ -52,10 +52,7 @@ class MainWindow(RetranslateMixin, QMainWindow):
         self.main_widget.generation_completed.connect(self.on_generation_completed)
         self.setCentralWidget(self.main_widget)
 
-        self.status_label = QLabel()
-        self.status_label.setContentsMargins(20, 0, 0, 0)
         self.statusBar().setMinimumHeight(26)
-        self.statusBar().addWidget(self.status_label)
 
         version_label = QLabel(f"v{constants_config.app.version}")
         version_label.setObjectName("statusVersion")
@@ -179,7 +176,8 @@ class MainWindow(RetranslateMixin, QMainWindow):
 
     @Slot(str)
     def show_status(self, status: str) -> None:
-        self.status_label.setText(status)
+        if not self.close_requested:
+            self.statusBar().showMessage(status)
 
     def get_about(self) -> QAction:
         about_action = QAction(self)
