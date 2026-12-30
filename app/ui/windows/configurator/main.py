@@ -9,7 +9,7 @@ from app.config.constants.main import constants_config
 from app.config.preferences.main import PreferencesConfig
 from app.config.prompt_templates.repository import PromptTemplateRepository
 from app.generation.entities.configurator import ConfiguratorParameters
-from app.ui.dialog import BaseDialog
+from app.ui.dialog import AcceptCancelDialog
 from app.ui.utils.layout import (
     add_checkbox_row,
     add_text_editor,
@@ -20,7 +20,7 @@ from app.ui.widgets.prompt.main import PromptEditor
 from app.utils.translation import err, ui
 
 
-class ConfiguratorDialog(BaseDialog):
+class ConfiguratorDialog(AcceptCancelDialog):
     def __init__(
         self,
         parent: QWidget,
@@ -85,7 +85,7 @@ class ConfiguratorDialog(BaseDialog):
             checked=generation.should_generate_dialogs,
         )
 
-        self.add_close_buttons(layout, ui("Generate"))
+        self.add_accept_cancel_buttons(layout, ui("Generate"))
 
     def accept(self) -> None:
         parameters = self.parameters

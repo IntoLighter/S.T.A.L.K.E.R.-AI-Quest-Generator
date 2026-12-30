@@ -3,31 +3,34 @@ from collections.abc import Collection
 from pydantic import ValidationError
 from PySide6.QtCore import Qt, Slot
 from PySide6.QtWidgets import (
-    QDialog,
-    QDialogButtonBox,
     QFormLayout,
     QHBoxLayout,
     QLabel,
     QLineEdit,
     QPushButton,
     QStyle,
+    QVBoxLayout,
     QWidget,
 )
 
 from app.config.preferences.sections.types import TextProvider
+from app.ui.dialog import AcceptCancelDialog
 from app.ui.windows.preferences.tabs.model.loader import ModelsLoader
 from app.utils.translation import err, ui
 
 
-class ProviderDialog(QDialog):
+class ProviderDialog(AcceptCancelDialog):
     def __init__(self, parent: QWidget, existing_names: Collection[str]) -> None:
-        super().__init__(parent)
+        super().__init__(parent, size=None)
         self.existing_names = existing_names
         self.request_id = 0
         self.models_loader = ModelsLoader()
         self.models_loader.loaded.connect(self.on_connection_checked)
         self.setWindowTitle(ui("Add provider"))
-        form = QFormLayout(self)
+
+        layout = QVBoxLayout(self)
+        form = QFormLayout()
+        layout.addLayout(form)
 
         self.name_edit = QLineEdit()
         form.addRow(ui("Provider name"), self.name_edit)
@@ -68,12 +71,7 @@ class ProviderDialog(QDialog):
         self.status_label.setMinimumWidth(status_width + 5)
         connection_row.addWidget(self.status_label, stretch=1)
 
-        buttons = QDialogButtonBox()
-        buttons.addButton(ui("OK"), QDialogButtonBox.ButtonRole.AcceptRole)
-        buttons.addButton(ui("Cancel"), QDialogButtonBox.ButtonRole.RejectRole)
-        buttons.accepted.connect(self.accept)
-        buttons.rejected.connect(self.reject)
-        form.addRow(buttons)
+        self.add_accept_cancel_buttons(layout, ui("OK"))
 
     def accept(self) -> None:
         self.reset_connection_status()

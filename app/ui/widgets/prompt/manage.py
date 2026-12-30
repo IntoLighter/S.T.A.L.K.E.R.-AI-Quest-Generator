@@ -1,7 +1,5 @@
 from PySide6.QtCore import Slot
 from PySide6.QtWidgets import (
-    QDialog,
-    QDialogButtonBox,
     QHBoxLayout,
     QInputDialog,
     QListWidget,
@@ -15,18 +13,19 @@ from app.config.prompt_templates.repository import (
     PromptTemplateError,
     PromptTemplateRepository,
 )
+from app.ui.dialog import CloseOnlyDialog
 from app.ui.widgets.prompt.edit import PromptTemplateEditDialog
 from app.utils.translation import ui
 
 
-class PromptTemplatesManageDialog(QDialog):
+class PromptTemplatesManageDialog(CloseOnlyDialog):
     def __init__(
         self,
         parent: QWidget,
         repository: PromptTemplateRepository,
     ) -> None:
         templates = repository.load()
-        super().__init__(parent)
+        super().__init__(parent, size=None)
         self.repository = repository
         self.setWindowTitle(ui("Manage templates"))
 
@@ -49,10 +48,7 @@ class PromptTemplatesManageDialog(QDialog):
         actions.addStretch()
         layout.addLayout(actions)
 
-        buttons = QDialogButtonBox()
-        buttons.addButton(ui("Close"), QDialogButtonBox.ButtonRole.RejectRole)
-        buttons.rejected.connect(self.reject)
-        layout.addWidget(buttons)
+        self.add_close_button(layout)
 
         self.templates.currentItemChanged.connect(self.update_actions)
         self.update_actions()

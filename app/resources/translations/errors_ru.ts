@@ -92,25 +92,25 @@
         <translation>Невозможно запустить генерацию. Отключена генерация концепта.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="83"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="81"/>
         <source>text_provider_name_required</source>
         <translation>Введите имя провайдера.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="86"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="84"/>
         <source>text_provider_name_duplicate</source>
         <translation>Провайдер с таким именем уже существует.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="66"/>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="91"/>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="112"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="69"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="89"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="110"/>
         <source>text_provider_url_invalid</source>
         <translation>Введите корректный адрес API с протоколом HTTP или HTTPS.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="65"/>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="128"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="68"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="126"/>
         <source>text_provider_connection_failed</source>
         <translation>Не удалось подключиться. Проверьте адрес API и ключ.</translation>
     </message>

@@ -8,7 +8,7 @@ from PySide6.QtWidgets import (
 
 from app.config.preferences.main import PreferencesConfig
 from app.config.preferences.repository import PreferencesRepository
-from app.ui.dialog import BaseDialog
+from app.ui.dialog import AcceptCancelDialog
 from app.ui.theme import apply_theme
 from app.ui.utils.tabs import get_tabs
 from app.ui.windows.preferences.tabs.base import PreferencesTab
@@ -20,7 +20,7 @@ from app.ui.windows.preferences.tabs.prompt.main import PromptTab
 from app.utils.translation import err, set_language, ui
 
 
-class PreferencesDialog(BaseDialog):
+class PreferencesDialog(AcceptCancelDialog):
     def __init__(
         self,
         parent: QWidget,
@@ -55,7 +55,7 @@ class PreferencesDialog(BaseDialog):
         self.configurator_tab = ConfiguratorTab(self.draft.configurator)
         self.tab_widget.addTab(self.configurator_tab, ui("Configurator"))
 
-        self.add_close_buttons(self.main_layout, ui("OK"))
+        self.add_accept_cancel_buttons(self.main_layout, ui("OK"))
 
     def accept(self) -> None:
         previous_general = self.preferences_config.general

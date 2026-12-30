@@ -70,8 +70,7 @@
         <translation>Сгенерировать</translation>
     </message>
     <message>
-        <location filename="../../ui/dialog.py" line="18"/>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="73"/>
+        <location filename="../../ui/dialog.py" line="34"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
@@ -243,7 +242,7 @@
     </message>
     <message>
         <location filename="../../ui/widgets/prompt/main.py" line="81"/>
-        <location filename="../../ui/widgets/prompt/manage.py" line="31"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="30"/>
         <source>Manage templates</source>
         <translation>Управление шаблонами</translation>
     </message>
@@ -255,9 +254,9 @@
         <location filename="../../ui/widgets/prompt/main.py" line="142"/>
         <location filename="../../ui/widgets/prompt/main.py" line="151"/>
         <location filename="../../ui/widgets/prompt/main.py" line="158"/>
-        <location filename="../../ui/widgets/prompt/manage.py" line="76"/>
-        <location filename="../../ui/widgets/prompt/manage.py" line="97"/>
-        <location filename="../../ui/widgets/prompt/manage.py" line="120"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="72"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="93"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="116"/>
         <source>Prompt templates</source>
         <translation>Шаблоны промптов</translation>
     </message>
@@ -385,7 +384,7 @@
     </message>
     <message>
         <location filename="../../ui/windows/preferences/main.py" line="58"/>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="72"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="74"/>
         <source>OK</source>
         <translation>ОК</translation>
     </message>
@@ -549,27 +548,27 @@
         <translation>Добавить провайдера</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="33"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="36"/>
         <source>Provider name</source>
         <translation>Имя провайдера</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="41"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="44"/>
         <source>OpenAI-compatible API URL</source>
         <translation>Адрес OpenAI-совместимого API</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="49"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="52"/>
         <source>Test connection</source>
         <translation>Проверить соединение</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="117"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="115"/>
         <source>Checking connection...</source>
         <translation>Проверка соединения…</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="131"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="129"/>
         <source>Connection successful</source>
         <translation>Соединение установлено</translation>
     </message>
@@ -580,7 +579,7 @@
     <message>
         <location filename="../../ui/widgets/prompt/main.py" line="108"/>
         <location filename="../../ui/widgets/prompt/main.py" line="137"/>
-        <location filename="../../ui/widgets/prompt/manage.py" line="89"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="85"/>
         <source>Name</source>
         <translation>Название</translation>
     </message>
@@ -589,7 +588,7 @@
         <translation type="vanished">Адрес API</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="44"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="47"/>
         <source>API key (optional)</source>
         <translation>Ключ API (необязательно)</translation>
     </message>
@@ -604,37 +603,37 @@
         <translation>Сохранить</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/manage.py" line="40"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="39"/>
         <source>Edit</source>
         <translation>Редактировать</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/manage.py" line="43"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="42"/>
         <source>Rename</source>
         <translation>Переименовать</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/manage.py" line="46"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="45"/>
         <source>Delete</source>
         <translation>Удалить</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/manage.py" line="53"/>
+        <location filename="../../ui/dialog.py" line="24"/>
         <source>Close</source>
         <translation>Закрыть</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/manage.py" line="89"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="85"/>
         <source>Rename template</source>
         <translation>Переименовать шаблон</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/manage.py" line="109"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="105"/>
         <source>Delete template</source>
         <translation>Удалить шаблон</translation>
     </message>
     <message>
-        <location filename="../../ui/widgets/prompt/manage.py" line="110"/>
+        <location filename="../../ui/widgets/prompt/manage.py" line="106"/>
         <source>Delete template “{name}”?</source>
         <translation>Удалить шаблон «{name}»?</translation>
     </message>
