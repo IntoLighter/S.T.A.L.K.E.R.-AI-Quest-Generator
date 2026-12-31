@@ -56,6 +56,7 @@ class GeneralTab(PreferencesTab):
     def add_language_editor(self) -> None:
         group = QGroupBox(ui("Language"))
         form = QFormLayout(group)
+        form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.FieldsStayAtSizeHint)
 
         self.interface_language_editor = self.create_choice_editor(
             LANGUAGE_NAMES, self.general_config.interface_language

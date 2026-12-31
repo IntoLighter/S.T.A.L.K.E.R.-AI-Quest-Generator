@@ -17,6 +17,8 @@ class GenerationTab(PreferencesTab):
 
         options = QGroupBox(ui("Options"))
         form = QFormLayout(options)
+        form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.FieldsStayAtSizeHint)
+
         self.validation_retries_editor = QSpinBox()
         self.validation_retries_editor.setRange(0, MAX_VALIDATION_RETRIES)
         self.validation_retries_editor.setValue(generation_config.validation_retries)
@@ -27,6 +29,10 @@ class GenerationTab(PreferencesTab):
 
         artifacts = QGroupBox(ui("Generated artifacts"))
         artifacts_layout = QFormLayout(artifacts)
+        artifacts_layout.setFieldGrowthPolicy(
+            QFormLayout.FieldGrowthPolicy.FieldsStayAtSizeHint
+        )
+
         self.should_generate_concept_editor = add_checkbox_row(
             artifacts_layout,
             ui("Generate concept"),
