@@ -2,9 +2,9 @@ import pathlib
 
 from PySide6.QtCore import Slot
 from PySide6.QtWidgets import (
-    QBoxLayout,
     QComboBox,
     QFileDialog,
+    QFormLayout,
     QGroupBox,
     QHBoxLayout,
     QLabel,
@@ -41,51 +41,40 @@ class GeneralTab(PreferencesTab):
 
     def add_theme_editor(self) -> None:
         group = QGroupBox(ui("Interface"))
-        group_layout = QVBoxLayout(group)
+        row = QHBoxLayout(group)
 
-        self.interface_theme_editor = self.add_choice_row(
-            group_layout,
-            ui("Theme"),
+        self.interface_theme_editor = self.create_choice_editor(
             {InterfaceTheme.DARK: ui("Dark"), InterfaceTheme.LIGHT: ui("Light")},
             self.general_config.interface_theme,
         )
+        row.addWidget(QLabel(ui("Theme")))
+        row.addWidget(self.interface_theme_editor)
+        row.addStretch()
 
         self.main_layout.addWidget(group)
 
     def add_language_editor(self) -> None:
         group = QGroupBox(ui("Language"))
-        group_layout = QVBoxLayout(group)
+        form = QFormLayout(group)
 
-        self.interface_language_editor = self.add_choice_row(
-            group_layout,
-            ui("Interface"),
-            LANGUAGE_NAMES,
-            self.general_config.interface_language,
+        self.interface_language_editor = self.create_choice_editor(
+            LANGUAGE_NAMES, self.general_config.interface_language
         )
-        self.generation_language_editor = self.add_choice_row(
-            group_layout,
-            ui("Generation"),
-            LANGUAGE_NAMES,
-            self.general_config.generation_language,
+        form.addRow(ui("Interface"), self.interface_language_editor)
+
+        self.generation_language_editor = self.create_choice_editor(
+            LANGUAGE_NAMES, self.general_config.generation_language
         )
+        form.addRow(ui("Generation"), self.generation_language_editor)
 
         self.main_layout.addWidget(group)
 
     @staticmethod
-    def add_choice_row[T](
-        layout: QBoxLayout, text: str, choices: dict[T, str], current: T
-    ) -> QComboBox:
-        row = QHBoxLayout()
-        layout.addLayout(row)
-        label = QLabel(text)
-        row.addWidget(label)
-
+    def create_choice_editor[T](choices: dict[T, str], current: T) -> QComboBox:
         editor = QComboBox()
         for value, name in choices.items():
             editor.addItem(name, value)
         editor.setCurrentIndex(editor.findData(current))
-        row.addWidget(editor)
-        row.addStretch()
 
         return editor
 

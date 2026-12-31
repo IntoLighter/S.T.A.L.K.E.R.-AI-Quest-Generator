@@ -26,7 +26,7 @@ class GenerationTab(PreferencesTab):
         layout.addWidget(options)
 
         artifacts = QGroupBox(ui("Generated artifacts"))
-        artifacts_layout = QVBoxLayout(artifacts)
+        artifacts_layout = QFormLayout(artifacts)
         self.should_generate_concept_editor = add_checkbox_row(
             artifacts_layout,
             ui("Generate concept"),

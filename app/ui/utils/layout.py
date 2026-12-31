@@ -1,6 +1,7 @@
 from PySide6.QtWidgets import (
     QBoxLayout,
     QCheckBox,
+    QFormLayout,
     QPlainTextEdit,
     QScrollArea,
     QVBoxLayout,
@@ -24,10 +25,17 @@ def get_layout_with_scroll(parent: QWidget) -> QVBoxLayout:
     return layout
 
 
-def add_checkbox_row(layout: QBoxLayout, text: str, *, checked: bool) -> QCheckBox:
-    checkbox = QCheckBox(text)
+def add_checkbox_row(
+    layout: QBoxLayout | QFormLayout, text: str, *, checked: bool
+) -> QCheckBox:
+    checkbox = QCheckBox()
     checkbox.setChecked(checked)
-    layout.addWidget(checkbox)
+
+    if isinstance(layout, QFormLayout):
+        layout.addRow(text, checkbox)
+    else:
+        checkbox.setText(text)
+        layout.addWidget(checkbox)
 
     return checkbox
 
@@ -37,5 +45,4 @@ def add_text_editor(layout: QBoxLayout, text: str, size: EditorSize) -> QPlainTe
     editor.setPlainText(text)
     editor.setMinimumHeight(size.height)
     layout.addWidget(editor, size.stretch)
-
     return editor
