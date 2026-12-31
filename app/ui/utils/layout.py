@@ -1,3 +1,4 @@
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QBoxLayout,
     QCheckBox,
@@ -35,7 +36,11 @@ def add_checkbox_row(
         layout.addRow(text, checkbox)
     else:
         checkbox.setText(text)
-        layout.addWidget(checkbox)
+        checkbox.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
+        layout.addWidget(
+            checkbox,
+            alignment=Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignAbsolute,
+        )
 
     return checkbox
 
