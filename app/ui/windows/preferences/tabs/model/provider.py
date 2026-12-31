@@ -35,11 +35,8 @@ class ProviderDialog(AcceptCancelDialog):
         self.name_edit = QLineEdit()
         form.addRow(ui("Provider name"), self.name_edit)
 
-        self.url_edit = QLineEdit()
-        self.url_edit.setPlaceholderText("https://api.example.com/v1")
-        url_width = self.url_edit.fontMetrics().horizontalAdvance(
-            self.url_edit.placeholderText()
-        )
+        self.url_edit = QLineEdit("http://localhost:11434/v1")
+        url_width = self.url_edit.fontMetrics().horizontalAdvance(self.url_edit.text())
         self.url_edit.setMinimumWidth(url_width + 5)
         form.addRow(ui("OpenAI-compatible API URL"), self.url_edit)
 
