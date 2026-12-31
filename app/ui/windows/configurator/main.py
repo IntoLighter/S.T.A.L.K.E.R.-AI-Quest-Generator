@@ -67,7 +67,7 @@ class ConfiguratorDialog(AcceptCancelDialog):
             constants_config.ui.metadata_editor_size,
         )
 
-        self.main_layout.addWidget(QLabel(ui("Icon prompt")))
+        self.main_layout.addWidget(QLabel(ui("Icon")))
         self.should_generate_icon_editor = add_checkbox_row(
             self.main_layout,
             ui("Generate icon"),

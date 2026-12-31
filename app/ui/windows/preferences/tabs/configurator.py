@@ -27,7 +27,7 @@ class ConfiguratorTab(PreferencesTab):
             constants_config.ui.metadata_editor_size,
         )
 
-        self.main_layout.addWidget(QLabel(ui("Icon prompt")))
+        self.main_layout.addWidget(QLabel(ui("Icon")))
         self.icon_prompt_editor = add_text_editor(
             self.main_layout,
             configurator_config.icon_prompt,

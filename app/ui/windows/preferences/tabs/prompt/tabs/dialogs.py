@@ -14,14 +14,14 @@ class DialogsTab(PreferencesTab):
         size = constants_config.ui.metadata_editor_size
 
         self.plan_editor = TextOptionEditor(
-            label=ui("Dialog plan"),
+            label=ui("Plan"),
             option=plan_prompt,
             size=size,
         )
         self.main_layout.addWidget(self.plan_editor)
 
         self.dialog_editor = TextOptionEditor(
-            label=ui("Dialog generation"),
+            label=ui("Dialog"),
             option=dialog_prompt,
             size=size,
         )

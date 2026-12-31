@@ -47,10 +47,8 @@
         <translation>Генерировать метаданные</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/configurator/main.py" line="70"/>
-        <location filename="../../ui/windows/preferences/tabs/configurator.py" line="30"/>
         <source>Icon prompt</source>
-        <translation>Промпт иконки</translation>
+        <translation type="vanished">Промпт иконки</translation>
     </message>
     <message>
         <location filename="../../ui/windows/configurator/main.py" line="73"/>
@@ -341,7 +339,9 @@
         <translation>Диалоги</translation>
     </message>
     <message>
+        <location filename="../../ui/windows/configurator/main.py" line="70"/>
         <location filename="../../ui/windows/main/widget.py" line="109"/>
+        <location filename="../../ui/windows/preferences/tabs/configurator.py" line="30"/>
         <location filename="../../ui/windows/preferences/tabs/prompt/main.py" line="36"/>
         <location filename="../../ui/windows/preferences/tabs/prompt/tabs/icon.py" line="16"/>
         <source>Icon</source>
@@ -674,6 +674,7 @@
     </message>
     <message>
         <location filename="../../ui/windows/main/tabs/dialogs/main.py" line="27"/>
+        <location filename="../../ui/windows/preferences/tabs/prompt/tabs/dialogs.py" line="17"/>
         <source>Plan</source>
         <translation>План</translation>
     </message>
@@ -682,14 +683,13 @@
         <translation type="vanished">Здесь появится план диалогов.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/prompt/tabs/dialogs.py" line="17"/>
         <source>Dialog plan</source>
-        <translation>Планирование диалогов</translation>
+        <translation type="vanished">Планирование диалогов</translation>
     </message>
     <message>
         <location filename="../../ui/windows/preferences/tabs/prompt/tabs/dialogs.py" line="24"/>
-        <source>Dialog generation</source>
-        <translation>Генерация диалогов</translation>
+        <source>Dialog</source>
+        <translation>Диалог</translation>
     </message>
     <message>
         <location filename="../../ui/windows/main/banner.py" line="37"/>
