@@ -92,25 +92,25 @@
         <translation>Cannot start generation. Concept generation is disabled.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="81"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="78"/>
         <source>text_provider_name_required</source>
         <translation>Enter a provider name.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="84"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="81"/>
         <source>text_provider_name_duplicate</source>
         <translation>A provider with this name already exists.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="69"/>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="89"/>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="110"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="66"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="86"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="107"/>
         <source>text_provider_url_invalid</source>
         <translation>Enter a valid HTTP or HTTPS API URL.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="68"/>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="126"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="65"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="123"/>
         <source>text_provider_connection_failed</source>
         <translation>Could not connect. Check the API URL and key.</translation>
     </message>

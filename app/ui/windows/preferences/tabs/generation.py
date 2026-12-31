@@ -22,9 +22,7 @@ class GenerationTab(PreferencesTab):
         self.validation_retries_editor = QSpinBox()
         self.validation_retries_editor.setRange(0, MAX_VALIDATION_RETRIES)
         self.validation_retries_editor.setValue(generation_config.validation_retries)
-        form.addRow(
-            ui("Retries after validation failure"), self.validation_retries_editor
-        )
+        form.addRow(ui("Retries on invalid response"), self.validation_retries_editor)
         layout.addWidget(options)
 
         artifacts = QGroupBox(ui("Generated artifacts"))

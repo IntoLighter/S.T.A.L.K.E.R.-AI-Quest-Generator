@@ -26,7 +26,7 @@
     </message>
     <message>
         <location filename="../../ui/windows/configurator/main.py" line="49"/>
-        <location filename="../../ui/windows/preferences/tabs/generation.py" line="32"/>
+        <location filename="../../ui/windows/preferences/tabs/generation.py" line="36"/>
         <source>Generate concept</source>
         <translation>Генерировать концепт</translation>
     </message>
@@ -42,7 +42,7 @@
     </message>
     <message>
         <location filename="../../ui/windows/configurator/main.py" line="61"/>
-        <location filename="../../ui/windows/preferences/tabs/generation.py" line="37"/>
+        <location filename="../../ui/windows/preferences/tabs/generation.py" line="41"/>
         <source>Generate metadata</source>
         <translation>Генерировать метаданные</translation>
     </message>
@@ -54,13 +54,13 @@
     </message>
     <message>
         <location filename="../../ui/windows/configurator/main.py" line="73"/>
-        <location filename="../../ui/windows/preferences/tabs/generation.py" line="42"/>
+        <location filename="../../ui/windows/preferences/tabs/generation.py" line="46"/>
         <source>Generate icon</source>
         <translation>Генерировать иконку</translation>
     </message>
     <message>
         <location filename="../../ui/windows/configurator/main.py" line="84"/>
-        <location filename="../../ui/windows/preferences/tabs/generation.py" line="47"/>
+        <location filename="../../ui/windows/preferences/tabs/generation.py" line="51"/>
         <source>Generate dialogs</source>
         <translation>Генерировать диалоги</translation>
     </message>
@@ -384,69 +384,69 @@
     </message>
     <message>
         <location filename="../../ui/windows/preferences/main.py" line="58"/>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="74"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="71"/>
         <source>OK</source>
         <translation>ОК</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/general.py" line="56"/>
+        <location filename="../../ui/windows/preferences/tabs/general.py" line="57"/>
         <source>Language</source>
         <translation>Язык</translation>
     </message>
     <message>
         <location filename="../../ui/windows/preferences/tabs/general.py" line="43"/>
-        <location filename="../../ui/windows/preferences/tabs/general.py" line="61"/>
+        <location filename="../../ui/windows/preferences/tabs/general.py" line="64"/>
         <source>Interface</source>
         <translation>Интерфейс</translation>
     </message>
     <message>
         <location filename="../../ui/windows/preferences/main.py" line="45"/>
-        <location filename="../../ui/windows/preferences/tabs/general.py" line="67"/>
+        <location filename="../../ui/windows/preferences/tabs/general.py" line="69"/>
         <source>Generation</source>
         <translation>Генерация</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/general.py" line="93"/>
+        <location filename="../../ui/windows/preferences/tabs/general.py" line="83"/>
         <source>Notifications</source>
         <translation>Уведомления</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/general.py" line="98"/>
+        <location filename="../../ui/windows/preferences/tabs/general.py" line="88"/>
         <source>Show notifications</source>
         <translation>Показывать уведомления</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/general.py" line="123"/>
+        <location filename="../../ui/windows/preferences/tabs/general.py" line="113"/>
         <source>Reset</source>
         <translation>Сбросить</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/general.py" line="108"/>
+        <location filename="../../ui/windows/preferences/tabs/general.py" line="98"/>
         <source>Save path</source>
         <translation>Путь сохранения</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/general.py" line="48"/>
+        <location filename="../../ui/windows/preferences/tabs/general.py" line="50"/>
         <source>Theme</source>
         <translation>Тема</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/general.py" line="49"/>
+        <location filename="../../ui/windows/preferences/tabs/general.py" line="47"/>
         <source>Dark</source>
         <translation>Тёмная</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/general.py" line="49"/>
+        <location filename="../../ui/windows/preferences/tabs/general.py" line="47"/>
         <source>Light</source>
         <translation>Светлая</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/general.py" line="119"/>
+        <location filename="../../ui/windows/preferences/tabs/general.py" line="109"/>
         <source>Browse...</source>
         <translation>Выбрать...</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/general.py" line="135"/>
+        <location filename="../../ui/windows/preferences/tabs/general.py" line="125"/>
         <source>Select folder</source>
         <translation>Выберите папку</translation>
     </message>
@@ -553,22 +553,22 @@
         <translation>Имя провайдера</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="44"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="41"/>
         <source>OpenAI-compatible API URL</source>
         <translation>Адрес OpenAI-совместимого API</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="52"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="49"/>
         <source>Test connection</source>
         <translation>Проверить соединение</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="115"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="112"/>
         <source>Checking connection...</source>
         <translation>Проверка соединения…</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="129"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="126"/>
         <source>Connection successful</source>
         <translation>Соединение установлено</translation>
     </message>
@@ -588,7 +588,7 @@
         <translation type="vanished">Адрес API</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="47"/>
+        <location filename="../../ui/windows/preferences/tabs/model/provider.py" line="44"/>
         <source>API key (optional)</source>
         <translation>Ключ API (необязательно)</translation>
     </message>
@@ -701,9 +701,9 @@
         <translation type="vanished">Здесь появится концепт квеста.</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/preferences/tabs/generation.py" line="24"/>
-        <source>Retries after validation failure</source>
-        <translation>Повторы при ошибке валидации</translation>
+        <location filename="../../ui/windows/preferences/tabs/generation.py" line="25"/>
+        <source>Retries on invalid response</source>
+        <translation>Повторные попытки при ошибке в ответе</translation>
     </message>
     <message>
         <location filename="../../ui/windows/preferences/tabs/generation.py" line="18"/>
