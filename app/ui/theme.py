@@ -111,7 +111,7 @@ QLabel#bannerSubtitle {
     font-size: 15px;
     font-weight: 600;
 }
-QLabel#promptLabel, QLabel#resultsHeading {
+QLabel#promptLabel, QLabel#resultsHeading, QLabel#aboutVersion {
     font-size: 16px;
     font-weight: 600;
 }

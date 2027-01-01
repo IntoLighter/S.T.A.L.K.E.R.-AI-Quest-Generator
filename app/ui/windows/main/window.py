@@ -7,7 +7,6 @@ from PySide6.QtWidgets import (
     QDialog,
     QLabel,
     QMainWindow,
-    QMessageBox,
     QSystemTrayIcon,
 )
 
@@ -18,6 +17,7 @@ from app.config.prompt_templates.repository import PromptTemplateRepository
 from app.ui.tray import Tray
 from app.ui.utils.retranslate import RetranslateMixin
 from app.ui.windows.configurator.main import ConfiguratorDialog
+from app.ui.windows.main.about import AboutDialog
 from app.ui.windows.main.widget import MainWidget
 from app.ui.windows.preferences.main import PreferencesDialog
 from app.utils.translation import ui
@@ -181,24 +181,15 @@ class MainWindow(RetranslateMixin, QMainWindow):
 
     def get_about(self) -> QAction:
         about_action = QAction(self)
+        about_action.setMenuRole(QAction.MenuRole.AboutRole)
         about_action.triggered.connect(self.show_about)
         return about_action
 
     @Slot()
     def show_about(self) -> None:
-        repo = constants_config.app.repository
-        version = ui("Version")
-        repository = ui("Repository")
-
-        QMessageBox.about(
-            self,
-            ui("About"),
-            f"""
-<h3>{constants_config.app.name}</h3>
-<p>{version} {constants_config.app.version}</p>
-<p>{repository}: <a href="{repo}">{repo}</a></p>
-            """,
-        )
+        dialog = AboutDialog(self)
+        dialog.exec()
+        dialog.deleteLater()
 
     @Slot()
     def open(self) -> None:

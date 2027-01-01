@@ -84,10 +84,30 @@
         <translation>Помощь</translation>
     </message>
     <message>
+        <location filename="../../ui/windows/main/about.py" line="29"/>
         <location filename="../../ui/windows/main/window.py" line="69"/>
-        <location filename="../../ui/windows/main/window.py" line="195"/>
         <source>About</source>
         <translation>О программе</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/main/about.py" line="50"/>
+        <source>MIT License</source>
+        <translation>Лицензия MIT</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/main/about.py" line="56"/>
+        <source>Describe a quest for your S.T.A.L.K.E.R. mod. The generator uses AI to develop the story, write dialogue and create an icon. It also prepares XML files for your mod.</source>
+        <translation>Опишите идею квеста для мода S.T.A.L.K.E.R. ИИ продумает сюжет, напишет диалоги и создаст иконку. Программа подготовит XML-файлы для мода.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/main/about.py" line="69"/>
+        <source>Report a bug</source>
+        <translation>Сообщить об ошибке</translation>
+    </message>
+    <message>
+        <location filename="../../ui/windows/main/about.py" line="76"/>
+        <source>Support the project</source>
+        <translation>Поддержать проект</translation>
     </message>
     <message>
         <source>Settings error</source>
@@ -119,17 +139,16 @@
         <translation>Всё готово к генерации</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="190"/>
-        <source>Version</source>
-        <translation>Версия</translation>
+        <location filename="../../ui/windows/main/about.py" line="43"/>
+        <source>Version {version}</source>
+        <translation>Версия {version}</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="191"/>
         <source>Repository</source>
-        <translation>Репозиторий</translation>
+        <translation type="vanished">Репозиторий</translation>
     </message>
     <message>
-        <location filename="../../ui/windows/main/window.py" line="218"/>
+        <location filename="../../ui/windows/main/window.py" line="209"/>
         <source>Waiting for generation to stop before quitting…</source>
         <translation>Ожидание остановки генерации перед выходом…</translation>
     </message>
