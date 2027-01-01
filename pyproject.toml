@@ -89,6 +89,9 @@ changelog_incremental = true
 update_changelog_on_bump = true
 breaking_change_exclamation_in_title = true
 
+[tool.rumdl.per-file-ignores]
+"README.md" = [ "MD041" ]
+
 [tool.pyside6-project]
 files = [
     "app/main.py",

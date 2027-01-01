@@ -1,9 +1,9 @@
-# Getting Started
-
 ![Text logo](docs/image/text_logo.jpg)
 
 A quest generator for S.T.A.L.K.E.R. that helps mod makers develop story mods by
 generating quest ideas and code artifacts.
+
+# Getting Started
 
 This guide walks you through the first-time setup of the generator. You need to
 configure **two independent parts**:
