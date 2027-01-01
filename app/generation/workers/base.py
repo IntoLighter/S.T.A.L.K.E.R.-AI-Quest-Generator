@@ -12,7 +12,12 @@ from app.config.constants.main import constants_config
 from app.config.preferences.main import PreferencesConfig
 from app.generation.engines.image.main import ImageEngine
 from app.generation.engines.text.main import TextEngine
-from app.generation.entities.dialogs import Dialog, DialogData, DialogPlan
+from app.generation.entities.dialogs import (
+    Dialog,
+    DialogData,
+    DialogPlan,
+    PlannedDialog,
+)
 from app.generation.entities.icon import IconRecords
 from app.generation.entities.metadata import Metadata, QuestData
 from app.generation.entities.result import GenerationResult
@@ -24,14 +29,9 @@ from app.generation.errors import (
     MetadataParseError,
     TextGenerationError,
 )
-from app.generation.services.building import create_dialog_data, create_quest_data
 from app.generation.services.saving import QuestSaver
 from app.generation.stages.concept import ConceptStage
-from app.generation.stages.dialogs import (
-    DialogPlanStage,
-    DialogStage,
-    build_planned_dialogs,
-)
+from app.generation.stages.dialogs import DialogPlanStage, DialogStage
 from app.generation.stages.icon import IconPromptStage, IconRecordsStage
 from app.generation.stages.metadata import IdStage, MetadataTextStage
 from app.generation.utils.id import create_fallback_id
@@ -206,11 +206,12 @@ class BaseWorker(QObject):
 
     def build_quest_data(self, concept: str, result: GenerationResult) -> None:
         self.build_metadata(concept, result)
+
         if result.metadata is None or self._is_interrupted():
             return
 
         quest_id = self.create_quest_id(result.metadata.title)
-        result.quest_data = create_quest_data(result.metadata, quest_id)
+        result.quest_data = QuestData.from_metadata(result.metadata, quest_id)
         self.quest_data_ready.emit(result.quest_data)
 
     def _generate_metadata(self, concept: str, result: GenerationResult) -> None:
@@ -245,7 +246,7 @@ class BaseWorker(QObject):
         if self._is_interrupted():
             return
 
-        planned_dialogs = build_planned_dialogs(plan, quest_id)
+        planned_dialogs = PlannedDialog.from_plan(plan, quest_id)
         self.dialogs_planned.emit(planned_dialogs)
 
         dialog_prompt = self.preferences_config.prompt.dialog.value_for(
@@ -286,7 +287,7 @@ class BaseWorker(QObject):
                     json.dumps(dialog_input, ensure_ascii=False),
                     context={"first_speaker": scene.first_speaker},
                 )
-                data = create_dialog_data(
+                data = DialogData.from_dialog(
                     planned, dialog, result.quest_data, json_text=text
                 )
             except Exception as e:

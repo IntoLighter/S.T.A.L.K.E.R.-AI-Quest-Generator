@@ -1,4 +1,5 @@
 from collections.abc import Iterator
+from typing import Self
 
 from loguru import logger
 from openai import Omit, OpenAI, omit
@@ -7,6 +8,7 @@ from openai.types.shared_params import ResponseFormatJSONSchema
 from pydantic import BaseModel
 
 from app.config.constants.main import constants_config
+from app.config.preferences.sections.types import TextProvider
 from app.generation.errors import TextGenerationError
 from app.utils.translation import err
 
@@ -15,6 +17,14 @@ class TextEngine:
     def __init__(self, model: str, base_url: str, api_key: str) -> None:
         self.client = OpenAI(api_key=api_key, base_url=base_url)
         self.model = model
+
+    @classmethod
+    def from_provider(cls, provider: TextProvider) -> Self:
+        return cls(
+            model=provider.model,
+            base_url=str(provider.base_url),
+            api_key=provider.api_key or "unused",
+        )
 
     def generate(
         self,

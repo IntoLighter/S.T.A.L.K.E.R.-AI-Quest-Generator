@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from enum import StrEnum
 from typing import Self
@@ -6,6 +6,12 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, ValidationInfo, model_validator
 
 from app.generation.entities.common import NonBlankText
+from app.generation.entities.metadata import QuestData
+from app.generation.services.rendering import (
+    DIALOG_STRINGS_TEMPLATE,
+    DIALOGS_TEMPLATE,
+    render_xml,
+)
 from app.generation.utils.id import is_valid_id
 
 
@@ -19,6 +25,23 @@ class DialogQuestState(StrEnum):
     BEFORE_START = "before_start"
     IN_PROGRESS = "in_progress"
     COMPLETED = "completed"
+
+    def conditions(self, quest_data: QuestData | None) -> tuple[list[str], list[str]]:
+        if quest_data is None:
+            return [], []
+
+        started = f"{quest_data.quest_id}_start_info"
+        completed = f"{quest_data.quest_id}_done_info"
+
+        match self:
+            case DialogQuestState.BEFORE_START:
+                return [], [started, completed]
+            case DialogQuestState.IN_PROGRESS:
+                return [started], [completed]
+            case DialogQuestState.COMPLETED:
+                return [completed], []
+            case DialogQuestState.ANY:
+                return [], []
 
 
 class DialogScene(BaseModel):
@@ -124,6 +147,19 @@ class PlannedDialog:
     character_name: str
     scene: DialogScene
 
+    @classmethod
+    def from_plan(cls, plan: DialogPlan, quest_id: str) -> list[Self]:
+        return [
+            cls(
+                id=f"{quest_id}_{character.id}_{scene.id}",
+                character_id=character.id,
+                character_name=character.name,
+                scene=scene,
+            )
+            for character in plan.characters
+            for scene in character.dialogs
+        ]
+
 
 @dataclass
 class DialogPhrase:
@@ -131,6 +167,35 @@ class DialogPhrase:
     text: str
     next_phrases: tuple[str, ...]
     speaker: DialogSpeaker
+
+    @classmethod
+    def from_dialog(cls, dialog: Dialog, first_speaker: DialogSpeaker) -> list[Self]:
+        if first_speaker is DialogSpeaker.NPC:
+            return list(cls._iter_phrases("0", dialog.npc_opening, dialog.replies))
+
+        opening = dialog.replies[0]
+        return [
+            cls("0", opening.player_line, ("1",), DialogSpeaker.PLAYER),
+            *cls._iter_phrases("1", opening.npc_line, opening.replies),
+        ]
+
+    @classmethod
+    def _iter_phrases(
+        cls, phrase_id: str, npc_line: str, replies: list[DialogExchange]
+    ) -> Iterator[Self]:
+        reply_ids = cls._reply_ids(phrase_id, len(replies))
+        yield cls(phrase_id, npc_line, reply_ids, DialogSpeaker.NPC)
+
+        for reply_id, reply in zip(reply_ids, replies, strict=True):
+            npc_id = f"{reply_id}1"
+            yield cls(reply_id, reply.player_line, (npc_id,), DialogSpeaker.PLAYER)
+            yield from cls._iter_phrases(npc_id, reply.npc_line, reply.replies)
+
+    @staticmethod
+    def _reply_ids(phrase_id: str, count: int) -> tuple[str, ...]:
+        prefix = "" if phrase_id == "0" else phrase_id
+        width = len(str(count))
+        return tuple(f"{prefix}{index:0{width}d}" for index in range(1, count + 1))
 
 
 @dataclass(frozen=True)
@@ -142,3 +207,42 @@ class DialogData:
     strings: str
     start_record: str
     has_encoding_replacements: bool
+
+    @classmethod
+    def from_dialog(
+        cls,
+        planned: PlannedDialog,
+        dialog: Dialog,
+        quest_data: QuestData | None,
+        *,
+        json_text: str,
+    ) -> Self:
+        scene = planned.scene
+        phrases = DialogPhrase.from_dialog(dialog, scene.first_speaker)
+        has_info, lacks_info = scene.quest_state.conditions(quest_data)
+
+        gameplay, gameplay_replaced = render_xml(
+            DIALOGS_TEMPLATE,
+            dialog_id=planned.id,
+            phrases=phrases,
+            has_info=has_info,
+            lacks_info=lacks_info,
+        )
+        strings, strings_replaced = render_xml(
+            DIALOG_STRINGS_TEMPLATE, dialog_id=planned.id, phrases=phrases
+        )
+
+        tag = (
+            "start_dialog"
+            if scene.first_speaker is DialogSpeaker.NPC
+            else "actor_dialog"
+        )
+        return cls(
+            id=planned.id,
+            phrases=phrases,
+            json_text=json_text,
+            gameplay=gameplay,
+            strings=strings,
+            start_record=f"<{tag}>{planned.id}</{tag}>",
+            has_encoding_replacements=gameplay_replaced or strings_replaced,
+        )

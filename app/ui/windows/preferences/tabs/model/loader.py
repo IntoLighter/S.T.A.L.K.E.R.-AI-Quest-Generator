@@ -4,7 +4,7 @@ from loguru import logger
 from PySide6.QtCore import QObject, QThreadPool, Signal
 
 from app.config.preferences.sections.types import TextProvider
-from app.generation.engines.text.factory import create_text_engine
+from app.generation.engines.text.main import TextEngine
 
 
 class ModelsLoader(QObject):
@@ -15,7 +15,7 @@ class ModelsLoader(QObject):
 
     def run(self, request_id: int, provider: TextProvider) -> None:
         try:
-            models = create_text_engine(provider).get_models()
+            models = TextEngine.from_provider(provider).get_models()
         except Exception as error:
             logger.warning("Failed to initialize text engine: {}", type(error).__name__)
             models = None

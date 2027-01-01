@@ -1,12 +1,13 @@
 import random
 from io import BytesIO
 from pathlib import PurePath
-from typing import Any
+from typing import Any, Self
 
 import requests
 from PIL import Image
 
 from app.config.constants.main import constants_config
+from app.config.preferences.main import PreferencesConfig
 from app.generation.engines.comfyui import ComfyUIClient, ComfyUIError
 from app.generation.errors import ImageGenerationError
 from app.utils.translation import err
@@ -16,6 +17,13 @@ class ImageEngine:
     def __init__(self, workflow: str, comfyui_url: str) -> None:
         self.workflow = workflow
         self.client = ComfyUIClient(comfyui_url)
+
+    @classmethod
+    def from_preferences(cls, preferences_config: PreferencesConfig) -> Self:
+        return cls(
+            workflow=preferences_config.model.icon_workflow.value,
+            comfyui_url=constants_config.endpoints.comfyui_base_url,
+        )
 
     def generate(self, prompt: str) -> Image.Image:
         seed = random.randrange(constants_config.generation.icon_seed_limit)

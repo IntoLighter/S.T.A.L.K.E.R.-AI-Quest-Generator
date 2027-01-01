@@ -14,8 +14,7 @@ from PySide6.QtWidgets import (
 
 from app.config.preferences.main import PreferencesConfig
 from app.config.prompt_templates.repository import PromptTemplateRepository
-from app.generation.engines.image.factory import create_image_engine
-from app.generation.engines.text.factory import create_text_engine
+from app.generation.engines.image.main import ImageEngine
 from app.generation.engines.text.main import TextEngine
 from app.generation.entities.configurator import ConfiguratorParameters
 from app.generation.entities.metadata import QuestData
@@ -152,7 +151,7 @@ class MainWidget(RetranslateMixin, QWidget):
         worker = NormalWorker(
             preferences_config=self.preferences_config,
             text_engine=self.text_engine,
-            image_engine=create_image_engine(self.preferences_config),
+            image_engine=ImageEngine.from_preferences(self.preferences_config),
             prompt=self.prompt_editor.prompt,
         )
         self.generate_quest(worker)
@@ -161,7 +160,7 @@ class MainWidget(RetranslateMixin, QWidget):
         worker = ConfiguratorWorker(
             preferences_config=self.preferences_config,
             text_engine=(self.text_engine if parameters.requires_text_model else None),
-            image_engine=create_image_engine(self.preferences_config),
+            image_engine=ImageEngine.from_preferences(self.preferences_config),
             prompt=parameters.prompt,
             parameters=parameters,
         )
@@ -174,7 +173,7 @@ class MainWidget(RetranslateMixin, QWidget):
         if provider is None or not provider.model:
             return None
 
-        return create_text_engine(provider)
+        return TextEngine.from_provider(provider)
 
     def generate_quest(self, worker: BaseWorker) -> None:
         if self.is_generating:

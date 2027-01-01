@@ -1,8 +1,15 @@
 from dataclasses import dataclass
+from typing import Self
 
 from pydantic import BaseModel, ConfigDict, field_validator
 
 from app.generation.entities.common import NonBlankText
+from app.generation.services.rendering import (
+    ARTICLE_TEMPLATE,
+    INFOPORTIONS_TEMPLATE,
+    TASK_TEMPLATE,
+    render_xml,
+)
 
 
 class Objective(BaseModel):
@@ -36,3 +43,32 @@ class QuestData:
     article: str
     infoportions: str
     has_encoding_replacements: bool = False
+
+    @classmethod
+    def from_metadata(cls, metadata: Metadata, quest_id: str) -> Self:
+        task, task_replaced = render_xml(
+            TASK_TEMPLATE,
+            title_id=quest_id,
+            title=metadata.title,
+            objectives=[objective.title for objective in metadata.objectives],
+        )
+
+        article, article_replaced = render_xml(
+            ARTICLE_TEMPLATE,
+            title_id=quest_id,
+            description=metadata.description,
+        )
+
+        infoportions, infoportions_replaced = render_xml(
+            INFOPORTIONS_TEMPLATE, title_id=quest_id
+        )
+
+        return cls(
+            quest_id=quest_id,
+            task=task,
+            article=article,
+            infoportions=infoportions,
+            has_encoding_replacements=(
+                task_replaced or article_replaced or infoportions_replaced
+            ),
+        )
